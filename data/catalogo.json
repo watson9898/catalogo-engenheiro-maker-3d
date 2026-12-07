@@ -1,0 +1,535 @@
+{
+  "loja_nome": "Engenheiro Maker 3D",
+  "instagram_handle": "EngenheiroMaker3D",
+  "cores_padrao": [
+    {
+      "nome": "Preto Fosco",
+      "hex": "#23262e"
+    },
+    {
+      "nome": "Branco Pérola",
+      "hex": "#e8eaef"
+    },
+    {
+      "nome": "Cinza Grafite",
+      "hex": "#6c7382"
+    },
+    {
+      "nome": "Dourado Seda",
+      "hex": "#d4a442"
+    },
+    {
+      "nome": "Vermelho Rubi",
+      "hex": "#b83333"
+    },
+    {
+      "nome": "Azul Real",
+      "hex": "#2e5fa8"
+    },
+    {
+      "nome": "Personalizada (combinar no Direct)",
+      "hex": "#ff6b2b"
+    }
+  ],
+  "produtos": [
+    {
+      "id": "funko-pop-01-harry-potter-quadribol-95mm",
+      "nome": "Funko Pop Harry Potter (Quadribol)",
+      "categoria": "Harry Potter — Funko Pop",
+      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
+      "altura_mm": 95.2,
+      "dimensoes_mm": [
+        70.1,
+        57.8,
+        95.2
+      ],
+      "preco": 35.9,
+      "modelo_3d": "assets/models/funko-pop-01-harry-potter-quadribol-95mm.glb",
+      "preview_bambu": null,
+      "fotos": [],
+      "destaque": true,
+      "render_animado": "assets/renders/funko-pop-01-harry-potter-quadribol-95mm.webp",
+      "render_capa": "assets/renders/funko-pop-01-harry-potter-quadribol-95mm.png"
+    },
+    {
+      "id": "funko-pop-07-rubeus-hagrid-150mm-supersized",
+      "nome": "Funko Pop Rubeus Hagrid (15cm Super Sized)",
+      "categoria": "Harry Potter — Funko Pop",
+      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
+      "altura_mm": 150.0,
+      "dimensoes_mm": [
+        103.8,
+        88.5,
+        150.0
+      ],
+      "preco": 121.9,
+      "modelo_3d": "assets/models/funko-pop-07-rubeus-hagrid-150mm-supersized.glb",
+      "preview_bambu": null,
+      "fotos": [],
+      "destaque": true,
+      "render_animado": "assets/renders/funko-pop-07-rubeus-hagrid-150mm-supersized.webp",
+      "render_capa": "assets/renders/funko-pop-07-rubeus-hagrid-150mm-supersized.png"
+    },
+    {
+      "id": "sirius-black-as-dog-a1-0-4mm-perfeito",
+      "nome": "Funko Pop Sirius Black (Como Cão)",
+      "categoria": "Harry Potter — Funko Pop",
+      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
+      "altura_mm": 95.3,
+      "dimensoes_mm": [
+        64.3,
+        77.0,
+        95.3
+      ],
+      "preco": 30.9,
+      "modelo_3d": "assets/models/sirius-black-as-dog-a1-0-4mm-perfeito.glb",
+      "preview_bambu": null,
+      "fotos": [
+        "assets/photos/sirius-black-as-dog-a1-0-4mm-perfeito-1.png",
+        "assets/photos/sirius-black-as-dog-a1-0-4mm-perfeito-2.png",
+        "assets/photos/sirius-black-as-dog-a1-0-4mm-perfeito-3.png",
+        "assets/photos/sirius-black-as-dog-a1-0-4mm-perfeito-4.png"
+      ],
+      "destaque": true,
+      "render_animado": "assets/renders/sirius-black-as-dog-a1-0-4mm-perfeito.webp",
+      "render_capa": "assets/renders/sirius-black-as-dog-a1-0-4mm-perfeito.png"
+    },
+    {
+      "id": "book-nook-harry-potter",
+      "nome": "Book Nook Harry Potter (Luminária)",
+      "categoria": "Harry Potter",
+      "descricao": "Diorama Book Nook completo para estante com encaixe para iluminação interna.",
+      "altura_mm": 797.7,
+      "dimensoes_mm": [
+        797.7,
+        502.1,
+        3.0
+      ],
+      "preco": 19.9,
+      "modelo_3d": "assets/models/book-nook-harry-potter.glb",
+      "preview_bambu": "assets/previews/book-nook-harry-potter.png",
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/book-nook-harry-potter.webp",
+      "render_capa": "assets/renders/book-nook-harry-potter.png"
+    },
+    {
+      "id": "100mm",
+      "nome": "Escultura Harry Potter (100mm)",
+      "categoria": "Harry Potter",
+      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
+      "altura_mm": 99.1,
+      "dimensoes_mm": [
+        64.5,
+        50.9,
+        99.1
+      ],
+      "preco": 19.9,
+      "modelo_3d": "assets/models/100mm.glb",
+      "preview_bambu": "assets/previews/100mm.png",
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/100mm.webp",
+      "render_capa": "assets/renders/100mm.png"
+    },
+    {
+      "id": "patronus-1",
+      "nome": "Patronus Colecionável",
+      "categoria": "Harry Potter",
+      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
+      "altura_mm": 106.0,
+      "dimensoes_mm": [
+        83.9,
+        86.1,
+        106.0
+      ],
+      "preco": 19.9,
+      "modelo_3d": "assets/models/patronus-1.glb",
+      "preview_bambu": "assets/previews/patronus-1.png",
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/patronus-1.webp",
+      "render_capa": "assets/renders/patronus-1.png"
+    },
+    {
+      "id": "v1-hp-9-34",
+      "nome": "Placa Plataforma 9 ¾ (Modelo 1)",
+      "categoria": "Harry Potter",
+      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
+      "altura_mm": 203.2,
+      "dimensoes_mm": [
+        180.8,
+        203.2,
+        3.1
+      ],
+      "preco": 19.9,
+      "modelo_3d": "assets/models/v1-hp-9-34.glb",
+      "preview_bambu": "assets/previews/v1-hp-9-34.png",
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/v1-hp-9-34.webp",
+      "render_capa": "assets/renders/v1-hp-9-34.png"
+    },
+    {
+      "id": "v2-hp-9-34",
+      "nome": "Placa Plataforma 9 ¾ (Modelo 2)",
+      "categoria": "Harry Potter",
+      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
+      "altura_mm": 203.2,
+      "dimensoes_mm": [
+        180.8,
+        203.2,
+        4.1
+      ],
+      "preco": 25.9,
+      "modelo_3d": "assets/models/v2-hp-9-34.glb",
+      "preview_bambu": "assets/previews/v2-hp-9-34.png",
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/v2-hp-9-34.webp",
+      "render_capa": "assets/renders/v2-hp-9-34.png"
+    },
+    {
+      "id": "pomo-de-ouro-harry-potter",
+      "nome": "Pomo de Ouro Harry Potter",
+      "categoria": "Harry Potter",
+      "descricao": "Pomo de Ouro colecionável com asas e base de exposição.",
+      "altura_mm": 44.3,
+      "dimensoes_mm": [
+        43.8,
+        28.4,
+        44.3
+      ],
+      "preco": 19.9,
+      "modelo_3d": "assets/models/pomo-de-ouro-harry-potter.glb",
+      "preview_bambu": null,
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/pomo-de-ouro-harry-potter.webp",
+      "render_capa": "assets/renders/pomo-de-ouro-harry-potter.png"
+    },
+    {
+      "id": "relikvie-3mf",
+      "nome": "Relíquias da Morte 3D",
+      "categoria": "Harry Potter",
+      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
+      "altura_mm": 179.0,
+      "dimensoes_mm": [
+        169.1,
+        179.0,
+        26.5
+      ],
+      "preco": 19.9,
+      "modelo_3d": "assets/models/relikvie-3mf.glb",
+      "preview_bambu": "assets/previews/relikvie-3mf.png",
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/relikvie-3mf.webp",
+      "render_capa": "assets/renders/relikvie-3mf.png"
+    },
+    {
+      "id": "funko-pop-04-albus-dumbledore-95mm",
+      "nome": "Funko Pop Albus Dumbledore",
+      "categoria": "Harry Potter — Funko Pop",
+      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
+      "altura_mm": 95.2,
+      "dimensoes_mm": [
+        59.2,
+        57.7,
+        95.2
+      ],
+      "preco": 37.9,
+      "modelo_3d": "assets/models/funko-pop-04-albus-dumbledore-95mm.glb",
+      "preview_bambu": null,
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/funko-pop-04-albus-dumbledore-95mm.webp",
+      "render_capa": "assets/renders/funko-pop-04-albus-dumbledore-95mm.png"
+    },
+    {
+      "id": "funko-pop-08-dobby-85mm",
+      "nome": "Funko Pop Dobby",
+      "categoria": "Harry Potter — Funko Pop",
+      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
+      "altura_mm": 95.7,
+      "dimensoes_mm": [
+        95.7,
+        54.8,
+        85.0
+      ],
+      "preco": 28.9,
+      "modelo_3d": "assets/models/funko-pop-08-dobby-85mm.glb",
+      "preview_bambu": null,
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/funko-pop-08-dobby-85mm.webp",
+      "render_capa": "assets/renders/funko-pop-08-dobby-85mm.png"
+    },
+    {
+      "id": "funko-pop-09-hedwig-95mm",
+      "nome": "Funko Pop Hedwig",
+      "categoria": "Harry Potter — Funko Pop",
+      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
+      "altura_mm": 95.2,
+      "dimensoes_mm": [
+        65.6,
+        63.2,
+        95.2
+      ],
+      "preco": 44.9,
+      "modelo_3d": "assets/models/funko-pop-09-hedwig-95mm.glb",
+      "preview_bambu": null,
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/funko-pop-09-hedwig-95mm.webp",
+      "render_capa": "assets/renders/funko-pop-09-hedwig-95mm.png"
+    },
+    {
+      "id": "funko-pop-03-hermione-granger-95mm",
+      "nome": "Funko Pop Hermione Granger",
+      "categoria": "Harry Potter — Funko Pop",
+      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
+      "altura_mm": 95.2,
+      "dimensoes_mm": [
+        73.9,
+        46.7,
+        95.2
+      ],
+      "preco": 34.9,
+      "modelo_3d": "assets/models/funko-pop-03-hermione-granger-95mm.glb",
+      "preview_bambu": null,
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/funko-pop-03-hermione-granger-95mm.webp",
+      "render_capa": "assets/renders/funko-pop-03-hermione-granger-95mm.png"
+    },
+    {
+      "id": "funko-pop-06-lord-voldemort-95mm",
+      "nome": "Funko Pop Lord Voldemort",
+      "categoria": "Harry Potter — Funko Pop",
+      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
+      "altura_mm": 95.2,
+      "dimensoes_mm": [
+        69.8,
+        56.4,
+        95.2
+      ],
+      "preco": 36.9,
+      "modelo_3d": "assets/models/funko-pop-06-lord-voldemort-95mm.glb",
+      "preview_bambu": null,
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/funko-pop-06-lord-voldemort-95mm.webp",
+      "render_capa": "assets/renders/funko-pop-06-lord-voldemort-95mm.png"
+    },
+    {
+      "id": "funko-pop-13-patronus-dumbledore-fenix-95mm",
+      "nome": "Funko Pop Patronus Dumbledore Fenix",
+      "categoria": "Harry Potter — Funko Pop",
+      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
+      "altura_mm": 95.2,
+      "dimensoes_mm": [
+        84.0,
+        69.6,
+        95.2
+      ],
+      "preco": 19.9,
+      "modelo_3d": "assets/models/funko-pop-13-patronus-dumbledore-fenix-95mm.glb",
+      "preview_bambu": null,
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/funko-pop-13-patronus-dumbledore-fenix-95mm.webp",
+      "render_capa": "assets/renders/funko-pop-13-patronus-dumbledore-fenix-95mm.png"
+    },
+    {
+      "id": "funko-pop-10-patronus-harry-cervo-95mm",
+      "nome": "Funko Pop Patronus Harry Cervo",
+      "categoria": "Harry Potter — Funko Pop",
+      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
+      "altura_mm": 95.2,
+      "dimensoes_mm": [
+        69.8,
+        47.7,
+        95.2
+      ],
+      "preco": 19.9,
+      "modelo_3d": "assets/models/funko-pop-10-patronus-harry-cervo-95mm.glb",
+      "preview_bambu": null,
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/funko-pop-10-patronus-harry-cervo-95mm.webp",
+      "render_capa": "assets/renders/funko-pop-10-patronus-harry-cervo-95mm.png"
+    },
+    {
+      "id": "funko-pop-11-patronus-hermione-lontra-95mm",
+      "nome": "Funko Pop Patronus Hermione Lontra",
+      "categoria": "Harry Potter — Funko Pop",
+      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
+      "altura_mm": 95.2,
+      "dimensoes_mm": [
+        60.3,
+        55.3,
+        95.2
+      ],
+      "preco": 23.9,
+      "modelo_3d": "assets/models/funko-pop-11-patronus-hermione-lontra-95mm.glb",
+      "preview_bambu": null,
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/funko-pop-11-patronus-hermione-lontra-95mm.webp",
+      "render_capa": "assets/renders/funko-pop-11-patronus-hermione-lontra-95mm.png"
+    },
+    {
+      "id": "funko-pop-14-patronus-lupin-lobo-95mm",
+      "nome": "Funko Pop Patronus Lupin Lobo",
+      "categoria": "Harry Potter — Funko Pop",
+      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
+      "altura_mm": 95.2,
+      "dimensoes_mm": [
+        85.4,
+        90.0,
+        95.2
+      ],
+      "preco": 33.9,
+      "modelo_3d": "assets/models/funko-pop-14-patronus-lupin-lobo-95mm.glb",
+      "preview_bambu": null,
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/funko-pop-14-patronus-lupin-lobo-95mm.webp",
+      "render_capa": "assets/renders/funko-pop-14-patronus-lupin-lobo-95mm.png"
+    },
+    {
+      "id": "funko-pop-12-patronus-snape-corca-95mm",
+      "nome": "Funko Pop Patronus Snape Corca",
+      "categoria": "Harry Potter — Funko Pop",
+      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
+      "altura_mm": 95.2,
+      "dimensoes_mm": [
+        78.7,
+        78.8,
+        95.2
+      ],
+      "preco": 21.9,
+      "modelo_3d": "assets/models/funko-pop-12-patronus-snape-corca-95mm.glb",
+      "preview_bambu": null,
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/funko-pop-12-patronus-snape-corca-95mm.webp",
+      "render_capa": "assets/renders/funko-pop-12-patronus-snape-corca-95mm.png"
+    },
+    {
+      "id": "funko-pop-02-ron-weasley-95mm",
+      "nome": "Funko Pop Ron Weasley",
+      "categoria": "Harry Potter — Funko Pop",
+      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
+      "altura_mm": 95.2,
+      "dimensoes_mm": [
+        66.3,
+        65.2,
+        95.2
+      ],
+      "preco": 38.9,
+      "modelo_3d": "assets/models/funko-pop-02-ron-weasley-95mm.glb",
+      "preview_bambu": null,
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/funko-pop-02-ron-weasley-95mm.webp",
+      "render_capa": "assets/renders/funko-pop-02-ron-weasley-95mm.png"
+    },
+    {
+      "id": "funko-pop-05-severus-snape-95mm",
+      "nome": "Funko Pop Severus Snape",
+      "categoria": "Harry Potter — Funko Pop",
+      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
+      "altura_mm": 95.2,
+      "dimensoes_mm": [
+        62.2,
+        60.1,
+        95.2
+      ],
+      "preco": 43.9,
+      "modelo_3d": "assets/models/funko-pop-05-severus-snape-95mm.glb",
+      "preview_bambu": null,
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/funko-pop-05-severus-snape-95mm.webp",
+      "render_capa": "assets/renders/funko-pop-05-severus-snape-95mm.png"
+    },
+    {
+      "id": "anatomisches-herz-schlusselanhanger",
+      "nome": "Chaveiro Coração Anatômico",
+      "categoria": "Personalizados",
+      "descricao": "Chaveiro em formato de coração anatômico — ótimo presente para área da saúde.",
+      "altura_mm": 33.5,
+      "dimensoes_mm": [
+        21.7,
+        21.0,
+        33.5
+      ],
+      "preco": 19.9,
+      "modelo_3d": "assets/models/anatomisches-herz-schlusselanhanger.glb",
+      "preview_bambu": "assets/previews/anatomisches-herz-schlusselanhanger.png",
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/anatomisches-herz-schlusselanhanger.webp",
+      "render_capa": "assets/renders/anatomisches-herz-schlusselanhanger.png"
+    },
+    {
+      "id": "dra-ana-helisa-porta-canetas",
+      "nome": "Porta-Canetas Personalizado",
+      "categoria": "Personalizados",
+      "descricao": "Porta-canetas personalizado com nome/profissão sob encomenda.",
+      "altura_mm": 122.5,
+      "dimensoes_mm": [
+        116.0,
+        75.9,
+        122.5
+      ],
+      "preco": 44.9,
+      "modelo_3d": "assets/models/dra-ana-helisa-porta-canetas.glb",
+      "preview_bambu": null,
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/dra-ana-helisa-porta-canetas.webp",
+      "render_capa": "assets/renders/dra-ana-helisa-porta-canetas.png"
+    },
+    {
+      "id": "medical-chinese-collar",
+      "nome": "Suporte / Colar Médico 3D",
+      "categoria": "Personalizados",
+      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
+      "altura_mm": 309.3,
+      "dimensoes_mm": [
+        309.3,
+        130.0,
+        204.9
+      ],
+      "preco": 99.9,
+      "modelo_3d": "assets/models/medical-chinese-collar.glb",
+      "preview_bambu": "assets/previews/medical-chinese-collar.png",
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/medical-chinese-collar.webp",
+      "render_capa": "assets/renders/medical-chinese-collar.png"
+    },
+    {
+      "id": "laptop-stand-all",
+      "nome": "Suporte de Notebook Ergonômico",
+      "categoria": "Utilitários",
+      "descricao": "Suporte articulado resistente para notebook, impresso em PLA de alta qualidade.",
+      "altura_mm": 560.4,
+      "dimensoes_mm": [
+        560.4,
+        498.4,
+        183.5
+      ],
+      "preco": 216.9,
+      "modelo_3d": "assets/models/laptop-stand-all.glb",
+      "preview_bambu": "assets/previews/laptop-stand-all.png",
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/laptop-stand-all.webp",
+      "render_capa": "assets/renders/laptop-stand-all.png"
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Engenheiro Maker 3D — Catálogo 3D Interativo</title>
+  <meta name="description" content="Catálogo interativo 3D da Engenheiro Maker 3D. Gire as peças em 360°, escolha sua cor e peça direto no Instagram @EngenheiroMaker3D." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <path d="M14 2L25 8.5V19.5L14 26L3 19.5V8.5L14 2Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M14 14L25 8.5M14 14V26M14 14L3 8.5" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 id="store-name">Engenheiro Maker 3D</h1>
+          <p class="brand-sub">Impressão 3D sob encomenda • Toque em qualquer peça para girar em 360°</p>
+        </div>
+      </div>
+
+      <a id="header-ig-link" class="ig-pill" href="https://ig.me/m/EngenheiroMaker3D" target="_blank" rel="noopener noreferrer" aria-label="Abrir Direct do Instagram @EngenheiroMaker3D">
+        <span class="ig-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </span>
+        <span id="header-ig-handle">@EngenheiroMaker3D</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls-bar" aria-label="Filtros do catálogo">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <input id="search-input" type="search" placeholder="Buscar peça (ex: Harry, Dobby, Suporte...)" autocomplete="off" />
+      </div>
+
+      <div id="category-tabs" class="category-tabs" role="tablist" aria-label="Categorias"></div>
+    </section>
+
+    <div class="status-row">
+      <span id="results-count">Carregando peças 3D...</span>
+      <span class="hint-360">↻ Modelos 3D girando ao vivo</span>
+    </div>
+
+    <section id="catalog-grid" class="catalog-grid" aria-live="polite"></section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>Engenheiro Maker 3D</strong> • Peças impressas sob encomenda com acabamento profissional.</p>
+      <p class="footer-note">Quer uma peça personalizada ou em outra escala? Chama no Direct do Instagram.</p>
+    </div>
+  </footer>
+
+  <!-- Interactive 3D Product Modal -->
+  <div id="product-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-sheet">
+      <button class="modal-close" type="button" data-close-modal aria-label="Fechar detalhes">&times;</button>
+
+      <div class="modal-media">
+        <div id="modal-3d-stage" class="modal-3d-stage">
+          <canvas id="modal-3d-canvas"></canvas>
+          <div id="modal-3d-loader" class="stage-loader">Carregando 3D...</div>
+          <div class="stage-controls">
+            <button type="button" id="btn-toggle-spin" class="stage-btn" title="Pausar/Retomar rotação">⏸ Girar</button>
+            <button type="button" id="btn-reset-cam" class="stage-btn" title="Centralizar câmera">⟲ Reset</button>
+          </div>
+          <div class="stage-hint">Arraste para girar • Zoom com pinça ou scroll</div>
+        </div>
+      </div>
+
+      <div class="modal-info">
+        <span id="modal-category" class="badge"></span>
+        <h2 id="modal-title"></h2>
+
+        <div class="specs-strip">
+          <div class="spec-box">
+            <span class="spec-label">Tamanho</span>
+            <strong id="modal-height">—</strong>
+          </div>
+          <div class="spec-box">
+            <span class="spec-label">Valor</span>
+            <strong id="modal-price" class="price-highlight">—</strong>
+          </div>
+        </div>
+
+        <div class="color-picker">
+          <div class="color-picker-head">
+            <span>Escolha a cor desejada:</span>
+            <strong id="selected-color-name">Preto Fosco</strong>
+          </div>
+          <div id="color-swatches" class="color-swatches"></div>
+        </div>
+
+        <button type="button" id="modal-ig-order" class="btn-ig-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span>Pedir no Direct (@EngenheiroMaker3D)</span>
+        </button>
+
+        <div id="order-preview-box" class="order-preview-box" hidden>
+          <p class="order-preview-label">Mensagem copiada! Se o Direct não preencher sozinho, basta colar:</p>
+          <textarea id="order-preview-text" readonly rows="2"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
