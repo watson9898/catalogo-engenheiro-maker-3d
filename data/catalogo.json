@@ -33,10 +33,225 @@
   ],
   "produtos": [
     {
+      "id": "04-albus-dumbledore-20cm",
+      "nome": "Funko Albus Dumbledore • 20 cm (Montável • 6 pçs)",
+      "categoria": "Funko Pop Montáveis 20 cm",
+      "descricao": "Edição Colecionador 20 cm montável em 6 peças coloridas (sem cola, rosca M18 e encaixes de clique). Estimativa Orçamento 3D: ~116 g • ~5.3 h.",
+      "altura_mm": 200.0,
+      "dimensoes_mm": [
+        135.0,
+        120.0,
+        200.0
+      ],
+      "peso_g": 116,
+      "preco": 45.0,
+      "modelo_3d": "assets/models/montaveis/04-albus-dumbledore-20cm.glb",
+      "render_capa": "assets/renders/04-albus-dumbledore-20cm.png",
+      "render_animado": null,
+      "fotos": [
+        "assets/renders/04-albus-dumbledore-20cm.png"
+      ],
+      "destaque": true,
+      "montavel": true,
+      "pecas": [
+        {
+          "passo": 1,
+          "node": "part_01",
+          "nome": "Base Pedestal",
+          "cor": "Preto Fosco",
+          "hex": "#0f1113",
+          "role": "base",
+          "offset": [
+            0.0,
+            -0.2456,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Posicione a base pedestal chanfrada na mesa."
+        },
+        {
+          "passo": 2,
+          "node": "part_02",
+          "nome": "Corpo Roupa",
+          "cor": "Roxo / Lilas Mago",
+          "hex": "#4c386b",
+          "role": "body",
+          "offset": [
+            0.0,
+            0.1403,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Encaixe o corpo/roupa firmemente sobre os pinos inferiores."
+        },
+        {
+          "passo": 3,
+          "node": "part_03",
+          "nome": "Cabeca Rosto",
+          "cor": "Cor de Pele",
+          "hex": "#d9a88a",
+          "role": "head",
+          "offset": [
+            0.0,
+            0.5086,
+            0.0
+          ],
+          "rosca": true,
+          "dica": "Rosqueie a cabeça na Rosca M18×3,0 mm do pescoço (giro 360°)."
+        },
+        {
+          "passo": 4,
+          "node": "part_04",
+          "nome": "Olhos",
+          "cor": "Preto Brilhante",
+          "hex": "#050506",
+          "role": "eyes",
+          "offset": [
+            0.0,
+            0.5086,
+            0.3683
+          ],
+          "rosca": false,
+          "dica": "Encaixe os olhos nos pinos frontais com clique suave."
+        },
+        {
+          "passo": 5,
+          "node": "part_05",
+          "nome": "Cabelo e Barba",
+          "cor": "Prata / Branco (Cabelo e Barba)",
+          "hex": "#d6d9e0",
+          "role": "hair",
+          "offset": [
+            0.0,
+            1.0348,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Deslize a peruca oca de cima para baixo no trilho Dovetail traseiro."
+        },
+        {
+          "passo": 6,
+          "node": "part_06",
+          "nome": "Chapeu",
+          "cor": "Roxo Bordo (Chapeu)",
+          "hex": "#57243d",
+          "role": "hat",
+          "offset": [
+            0.0,
+            1.333,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Encaixe o chapéu nos pinos elásticos no topo da cabeça."
+        }
+      ],
+      "horas_est": 5.3
+    },
+    {
+      "id": "08-dobby-20cm",
+      "nome": "Funko Dobby • 20 cm (Montável • 5 pçs)",
+      "categoria": "Funko Pop Montáveis 20 cm",
+      "descricao": "Edição Colecionador 20 cm montável em 5 peças coloridas (sem cola, rosca M18 e encaixes de clique). Estimativa Orçamento 3D: ~88 g • ~4.0 h.",
+      "altura_mm": 200.0,
+      "dimensoes_mm": [
+        135.0,
+        120.0,
+        200.0
+      ],
+      "peso_g": 88,
+      "preco": 38.0,
+      "modelo_3d": "assets/models/montaveis/08-dobby-20cm.glb",
+      "render_capa": "assets/renders/08-dobby-20cm.png",
+      "render_animado": null,
+      "fotos": [
+        "assets/renders/08-dobby-20cm.png"
+      ],
+      "destaque": true,
+      "montavel": true,
+      "pecas": [
+        {
+          "passo": 1,
+          "node": "part_01",
+          "nome": "Base Pedestal",
+          "cor": "Preto Fosco",
+          "hex": "#0f1113",
+          "role": "base",
+          "offset": [
+            0.0,
+            -0.2235,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Posicione a base pedestal chanfrada na mesa."
+        },
+        {
+          "passo": 2,
+          "node": "part_02",
+          "nome": "Pernas e Sapatos",
+          "cor": "Pele Dobby",
+          "hex": "#c79e80",
+          "role": "legs",
+          "offset": [
+            0.0,
+            -0.0638,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Encaixe as pernas/botas nos pinos elásticos da base até ouvir o clique."
+        },
+        {
+          "passo": 3,
+          "node": "part_03",
+          "nome": "Corpo Roupa",
+          "cor": "Bege Trapo / Diario",
+          "hex": "#94856b",
+          "role": "body",
+          "offset": [
+            0.0,
+            0.1277,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Encaixe o corpo/roupa firmemente sobre os pinos inferiores."
+        },
+        {
+          "passo": 4,
+          "node": "part_04",
+          "nome": "Cabeca Rosto",
+          "cor": "Pele Dobby",
+          "hex": "#c79e80",
+          "role": "head",
+          "offset": [
+            0.0,
+            0.4629,
+            0.0
+          ],
+          "rosca": true,
+          "dica": "Rosqueie a cabeça na Rosca M18×3,0 mm do pescoço (giro 360°)."
+        },
+        {
+          "passo": 5,
+          "node": "part_05",
+          "nome": "Olhos",
+          "cor": "Verde Esmeralda",
+          "hex": "#1f7a2e",
+          "role": "eyes",
+          "offset": [
+            0.0,
+            0.4629,
+            0.3352
+          ],
+          "rosca": false,
+          "dica": "Encaixe os olhos nos pinos frontais com clique suave."
+        }
+      ],
+      "horas_est": 4.0
+    },
+    {
       "id": "01-harry-potter-quadribol-20cm",
-      "nome": "Harry Potter Quadribol (20 cm Montável)",
-      "categoria": "Montáveis 3D — 20 cm",
-      "descricao": "Edição Colecionador 20 cm em 10 peças coloridas separadas (sem cola, rosca M18 e encaixes com clique). Monte passo a passo no visualizador 3D antes de encomendar!",
+      "nome": "Funko Harry Potter Quadribol • 20 cm (Montável • 10 pçs)",
+      "categoria": "Funko Pop Montáveis 20 cm",
+      "descricao": "Edição Colecionador 20 cm montável em 10 peças coloridas (sem cola, rosca M18 e encaixes de clique). Estimativa Orçamento 3D: ~112 g • ~5.1 h.",
       "altura_mm": 200.0,
       "dimensoes_mm": [
         135.0,
@@ -44,7 +259,7 @@
         200.0
       ],
       "peso_g": 112,
-      "preco": 149.9,
+      "preco": 44.0,
       "modelo_3d": "assets/models/montaveis/01-harry-potter-quadribol-20cm.glb",
       "render_capa": "assets/renders/01-harry-potter-quadribol-20cm.png",
       "render_animado": null,
@@ -204,26 +419,27 @@
           "rosca": false,
           "dica": "Deslize a peruca oca de cima para baixo no trilho Dovetail até travar."
         }
-      ]
+      ],
+      "horas_est": 5.1
     },
     {
-      "id": "02-ron-weasley-20cm",
-      "nome": "Ron Weasley 20cm (20 cm Montável)",
-      "categoria": "Montáveis 3D — 20 cm",
-      "descricao": "Edição Colecionador 20 cm em 6 peças coloridas separadas (sem cola, rosca M18 e encaixes com clique). Monte passo a passo no visualizador 3D antes de encomendar!",
+      "id": "09-hedwig-20cm",
+      "nome": "Funko Hedwig • 20 cm (Montável • 4 pçs)",
+      "categoria": "Funko Pop Montáveis 20 cm",
+      "descricao": "Edição Colecionador 20 cm montável em 4 peças coloridas (sem cola, rosca M18 e encaixes de clique). Estimativa Orçamento 3D: ~88 g • ~4.0 h.",
       "altura_mm": 200.0,
       "dimensoes_mm": [
         135.0,
         120.0,
         200.0
       ],
-      "peso_g": 354,
-      "preco": 129.9,
-      "modelo_3d": "assets/models/montaveis/02-ron-weasley-20cm.glb",
-      "render_capa": "assets/renders/02-ron-weasley-20cm.png",
+      "peso_g": 88,
+      "preco": 38.0,
+      "modelo_3d": "assets/models/montaveis/09-hedwig-20cm.glb",
+      "render_capa": "assets/renders/09-hedwig-20cm.png",
       "render_animado": null,
       "fotos": [
-        "assets/renders/02-ron-weasley-20cm.png"
+        "assets/renders/09-hedwig-20cm.png"
       ],
       "destaque": true,
       "montavel": true,
@@ -232,12 +448,12 @@
           "passo": 1,
           "node": "part_01",
           "nome": "Base Pedestal",
-          "cor": "Preto Fosco",
-          "hex": "#0f1113",
+          "cor": "Marrom Tronco / Preto",
+          "hex": "#24170f",
           "role": "base",
           "offset": [
             0.0,
-            -0.2422,
+            -0.2426,
             0.0
           ],
           "rosca": false,
@@ -246,85 +462,56 @@
         {
           "passo": 2,
           "node": "part_02",
-          "nome": "Pernas e Sapatos",
-          "cor": "Cinza Escuro / Sapatos",
-          "hex": "#242429",
-          "role": "legs",
-          "offset": [
-            0.0,
-            -0.0692,
-            0.0
-          ],
-          "rosca": false,
-          "dica": "Encaixe as pernas/botas nos pinos elásticos da base até ouvir o clique."
-        },
-        {
-          "passo": 3,
-          "node": "part_03",
           "nome": "Corpo Roupa",
-          "cor": "Preto Hogwarts",
-          "hex": "#121214",
+          "cor": "Branco Neve",
+          "hex": "#ebebe6",
           "role": "body",
           "offset": [
             0.0,
-            0.1384,
+            0.1386,
             0.0
           ],
           "rosca": false,
           "dica": "Encaixe o corpo/roupa firmemente sobre os pinos inferiores."
         },
         {
-          "passo": 4,
-          "node": "part_04",
+          "passo": 3,
+          "node": "part_03",
           "nome": "Cabeca Rosto",
-          "cor": "Cor de Pele",
-          "hex": "#d9a380",
+          "cor": "Branco Neve",
+          "hex": "#ebebe6",
           "role": "head",
           "offset": [
             0.0,
-            0.5017,
+            0.5025,
             0.0
           ],
           "rosca": true,
           "dica": "Rosqueie a cabeça na Rosca M18×3,0 mm do pescoço (giro 360°)."
         },
         {
-          "passo": 5,
-          "node": "part_05",
+          "passo": 4,
+          "node": "part_04",
           "nome": "Olhos",
-          "cor": "Preto Brilhante",
-          "hex": "#050506",
+          "cor": "Amarelo Ouro / Preto",
+          "hex": "#d99e14",
           "role": "eyes",
           "offset": [
             0.0,
-            0.5017,
-            0.3633
+            0.5025,
+            0.3639
           ],
           "rosca": false,
           "dica": "Encaixe os olhos nos pinos frontais com clique suave."
-        },
-        {
-          "passo": 6,
-          "node": "part_06",
-          "nome": "Cabelo Completo",
-          "cor": "Ruivo / Laranja Queimado",
-          "hex": "#9e380f",
-          "role": "hair",
-          "offset": [
-            0.0,
-            1.0207,
-            0.0
-          ],
-          "rosca": false,
-          "dica": "Deslize a peruca oca de cima para baixo no trilho Dovetail traseiro."
         }
-      ]
+      ],
+      "horas_est": 4.0
     },
     {
       "id": "03-hermione-granger-20cm",
-      "nome": "Hermione Granger 20cm (20 cm Montável)",
-      "categoria": "Montáveis 3D — 20 cm",
-      "descricao": "Edição Colecionador 20 cm em 6 peças coloridas separadas (sem cola, rosca M18 e encaixes com clique). Monte passo a passo no visualizador 3D antes de encomendar!",
+      "nome": "Funko Hermione Granger • 20 cm (Montável • 6 pçs)",
+      "categoria": "Funko Pop Montáveis 20 cm",
+      "descricao": "Edição Colecionador 20 cm montável em 6 peças coloridas (sem cola, rosca M18 e encaixes de clique). Estimativa Orçamento 3D: ~121 g • ~5.5 h.",
       "altura_mm": 200.0,
       "dimensoes_mm": [
         135.0,
@@ -332,7 +519,7 @@
         200.0
       ],
       "peso_g": 121,
-      "preco": 129.9,
+      "preco": 46.0,
       "modelo_3d": "assets/models/montaveis/03-hermione-granger-20cm.glb",
       "render_capa": "assets/renders/03-hermione-granger-20cm.png",
       "render_animado": null,
@@ -432,241 +619,14 @@
           "rosca": false,
           "dica": "Deslize a peruca oca de cima para baixo no trilho Dovetail traseiro."
         }
-      ]
-    },
-    {
-      "id": "04-albus-dumbledore-20cm",
-      "nome": "Albus Dumbledore 20cm (20 cm Montável)",
-      "categoria": "Montáveis 3D — 20 cm",
-      "descricao": "Edição Colecionador 20 cm em 6 peças coloridas separadas (sem cola, rosca M18 e encaixes com clique). Monte passo a passo no visualizador 3D antes de encomendar!",
-      "altura_mm": 200.0,
-      "dimensoes_mm": [
-        135.0,
-        120.0,
-        200.0
       ],
-      "peso_g": 116,
-      "preco": 129.9,
-      "modelo_3d": "assets/models/montaveis/04-albus-dumbledore-20cm.glb",
-      "render_capa": "assets/renders/04-albus-dumbledore-20cm.png",
-      "render_animado": null,
-      "fotos": [
-        "assets/renders/04-albus-dumbledore-20cm.png"
-      ],
-      "destaque": true,
-      "montavel": true,
-      "pecas": [
-        {
-          "passo": 1,
-          "node": "part_01",
-          "nome": "Base Pedestal",
-          "cor": "Preto Fosco",
-          "hex": "#0f1113",
-          "role": "base",
-          "offset": [
-            0.0,
-            -0.2456,
-            0.0
-          ],
-          "rosca": false,
-          "dica": "Posicione a base pedestal chanfrada na mesa."
-        },
-        {
-          "passo": 2,
-          "node": "part_02",
-          "nome": "Corpo Roupa",
-          "cor": "Roxo / Lilas Mago",
-          "hex": "#4c386b",
-          "role": "body",
-          "offset": [
-            0.0,
-            0.1403,
-            0.0
-          ],
-          "rosca": false,
-          "dica": "Encaixe o corpo/roupa firmemente sobre os pinos inferiores."
-        },
-        {
-          "passo": 3,
-          "node": "part_03",
-          "nome": "Cabeca Rosto",
-          "cor": "Cor de Pele",
-          "hex": "#d9a88a",
-          "role": "head",
-          "offset": [
-            0.0,
-            0.5086,
-            0.0
-          ],
-          "rosca": true,
-          "dica": "Rosqueie a cabeça na Rosca M18×3,0 mm do pescoço (giro 360°)."
-        },
-        {
-          "passo": 4,
-          "node": "part_04",
-          "nome": "Olhos",
-          "cor": "Preto Brilhante",
-          "hex": "#050506",
-          "role": "eyes",
-          "offset": [
-            0.0,
-            0.5086,
-            0.3683
-          ],
-          "rosca": false,
-          "dica": "Encaixe os olhos nos pinos frontais com clique suave."
-        },
-        {
-          "passo": 5,
-          "node": "part_05",
-          "nome": "Cabelo e Barba",
-          "cor": "Prata / Branco (Cabelo e Barba)",
-          "hex": "#d6d9e0",
-          "role": "hair",
-          "offset": [
-            0.0,
-            1.0348,
-            0.0
-          ],
-          "rosca": false,
-          "dica": "Deslize a peruca oca de cima para baixo no trilho Dovetail traseiro."
-        },
-        {
-          "passo": 6,
-          "node": "part_06",
-          "nome": "Chapeu",
-          "cor": "Roxo Bordo (Chapeu)",
-          "hex": "#57243d",
-          "role": "hat",
-          "offset": [
-            0.0,
-            1.333,
-            0.0
-          ],
-          "rosca": false,
-          "dica": "Encaixe o chapéu nos pinos elásticos no topo da cabeça."
-        }
-      ]
-    },
-    {
-      "id": "05-severus-snape-20cm",
-      "nome": "Severus Snape 20cm (20 cm Montável)",
-      "categoria": "Montáveis 3D — 20 cm",
-      "descricao": "Edição Colecionador 20 cm em 6 peças coloridas separadas (sem cola, rosca M18 e encaixes com clique). Monte passo a passo no visualizador 3D antes de encomendar!",
-      "altura_mm": 200.0,
-      "dimensoes_mm": [
-        135.0,
-        120.0,
-        200.0
-      ],
-      "peso_g": 141,
-      "preco": 129.9,
-      "modelo_3d": "assets/models/montaveis/05-severus-snape-20cm.glb",
-      "render_capa": "assets/renders/05-severus-snape-20cm.png",
-      "render_animado": null,
-      "fotos": [
-        "assets/renders/05-severus-snape-20cm.png"
-      ],
-      "destaque": true,
-      "montavel": true,
-      "pecas": [
-        {
-          "passo": 1,
-          "node": "part_01",
-          "nome": "Base Pedestal",
-          "cor": "Preto Fosco",
-          "hex": "#0f1113",
-          "role": "base",
-          "offset": [
-            0.0,
-            -0.2454,
-            0.0
-          ],
-          "rosca": false,
-          "dica": "Posicione a base pedestal chanfrada na mesa."
-        },
-        {
-          "passo": 2,
-          "node": "part_02",
-          "nome": "Pernas e Sapatos",
-          "cor": "Preto / Sapatos",
-          "hex": "#1a1a1c",
-          "role": "legs",
-          "offset": [
-            0.0,
-            -0.0701,
-            0.0
-          ],
-          "rosca": false,
-          "dica": "Encaixe as pernas/botas nos pinos elásticos da base até ouvir o clique."
-        },
-        {
-          "passo": 3,
-          "node": "part_03",
-          "nome": "Corpo Roupa",
-          "cor": "Preto Sonserina",
-          "hex": "#0f1113",
-          "role": "body",
-          "offset": [
-            0.0,
-            0.1402,
-            0.0
-          ],
-          "rosca": false,
-          "dica": "Encaixe o corpo/roupa firmemente sobre os pinos inferiores."
-        },
-        {
-          "passo": 4,
-          "node": "part_04",
-          "nome": "Cabeca Rosto",
-          "cor": "Pele Clara",
-          "hex": "#d6b89e",
-          "role": "head",
-          "offset": [
-            0.0,
-            0.5083,
-            0.0
-          ],
-          "rosca": true,
-          "dica": "Rosqueie a cabeça na Rosca M18×3,0 mm do pescoço (giro 360°)."
-        },
-        {
-          "passo": 5,
-          "node": "part_05",
-          "nome": "Olhos",
-          "cor": "Preto Brilhante",
-          "hex": "#050506",
-          "role": "eyes",
-          "offset": [
-            0.0,
-            0.5083,
-            0.3681
-          ],
-          "rosca": false,
-          "dica": "Encaixe os olhos nos pinos frontais com clique suave."
-        },
-        {
-          "passo": 6,
-          "node": "part_06",
-          "nome": "Cabelo Completo",
-          "cor": "Preto",
-          "hex": "#09090a",
-          "role": "hair",
-          "offset": [
-            0.0,
-            1.0342,
-            0.0
-          ],
-          "rosca": false,
-          "dica": "Deslize a peruca oca de cima para baixo no trilho Dovetail traseiro."
-        }
-      ]
+      "horas_est": 5.5
     },
     {
       "id": "06-lord-voldemort-20cm",
-      "nome": "Lord Voldemort 20cm (20 cm Montável)",
-      "categoria": "Montáveis 3D — 20 cm",
-      "descricao": "Edição Colecionador 20 cm em 4 peças coloridas separadas (sem cola, rosca M18 e encaixes com clique). Monte passo a passo no visualizador 3D antes de encomendar!",
+      "nome": "Funko Lord Voldemort • 20 cm (Montável • 4 pçs)",
+      "categoria": "Funko Pop Montáveis 20 cm",
+      "descricao": "Edição Colecionador 20 cm montável em 4 peças coloridas (sem cola, rosca M18 e encaixes de clique). Estimativa Orçamento 3D: ~78 g • ~3.5 h.",
       "altura_mm": 200.0,
       "dimensoes_mm": [
         135.0,
@@ -674,7 +634,7 @@
         200.0
       ],
       "peso_g": 78,
-      "preco": 119.9,
+      "preco": 35.5,
       "modelo_3d": "assets/models/montaveis/06-lord-voldemort-20cm.glb",
       "render_capa": "assets/renders/06-lord-voldemort-20cm.png",
       "render_animado": null,
@@ -744,13 +704,494 @@
           "rosca": false,
           "dica": "Encaixe os olhos nos pinos frontais com clique suave."
         }
-      ]
+      ],
+      "horas_est": 3.5
+    },
+    {
+      "id": "10-patronus-cervo-20cm",
+      "nome": "Funko Patronus Cervo • 20 cm (Montável • 4 pçs)",
+      "categoria": "Funko Pop Montáveis 20 cm",
+      "descricao": "Edição Colecionador 20 cm montável em 4 peças coloridas (sem cola, rosca M18 e encaixes de clique). Estimativa Orçamento 3D: ~104 g • ~4.7 h.",
+      "altura_mm": 200.0,
+      "dimensoes_mm": [
+        135.0,
+        120.0,
+        200.0
+      ],
+      "peso_g": 104,
+      "preco": 42.0,
+      "modelo_3d": "assets/models/montaveis/10-patronus-cervo-20cm.glb",
+      "render_capa": "assets/renders/10-patronus-cervo-20cm.png",
+      "render_animado": null,
+      "fotos": [
+        "assets/renders/10-patronus-cervo-20cm.png"
+      ],
+      "destaque": true,
+      "montavel": true,
+      "pecas": [
+        {
+          "passo": 1,
+          "node": "part_01",
+          "nome": "Base Pedestal",
+          "cor": "Azul Escuro",
+          "hex": "#0d1a33",
+          "role": "base",
+          "offset": [
+            0.0,
+            -0.2429,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Posicione a base pedestal chanfrada na mesa."
+        },
+        {
+          "passo": 2,
+          "node": "part_02",
+          "nome": "Corpo Roupa",
+          "cor": "Azul Patrono",
+          "hex": "#3d94e0",
+          "role": "body",
+          "offset": [
+            0.0,
+            0.1388,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Encaixe o corpo/roupa firmemente sobre os pinos inferiores."
+        },
+        {
+          "passo": 3,
+          "node": "part_03",
+          "nome": "Cabeca Rosto",
+          "cor": "Azul Patrono",
+          "hex": "#3d94e0",
+          "role": "head",
+          "offset": [
+            0.0,
+            0.5032,
+            0.0
+          ],
+          "rosca": true,
+          "dica": "Rosqueie a cabeça na Rosca M18×3,0 mm do pescoço (giro 360°)."
+        },
+        {
+          "passo": 4,
+          "node": "part_04",
+          "nome": "Galhada",
+          "cor": "Azul Claro (Galhada)",
+          "hex": "#8cd1fa",
+          "role": "hair",
+          "offset": [
+            0.0,
+            1.0238,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Deslize a peruca oca de cima para baixo no trilho Dovetail traseiro."
+        }
+      ],
+      "horas_est": 4.7
+    },
+    {
+      "id": "12-patronus-corca-20cm",
+      "nome": "Funko Patronus Corça • 20 cm (Montável • 3 pçs)",
+      "categoria": "Funko Pop Montáveis 20 cm",
+      "descricao": "Edição Colecionador 20 cm montável em 3 peças coloridas (sem cola, rosca M18 e encaixes de clique). Estimativa Orçamento 3D: ~120 g • ~5.5 h.",
+      "altura_mm": 200.0,
+      "dimensoes_mm": [
+        135.0,
+        120.0,
+        200.0
+      ],
+      "peso_g": 120,
+      "preco": 46.0,
+      "modelo_3d": "assets/models/montaveis/12-patronus-corca-20cm.glb",
+      "render_capa": "assets/renders/12-patronus-corca-20cm.png",
+      "render_animado": null,
+      "fotos": [
+        "assets/renders/12-patronus-corca-20cm.png"
+      ],
+      "destaque": true,
+      "montavel": true,
+      "pecas": [
+        {
+          "passo": 1,
+          "node": "part_01",
+          "nome": "Base Pedestal",
+          "cor": "Azul Escuro",
+          "hex": "#0d1a33",
+          "role": "base",
+          "offset": [
+            0.0,
+            -0.2425,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Posicione a base pedestal chanfrada na mesa."
+        },
+        {
+          "passo": 2,
+          "node": "part_02",
+          "nome": "Corpo Roupa",
+          "cor": "Azul Patrono",
+          "hex": "#3d94e0",
+          "role": "body",
+          "offset": [
+            0.0,
+            0.1386,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Encaixe o corpo/roupa firmemente sobre os pinos inferiores."
+        },
+        {
+          "passo": 3,
+          "node": "part_03",
+          "nome": "Cabeca Rosto",
+          "cor": "Azul Patrono",
+          "hex": "#3d94e0",
+          "role": "head",
+          "offset": [
+            0.0,
+            0.5024,
+            0.0
+          ],
+          "rosca": true,
+          "dica": "Rosqueie a cabeça na Rosca M18×3,0 mm do pescoço (giro 360°)."
+        }
+      ],
+      "horas_est": 5.5
+    },
+    {
+      "id": "13-patronus-fenix-20cm",
+      "nome": "Funko Patronus Fênix • 20 cm (Montável • 3 pçs)",
+      "categoria": "Funko Pop Montáveis 20 cm",
+      "descricao": "Edição Colecionador 20 cm montável em 3 peças coloridas (sem cola, rosca M18 e encaixes de clique). Estimativa Orçamento 3D: ~77 g • ~3.5 h.",
+      "altura_mm": 200.0,
+      "dimensoes_mm": [
+        135.0,
+        120.0,
+        200.0
+      ],
+      "peso_g": 77,
+      "preco": 35.5,
+      "modelo_3d": "assets/models/montaveis/13-patronus-fenix-20cm.glb",
+      "render_capa": "assets/renders/13-patronus-fenix-20cm.png",
+      "render_animado": null,
+      "fotos": [
+        "assets/renders/13-patronus-fenix-20cm.png"
+      ],
+      "destaque": true,
+      "montavel": true,
+      "pecas": [
+        {
+          "passo": 1,
+          "node": "part_01",
+          "nome": "Base Pedestal",
+          "cor": "Azul Escuro",
+          "hex": "#0d1a33",
+          "role": "base",
+          "offset": [
+            0.0,
+            -0.2422,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Posicione a base pedestal chanfrada na mesa."
+        },
+        {
+          "passo": 2,
+          "node": "part_02",
+          "nome": "Corpo Roupa",
+          "cor": "Azul Patrono",
+          "hex": "#3d94e0",
+          "role": "body",
+          "offset": [
+            0.0,
+            0.1384,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Encaixe o corpo/roupa firmemente sobre os pinos inferiores."
+        },
+        {
+          "passo": 3,
+          "node": "part_03",
+          "nome": "Cabeca Rosto",
+          "cor": "Azul Claro",
+          "hex": "#59adf2",
+          "role": "head",
+          "offset": [
+            0.0,
+            0.5017,
+            0.0
+          ],
+          "rosca": true,
+          "dica": "Rosqueie a cabeça na Rosca M18×3,0 mm do pescoço (giro 360°)."
+        }
+      ],
+      "horas_est": 3.5
+    },
+    {
+      "id": "14-patronus-lobo-20cm",
+      "nome": "Funko Patronus Lobo • 20 cm (Montável • 3 pçs)",
+      "categoria": "Funko Pop Montáveis 20 cm",
+      "descricao": "Edição Colecionador 20 cm montável em 3 peças coloridas (sem cola, rosca M18 e encaixes de clique). Estimativa Orçamento 3D: ~86 g • ~3.9 h.",
+      "altura_mm": 200.0,
+      "dimensoes_mm": [
+        135.0,
+        120.0,
+        200.0
+      ],
+      "peso_g": 86,
+      "preco": 37.5,
+      "modelo_3d": "assets/models/montaveis/14-patronus-lobo-20cm.glb",
+      "render_capa": "assets/renders/14-patronus-lobo-20cm.png",
+      "render_animado": null,
+      "fotos": [
+        "assets/renders/14-patronus-lobo-20cm.png"
+      ],
+      "destaque": true,
+      "montavel": true,
+      "pecas": [
+        {
+          "passo": 1,
+          "node": "part_01",
+          "nome": "Base Pedestal",
+          "cor": "Azul Escuro",
+          "hex": "#0d1a33",
+          "role": "base",
+          "offset": [
+            0.0,
+            -0.243,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Posicione a base pedestal chanfrada na mesa."
+        },
+        {
+          "passo": 2,
+          "node": "part_02",
+          "nome": "Corpo Roupa",
+          "cor": "Azul Patrono",
+          "hex": "#3d94e0",
+          "role": "body",
+          "offset": [
+            0.0,
+            0.1389,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Encaixe o corpo/roupa firmemente sobre os pinos inferiores."
+        },
+        {
+          "passo": 3,
+          "node": "part_03",
+          "nome": "Cabeca Rosto",
+          "cor": "Azul Patrono",
+          "hex": "#3d94e0",
+          "role": "head",
+          "offset": [
+            0.0,
+            0.5034,
+            0.0
+          ],
+          "rosca": true,
+          "dica": "Rosqueie a cabeça na Rosca M18×3,0 mm do pescoço (giro 360°)."
+        }
+      ],
+      "horas_est": 3.9
+    },
+    {
+      "id": "11-patronus-lontra-20cm",
+      "nome": "Funko Patronus Lontra • 20 cm (Montável • 3 pçs)",
+      "categoria": "Funko Pop Montáveis 20 cm",
+      "descricao": "Edição Colecionador 20 cm montável em 3 peças coloridas (sem cola, rosca M18 e encaixes de clique). Estimativa Orçamento 3D: ~64 g • ~3.5 h.",
+      "altura_mm": 200.0,
+      "dimensoes_mm": [
+        135.0,
+        120.0,
+        200.0
+      ],
+      "peso_g": 64,
+      "preco": 33.5,
+      "modelo_3d": "assets/models/montaveis/11-patronus-lontra-20cm.glb",
+      "render_capa": "assets/renders/11-patronus-lontra-20cm.png",
+      "render_animado": null,
+      "fotos": [
+        "assets/renders/11-patronus-lontra-20cm.png"
+      ],
+      "destaque": true,
+      "montavel": true,
+      "pecas": [
+        {
+          "passo": 1,
+          "node": "part_01",
+          "nome": "Base Pedestal",
+          "cor": "Azul Escuro",
+          "hex": "#0d1a33",
+          "role": "base",
+          "offset": [
+            0.0,
+            -0.2432,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Posicione a base pedestal chanfrada na mesa."
+        },
+        {
+          "passo": 2,
+          "node": "part_02",
+          "nome": "Corpo Roupa",
+          "cor": "Azul Patrono",
+          "hex": "#3d94e0",
+          "role": "body",
+          "offset": [
+            0.0,
+            0.139,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Encaixe o corpo/roupa firmemente sobre os pinos inferiores."
+        },
+        {
+          "passo": 3,
+          "node": "part_03",
+          "nome": "Cabeca Rosto",
+          "cor": "Azul Patrono",
+          "hex": "#3d94e0",
+          "role": "head",
+          "offset": [
+            0.0,
+            0.5038,
+            0.0
+          ],
+          "rosca": true,
+          "dica": "Rosqueie a cabeça na Rosca M18×3,0 mm do pescoço (giro 360°)."
+        }
+      ],
+      "horas_est": 3.5
+    },
+    {
+      "id": "02-ron-weasley-20cm",
+      "nome": "Funko Ron Weasley • 20 cm (Montável • 6 pçs)",
+      "categoria": "Funko Pop Montáveis 20 cm",
+      "descricao": "Edição Colecionador 20 cm montável em 6 peças coloridas (sem cola, rosca M18 e encaixes de clique). Estimativa Orçamento 3D: ~115 g • ~5.2 h.",
+      "altura_mm": 200.0,
+      "dimensoes_mm": [
+        135.0,
+        120.0,
+        200.0
+      ],
+      "peso_g": 115,
+      "preco": 44.5,
+      "modelo_3d": "assets/models/montaveis/02-ron-weasley-20cm.glb",
+      "render_capa": "assets/renders/02-ron-weasley-20cm.png",
+      "render_animado": null,
+      "fotos": [
+        "assets/renders/02-ron-weasley-20cm.png"
+      ],
+      "destaque": true,
+      "montavel": true,
+      "pecas": [
+        {
+          "passo": 1,
+          "node": "part_01",
+          "nome": "Base Pedestal",
+          "cor": "Preto Fosco",
+          "hex": "#0f1113",
+          "role": "base",
+          "offset": [
+            0.0,
+            -0.2422,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Posicione a base pedestal chanfrada na mesa."
+        },
+        {
+          "passo": 2,
+          "node": "part_02",
+          "nome": "Pernas e Sapatos",
+          "cor": "Cinza Escuro / Sapatos",
+          "hex": "#242429",
+          "role": "legs",
+          "offset": [
+            0.0,
+            -0.0692,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Encaixe as pernas/botas nos pinos elásticos da base até ouvir o clique."
+        },
+        {
+          "passo": 3,
+          "node": "part_03",
+          "nome": "Corpo Roupa",
+          "cor": "Preto Hogwarts",
+          "hex": "#121214",
+          "role": "body",
+          "offset": [
+            0.0,
+            0.1384,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Encaixe o corpo/roupa firmemente sobre os pinos inferiores."
+        },
+        {
+          "passo": 4,
+          "node": "part_04",
+          "nome": "Cabeca Rosto",
+          "cor": "Cor de Pele",
+          "hex": "#d9a380",
+          "role": "head",
+          "offset": [
+            0.0,
+            0.5017,
+            0.0
+          ],
+          "rosca": true,
+          "dica": "Rosqueie a cabeça na Rosca M18×3,0 mm do pescoço (giro 360°)."
+        },
+        {
+          "passo": 5,
+          "node": "part_05",
+          "nome": "Olhos",
+          "cor": "Preto Brilhante",
+          "hex": "#050506",
+          "role": "eyes",
+          "offset": [
+            0.0,
+            0.5017,
+            0.3633
+          ],
+          "rosca": false,
+          "dica": "Encaixe os olhos nos pinos frontais com clique suave."
+        },
+        {
+          "passo": 6,
+          "node": "part_06",
+          "nome": "Cabelo Completo",
+          "cor": "Ruivo / Laranja Queimado",
+          "hex": "#9e380f",
+          "role": "hair",
+          "offset": [
+            0.0,
+            1.0207,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Deslize a peruca oca de cima para baixo no trilho Dovetail traseiro."
+        }
+      ],
+      "horas_est": 5.2
     },
     {
       "id": "07-rubeus-hagrid-20cm",
-      "nome": "Rubeus Hagrid 20cm (20 cm Montável)",
-      "categoria": "Montáveis 3D — 20 cm",
-      "descricao": "Edição Colecionador 20 cm em 7 peças coloridas separadas (sem cola, rosca M18 e encaixes com clique). Monte passo a passo no visualizador 3D antes de encomendar!",
+      "nome": "Funko Rubeus Hagrid • 20 cm (Montável • 7 pçs)",
+      "categoria": "Funko Pop Montáveis 20 cm",
+      "descricao": "Edição Colecionador 20 cm montável em 7 peças coloridas (sem cola, rosca M18 e encaixes de clique). Estimativa Orçamento 3D: ~134 g • ~6.1 h.",
       "altura_mm": 200.0,
       "dimensoes_mm": [
         135.0,
@@ -758,7 +1199,7 @@
         200.0
       ],
       "peso_g": 134,
-      "preco": 134.9,
+      "preco": 49.0,
       "modelo_3d": "assets/models/montaveis/07-rubeus-hagrid-20cm.glb",
       "render_capa": "assets/renders/07-rubeus-hagrid-20cm.png",
       "render_animado": null,
@@ -873,26 +1314,27 @@
           "rosca": false,
           "dica": "Encaixe a barba nos 2 pinos frontais do queixo."
         }
-      ]
+      ],
+      "horas_est": 6.1
     },
     {
-      "id": "08-dobby-20cm",
-      "nome": "Dobby 20cm (20 cm Montável)",
-      "categoria": "Montáveis 3D — 20 cm",
-      "descricao": "Edição Colecionador 20 cm em 5 peças coloridas separadas (sem cola, rosca M18 e encaixes com clique). Monte passo a passo no visualizador 3D antes de encomendar!",
+      "id": "05-severus-snape-20cm",
+      "nome": "Funko Severus Snape • 20 cm (Montável • 6 pçs)",
+      "categoria": "Funko Pop Montáveis 20 cm",
+      "descricao": "Edição Colecionador 20 cm montável em 6 peças coloridas (sem cola, rosca M18 e encaixes de clique). Estimativa Orçamento 3D: ~141 g • ~6.4 h.",
       "altura_mm": 200.0,
       "dimensoes_mm": [
         135.0,
         120.0,
         200.0
       ],
-      "peso_g": 88,
-      "preco": 124.9,
-      "modelo_3d": "assets/models/montaveis/08-dobby-20cm.glb",
-      "render_capa": "assets/renders/08-dobby-20cm.png",
+      "peso_g": 141,
+      "preco": 51.0,
+      "modelo_3d": "assets/models/montaveis/05-severus-snape-20cm.glb",
+      "render_capa": "assets/renders/05-severus-snape-20cm.png",
       "render_animado": null,
       "fotos": [
-        "assets/renders/08-dobby-20cm.png"
+        "assets/renders/05-severus-snape-20cm.png"
       ],
       "destaque": true,
       "montavel": true,
@@ -906,7 +1348,7 @@
           "role": "base",
           "offset": [
             0.0,
-            -0.2235,
+            -0.2454,
             0.0
           ],
           "rosca": false,
@@ -916,12 +1358,12 @@
           "passo": 2,
           "node": "part_02",
           "nome": "Pernas e Sapatos",
-          "cor": "Pele Dobby",
-          "hex": "#c79e80",
+          "cor": "Preto / Sapatos",
+          "hex": "#1a1a1c",
           "role": "legs",
           "offset": [
             0.0,
-            -0.0638,
+            -0.0701,
             0.0
           ],
           "rosca": false,
@@ -931,12 +1373,12 @@
           "passo": 3,
           "node": "part_03",
           "nome": "Corpo Roupa",
-          "cor": "Bege Trapo / Diario",
-          "hex": "#94856b",
+          "cor": "Preto Sonserina",
+          "hex": "#0f1113",
           "role": "body",
           "offset": [
             0.0,
-            0.1277,
+            0.1402,
             0.0
           ],
           "rosca": false,
@@ -946,12 +1388,12 @@
           "passo": 4,
           "node": "part_04",
           "nome": "Cabeca Rosto",
-          "cor": "Pele Dobby",
-          "hex": "#c79e80",
+          "cor": "Pele Clara",
+          "hex": "#d6b89e",
           "role": "head",
           "offset": [
             0.0,
-            0.4629,
+            0.5083,
             0.0
           ],
           "rosca": true,
@@ -961,468 +1403,40 @@
           "passo": 5,
           "node": "part_05",
           "nome": "Olhos",
-          "cor": "Verde Esmeralda",
-          "hex": "#1f7a2e",
+          "cor": "Preto Brilhante",
+          "hex": "#050506",
           "role": "eyes",
           "offset": [
             0.0,
-            0.4629,
-            0.3352
+            0.5083,
+            0.3681
           ],
           "rosca": false,
           "dica": "Encaixe os olhos nos pinos frontais com clique suave."
-        }
-      ]
-    },
-    {
-      "id": "09-hedwig-20cm",
-      "nome": "Hedwig 20cm (20 cm Montável)",
-      "categoria": "Montáveis 3D — 20 cm",
-      "descricao": "Edição Colecionador 20 cm em 4 peças coloridas separadas (sem cola, rosca M18 e encaixes com clique). Monte passo a passo no visualizador 3D antes de encomendar!",
-      "altura_mm": 200.0,
-      "dimensoes_mm": [
-        135.0,
-        120.0,
-        200.0
-      ],
-      "peso_g": 88,
-      "preco": 119.9,
-      "modelo_3d": "assets/models/montaveis/09-hedwig-20cm.glb",
-      "render_capa": "assets/renders/09-hedwig-20cm.png",
-      "render_animado": null,
-      "fotos": [
-        "assets/renders/09-hedwig-20cm.png"
-      ],
-      "destaque": true,
-      "montavel": true,
-      "pecas": [
-        {
-          "passo": 1,
-          "node": "part_01",
-          "nome": "Base Pedestal",
-          "cor": "Marrom Tronco / Preto",
-          "hex": "#24170f",
-          "role": "base",
-          "offset": [
-            0.0,
-            -0.2426,
-            0.0
-          ],
-          "rosca": false,
-          "dica": "Posicione a base pedestal chanfrada na mesa."
         },
         {
-          "passo": 2,
-          "node": "part_02",
-          "nome": "Corpo Roupa",
-          "cor": "Branco Neve",
-          "hex": "#ebebe6",
-          "role": "body",
-          "offset": [
-            0.0,
-            0.1386,
-            0.0
-          ],
-          "rosca": false,
-          "dica": "Encaixe o corpo/roupa firmemente sobre os pinos inferiores."
-        },
-        {
-          "passo": 3,
-          "node": "part_03",
-          "nome": "Cabeca Rosto",
-          "cor": "Branco Neve",
-          "hex": "#ebebe6",
-          "role": "head",
-          "offset": [
-            0.0,
-            0.5025,
-            0.0
-          ],
-          "rosca": true,
-          "dica": "Rosqueie a cabeça na Rosca M18×3,0 mm do pescoço (giro 360°)."
-        },
-        {
-          "passo": 4,
-          "node": "part_04",
-          "nome": "Olhos",
-          "cor": "Amarelo Ouro / Preto",
-          "hex": "#d99e14",
-          "role": "eyes",
-          "offset": [
-            0.0,
-            0.5025,
-            0.3639
-          ],
-          "rosca": false,
-          "dica": "Encaixe os olhos nos pinos frontais com clique suave."
-        }
-      ]
-    },
-    {
-      "id": "10-patronus-cervo-20cm",
-      "nome": "Patronus Cervo 20cm (20 cm Montável)",
-      "categoria": "Montáveis 3D — 20 cm",
-      "descricao": "Edição Colecionador 20 cm em 4 peças coloridas separadas (sem cola, rosca M18 e encaixes com clique). Monte passo a passo no visualizador 3D antes de encomendar!",
-      "altura_mm": 200.0,
-      "dimensoes_mm": [
-        135.0,
-        120.0,
-        200.0
-      ],
-      "peso_g": 104,
-      "preco": 119.9,
-      "modelo_3d": "assets/models/montaveis/10-patronus-cervo-20cm.glb",
-      "render_capa": "assets/renders/10-patronus-cervo-20cm.png",
-      "render_animado": null,
-      "fotos": [
-        "assets/renders/10-patronus-cervo-20cm.png"
-      ],
-      "destaque": true,
-      "montavel": true,
-      "pecas": [
-        {
-          "passo": 1,
-          "node": "part_01",
-          "nome": "Base Pedestal",
-          "cor": "Azul Escuro",
-          "hex": "#0d1a33",
-          "role": "base",
-          "offset": [
-            0.0,
-            -0.2429,
-            0.0
-          ],
-          "rosca": false,
-          "dica": "Posicione a base pedestal chanfrada na mesa."
-        },
-        {
-          "passo": 2,
-          "node": "part_02",
-          "nome": "Corpo Roupa",
-          "cor": "Azul Patrono",
-          "hex": "#3d94e0",
-          "role": "body",
-          "offset": [
-            0.0,
-            0.1388,
-            0.0
-          ],
-          "rosca": false,
-          "dica": "Encaixe o corpo/roupa firmemente sobre os pinos inferiores."
-        },
-        {
-          "passo": 3,
-          "node": "part_03",
-          "nome": "Cabeca Rosto",
-          "cor": "Azul Patrono",
-          "hex": "#3d94e0",
-          "role": "head",
-          "offset": [
-            0.0,
-            0.5032,
-            0.0
-          ],
-          "rosca": true,
-          "dica": "Rosqueie a cabeça na Rosca M18×3,0 mm do pescoço (giro 360°)."
-        },
-        {
-          "passo": 4,
-          "node": "part_04",
-          "nome": "Galhada",
-          "cor": "Azul Claro (Galhada)",
-          "hex": "#8cd1fa",
+          "passo": 6,
+          "node": "part_06",
+          "nome": "Cabelo Completo",
+          "cor": "Preto",
+          "hex": "#09090a",
           "role": "hair",
           "offset": [
             0.0,
-            1.0238,
+            1.0342,
             0.0
           ],
           "rosca": false,
           "dica": "Deslize a peruca oca de cima para baixo no trilho Dovetail traseiro."
         }
-      ]
-    },
-    {
-      "id": "11-patronus-lontra-20cm",
-      "nome": "Patronus Lontra 20cm (20 cm Montável)",
-      "categoria": "Montáveis 3D — 20 cm",
-      "descricao": "Edição Colecionador 20 cm em 3 peças coloridas separadas (sem cola, rosca M18 e encaixes com clique). Monte passo a passo no visualizador 3D antes de encomendar!",
-      "altura_mm": 200.0,
-      "dimensoes_mm": [
-        135.0,
-        120.0,
-        200.0
       ],
-      "peso_g": 64,
-      "preco": 119.9,
-      "modelo_3d": "assets/models/montaveis/11-patronus-lontra-20cm.glb",
-      "render_capa": "assets/renders/11-patronus-lontra-20cm.png",
-      "render_animado": null,
-      "fotos": [
-        "assets/renders/11-patronus-lontra-20cm.png"
-      ],
-      "destaque": true,
-      "montavel": true,
-      "pecas": [
-        {
-          "passo": 1,
-          "node": "part_01",
-          "nome": "Base Pedestal",
-          "cor": "Azul Escuro",
-          "hex": "#0d1a33",
-          "role": "base",
-          "offset": [
-            0.0,
-            -0.2432,
-            0.0
-          ],
-          "rosca": false,
-          "dica": "Posicione a base pedestal chanfrada na mesa."
-        },
-        {
-          "passo": 2,
-          "node": "part_02",
-          "nome": "Corpo Roupa",
-          "cor": "Azul Patrono",
-          "hex": "#3d94e0",
-          "role": "body",
-          "offset": [
-            0.0,
-            0.139,
-            0.0
-          ],
-          "rosca": false,
-          "dica": "Encaixe o corpo/roupa firmemente sobre os pinos inferiores."
-        },
-        {
-          "passo": 3,
-          "node": "part_03",
-          "nome": "Cabeca Rosto",
-          "cor": "Azul Patrono",
-          "hex": "#3d94e0",
-          "role": "head",
-          "offset": [
-            0.0,
-            0.5038,
-            0.0
-          ],
-          "rosca": true,
-          "dica": "Rosqueie a cabeça na Rosca M18×3,0 mm do pescoço (giro 360°)."
-        }
-      ]
-    },
-    {
-      "id": "12-patronus-corca-20cm",
-      "nome": "Patronus Corca 20cm (20 cm Montável)",
-      "categoria": "Montáveis 3D — 20 cm",
-      "descricao": "Edição Colecionador 20 cm em 3 peças coloridas separadas (sem cola, rosca M18 e encaixes com clique). Monte passo a passo no visualizador 3D antes de encomendar!",
-      "altura_mm": 200.0,
-      "dimensoes_mm": [
-        135.0,
-        120.0,
-        200.0
-      ],
-      "peso_g": 120,
-      "preco": 119.9,
-      "modelo_3d": "assets/models/montaveis/12-patronus-corca-20cm.glb",
-      "render_capa": "assets/renders/12-patronus-corca-20cm.png",
-      "render_animado": null,
-      "fotos": [
-        "assets/renders/12-patronus-corca-20cm.png"
-      ],
-      "destaque": true,
-      "montavel": true,
-      "pecas": [
-        {
-          "passo": 1,
-          "node": "part_01",
-          "nome": "Base Pedestal",
-          "cor": "Azul Escuro",
-          "hex": "#0d1a33",
-          "role": "base",
-          "offset": [
-            0.0,
-            -0.2425,
-            0.0
-          ],
-          "rosca": false,
-          "dica": "Posicione a base pedestal chanfrada na mesa."
-        },
-        {
-          "passo": 2,
-          "node": "part_02",
-          "nome": "Corpo Roupa",
-          "cor": "Azul Patrono",
-          "hex": "#3d94e0",
-          "role": "body",
-          "offset": [
-            0.0,
-            0.1386,
-            0.0
-          ],
-          "rosca": false,
-          "dica": "Encaixe o corpo/roupa firmemente sobre os pinos inferiores."
-        },
-        {
-          "passo": 3,
-          "node": "part_03",
-          "nome": "Cabeca Rosto",
-          "cor": "Azul Patrono",
-          "hex": "#3d94e0",
-          "role": "head",
-          "offset": [
-            0.0,
-            0.5024,
-            0.0
-          ],
-          "rosca": true,
-          "dica": "Rosqueie a cabeça na Rosca M18×3,0 mm do pescoço (giro 360°)."
-        }
-      ]
-    },
-    {
-      "id": "13-patronus-fenix-20cm",
-      "nome": "Patronus Fenix 20cm (20 cm Montável)",
-      "categoria": "Montáveis 3D — 20 cm",
-      "descricao": "Edição Colecionador 20 cm em 3 peças coloridas separadas (sem cola, rosca M18 e encaixes com clique). Monte passo a passo no visualizador 3D antes de encomendar!",
-      "altura_mm": 200.0,
-      "dimensoes_mm": [
-        135.0,
-        120.0,
-        200.0
-      ],
-      "peso_g": 77,
-      "preco": 119.9,
-      "modelo_3d": "assets/models/montaveis/13-patronus-fenix-20cm.glb",
-      "render_capa": "assets/renders/13-patronus-fenix-20cm.png",
-      "render_animado": null,
-      "fotos": [
-        "assets/renders/13-patronus-fenix-20cm.png"
-      ],
-      "destaque": true,
-      "montavel": true,
-      "pecas": [
-        {
-          "passo": 1,
-          "node": "part_01",
-          "nome": "Base Pedestal",
-          "cor": "Azul Escuro",
-          "hex": "#0d1a33",
-          "role": "base",
-          "offset": [
-            0.0,
-            -0.2422,
-            0.0
-          ],
-          "rosca": false,
-          "dica": "Posicione a base pedestal chanfrada na mesa."
-        },
-        {
-          "passo": 2,
-          "node": "part_02",
-          "nome": "Corpo Roupa",
-          "cor": "Azul Patrono",
-          "hex": "#3d94e0",
-          "role": "body",
-          "offset": [
-            0.0,
-            0.1384,
-            0.0
-          ],
-          "rosca": false,
-          "dica": "Encaixe o corpo/roupa firmemente sobre os pinos inferiores."
-        },
-        {
-          "passo": 3,
-          "node": "part_03",
-          "nome": "Cabeca Rosto",
-          "cor": "Azul Claro",
-          "hex": "#59adf2",
-          "role": "head",
-          "offset": [
-            0.0,
-            0.5017,
-            0.0
-          ],
-          "rosca": true,
-          "dica": "Rosqueie a cabeça na Rosca M18×3,0 mm do pescoço (giro 360°)."
-        }
-      ]
-    },
-    {
-      "id": "14-patronus-lobo-20cm",
-      "nome": "Patronus Lobo 20cm (20 cm Montável)",
-      "categoria": "Montáveis 3D — 20 cm",
-      "descricao": "Edição Colecionador 20 cm em 3 peças coloridas separadas (sem cola, rosca M18 e encaixes com clique). Monte passo a passo no visualizador 3D antes de encomendar!",
-      "altura_mm": 200.0,
-      "dimensoes_mm": [
-        135.0,
-        120.0,
-        200.0
-      ],
-      "peso_g": 86,
-      "preco": 119.9,
-      "modelo_3d": "assets/models/montaveis/14-patronus-lobo-20cm.glb",
-      "render_capa": "assets/renders/14-patronus-lobo-20cm.png",
-      "render_animado": null,
-      "fotos": [
-        "assets/renders/14-patronus-lobo-20cm.png"
-      ],
-      "destaque": true,
-      "montavel": true,
-      "pecas": [
-        {
-          "passo": 1,
-          "node": "part_01",
-          "nome": "Base Pedestal",
-          "cor": "Azul Escuro",
-          "hex": "#0d1a33",
-          "role": "base",
-          "offset": [
-            0.0,
-            -0.243,
-            0.0
-          ],
-          "rosca": false,
-          "dica": "Posicione a base pedestal chanfrada na mesa."
-        },
-        {
-          "passo": 2,
-          "node": "part_02",
-          "nome": "Corpo Roupa",
-          "cor": "Azul Patrono",
-          "hex": "#3d94e0",
-          "role": "body",
-          "offset": [
-            0.0,
-            0.1389,
-            0.0
-          ],
-          "rosca": false,
-          "dica": "Encaixe o corpo/roupa firmemente sobre os pinos inferiores."
-        },
-        {
-          "passo": 3,
-          "node": "part_03",
-          "nome": "Cabeca Rosto",
-          "cor": "Azul Patrono",
-          "hex": "#3d94e0",
-          "role": "head",
-          "offset": [
-            0.0,
-            0.5034,
-            0.0
-          ],
-          "rosca": true,
-          "dica": "Rosqueie a cabeça na Rosca M18×3,0 mm do pescoço (giro 360°)."
-        }
-      ]
+      "horas_est": 6.4
     },
     {
       "id": "15-sirius-black-cachorro-20cm",
-      "nome": "Sirius Black Cachorro 20cm (20 cm Montável)",
-      "categoria": "Montáveis 3D — 20 cm",
-      "descricao": "Edição Colecionador 20 cm em 4 peças coloridas separadas (sem cola, rosca M18 e encaixes com clique). Monte passo a passo no visualizador 3D antes de encomendar!",
+      "nome": "Funko Sirius Black Cachorro • 20 cm (Montável • 4 pçs)",
+      "categoria": "Funko Pop Montáveis 20 cm",
+      "descricao": "Edição Colecionador 20 cm montável em 4 peças coloridas (sem cola, rosca M18 e encaixes de clique). Estimativa Orçamento 3D: ~150 g • ~6.8 h.",
       "altura_mm": 200.0,
       "dimensoes_mm": [
         135.0,
@@ -1430,7 +1444,7 @@
         200.0
       ],
       "peso_g": 150,
-      "preco": 119.9,
+      "preco": 53.0,
       "modelo_3d": "assets/models/montaveis/15-sirius-black-cachorro-20cm.glb",
       "render_capa": "assets/renders/15-sirius-black-cachorro-20cm.png",
       "render_animado": null,
@@ -1500,58 +1514,315 @@
           "rosca": false,
           "dica": "Encaixe os olhos nos pinos frontais com clique suave."
         }
-      ]
+      ],
+      "horas_est": 6.8
+    },
+    {
+      "id": "funko-pop-04-albus-dumbledore-95mm",
+      "nome": "Funko Albus Dumbledore • 9,5 cm (Peça Única)",
+      "categoria": "Funko Pop Peça Única",
+      "descricao": "Funko Pop peça única em tamanho original (9,5 cm) impresso em PLA de alta definição. Estimativa Orçamento 3D: ~48 g • ~2.4 h.",
+      "altura_mm": 95.0,
+      "dimensoes_mm": [
+        59.2,
+        57.7,
+        95.2
+      ],
+      "preco": 22.5,
+      "modelo_3d": "assets/models/funko-pop-04-albus-dumbledore-95mm.glb",
+      "preview_bambu": null,
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/funko-pop-04-albus-dumbledore-95mm.webp",
+      "render_capa": "assets/renders/funko-pop-04-albus-dumbledore-95mm.png",
+      "peso_g": 48,
+      "horas_est": 2.4
+    },
+    {
+      "id": "funko-pop-08-dobby-85mm",
+      "nome": "Funko Dobby • 8,5 cm (Peça Única)",
+      "categoria": "Funko Pop Peça Única",
+      "descricao": "Funko Pop peça única em tamanho original (8,5 cm) impresso em PLA de alta definição. Estimativa Orçamento 3D: ~38 g • ~2.0 h.",
+      "altura_mm": 85.0,
+      "dimensoes_mm": [
+        95.7,
+        54.8,
+        85.0
+      ],
+      "preco": 20.0,
+      "modelo_3d": "assets/models/funko-pop-08-dobby-85mm.glb",
+      "preview_bambu": null,
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/funko-pop-08-dobby-85mm.webp",
+      "render_capa": "assets/renders/funko-pop-08-dobby-85mm.png",
+      "peso_g": 38,
+      "horas_est": 2.0
     },
     {
       "id": "funko-pop-01-harry-potter-quadribol-95mm",
-      "nome": "Funko Pop Harry Potter (Quadribol)",
-      "categoria": "Harry Potter — Funko Pop",
-      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
-      "altura_mm": 95.2,
+      "nome": "Funko Harry Potter (Quadribol) • 9,5 cm (Peça Única)",
+      "categoria": "Funko Pop Peça Única",
+      "descricao": "Funko Pop peça única em tamanho original (9,5 cm) impresso em PLA de alta definição. Estimativa Orçamento 3D: ~48 g • ~2.4 h.",
+      "altura_mm": 95.0,
       "dimensoes_mm": [
         70.1,
         57.8,
         95.2
       ],
-      "preco": 35.9,
+      "preco": 22.5,
       "modelo_3d": "assets/models/funko-pop-01-harry-potter-quadribol-95mm.glb",
       "preview_bambu": null,
       "fotos": [],
       "destaque": true,
       "render_animado": "assets/renders/funko-pop-01-harry-potter-quadribol-95mm.webp",
-      "render_capa": "assets/renders/funko-pop-01-harry-potter-quadribol-95mm.png"
+      "render_capa": "assets/renders/funko-pop-01-harry-potter-quadribol-95mm.png",
+      "peso_g": 48,
+      "horas_est": 2.4
+    },
+    {
+      "id": "funko-pop-09-hedwig-95mm",
+      "nome": "Funko Hedwig • 9,5 cm (Peça Única)",
+      "categoria": "Funko Pop Peça Única",
+      "descricao": "Funko Pop peça única em tamanho original (9,5 cm) impresso em PLA de alta definição. Estimativa Orçamento 3D: ~48 g • ~2.4 h.",
+      "altura_mm": 95.0,
+      "dimensoes_mm": [
+        65.6,
+        63.2,
+        95.2
+      ],
+      "preco": 22.5,
+      "modelo_3d": "assets/models/funko-pop-09-hedwig-95mm.glb",
+      "preview_bambu": null,
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/funko-pop-09-hedwig-95mm.webp",
+      "render_capa": "assets/renders/funko-pop-09-hedwig-95mm.png",
+      "peso_g": 48,
+      "horas_est": 2.4
+    },
+    {
+      "id": "funko-pop-03-hermione-granger-95mm",
+      "nome": "Funko Hermione Granger • 9,5 cm (Peça Única)",
+      "categoria": "Funko Pop Peça Única",
+      "descricao": "Funko Pop peça única em tamanho original (9,5 cm) impresso em PLA de alta definição. Estimativa Orçamento 3D: ~48 g • ~2.4 h.",
+      "altura_mm": 95.0,
+      "dimensoes_mm": [
+        73.9,
+        46.7,
+        95.2
+      ],
+      "preco": 22.5,
+      "modelo_3d": "assets/models/funko-pop-03-hermione-granger-95mm.glb",
+      "preview_bambu": null,
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/funko-pop-03-hermione-granger-95mm.webp",
+      "render_capa": "assets/renders/funko-pop-03-hermione-granger-95mm.png",
+      "peso_g": 48,
+      "horas_est": 2.4
+    },
+    {
+      "id": "funko-pop-06-lord-voldemort-95mm",
+      "nome": "Funko Lord Voldemort • 9,5 cm (Peça Única)",
+      "categoria": "Funko Pop Peça Única",
+      "descricao": "Funko Pop peça única em tamanho original (9,5 cm) impresso em PLA de alta definição. Estimativa Orçamento 3D: ~48 g • ~2.4 h.",
+      "altura_mm": 95.0,
+      "dimensoes_mm": [
+        69.8,
+        56.4,
+        95.2
+      ],
+      "preco": 22.5,
+      "modelo_3d": "assets/models/funko-pop-06-lord-voldemort-95mm.glb",
+      "preview_bambu": null,
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/funko-pop-06-lord-voldemort-95mm.webp",
+      "render_capa": "assets/renders/funko-pop-06-lord-voldemort-95mm.png",
+      "peso_g": 48,
+      "horas_est": 2.4
+    },
+    {
+      "id": "funko-pop-13-patronus-dumbledore-fenix-95mm",
+      "nome": "Funko Patronus Dumbledore Fênix • 9,5 cm (Peça Única)",
+      "categoria": "Funko Pop Peça Única",
+      "descricao": "Funko Pop peça única em tamanho original (9,5 cm) impresso em PLA de alta definição. Estimativa Orçamento 3D: ~48 g • ~2.4 h.",
+      "altura_mm": 95.0,
+      "dimensoes_mm": [
+        84.0,
+        69.6,
+        95.2
+      ],
+      "preco": 22.5,
+      "modelo_3d": "assets/models/funko-pop-13-patronus-dumbledore-fenix-95mm.glb",
+      "preview_bambu": null,
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/funko-pop-13-patronus-dumbledore-fenix-95mm.webp",
+      "render_capa": "assets/renders/funko-pop-13-patronus-dumbledore-fenix-95mm.png",
+      "peso_g": 48,
+      "horas_est": 2.4
+    },
+    {
+      "id": "funko-pop-10-patronus-harry-cervo-95mm",
+      "nome": "Funko Patronus Harry Cervo • 9,5 cm (Peça Única)",
+      "categoria": "Funko Pop Peça Única",
+      "descricao": "Funko Pop peça única em tamanho original (9,5 cm) impresso em PLA de alta definição. Estimativa Orçamento 3D: ~48 g • ~2.4 h.",
+      "altura_mm": 95.0,
+      "dimensoes_mm": [
+        69.8,
+        47.7,
+        95.2
+      ],
+      "preco": 22.5,
+      "modelo_3d": "assets/models/funko-pop-10-patronus-harry-cervo-95mm.glb",
+      "preview_bambu": null,
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/funko-pop-10-patronus-harry-cervo-95mm.webp",
+      "render_capa": "assets/renders/funko-pop-10-patronus-harry-cervo-95mm.png",
+      "peso_g": 48,
+      "horas_est": 2.4
+    },
+    {
+      "id": "funko-pop-11-patronus-hermione-lontra-95mm",
+      "nome": "Funko Patronus Hermione Lontra • 9,5 cm (Peça Única)",
+      "categoria": "Funko Pop Peça Única",
+      "descricao": "Funko Pop peça única em tamanho original (9,5 cm) impresso em PLA de alta definição. Estimativa Orçamento 3D: ~48 g • ~2.4 h.",
+      "altura_mm": 95.0,
+      "dimensoes_mm": [
+        60.3,
+        55.3,
+        95.2
+      ],
+      "preco": 22.5,
+      "modelo_3d": "assets/models/funko-pop-11-patronus-hermione-lontra-95mm.glb",
+      "preview_bambu": null,
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/funko-pop-11-patronus-hermione-lontra-95mm.webp",
+      "render_capa": "assets/renders/funko-pop-11-patronus-hermione-lontra-95mm.png",
+      "peso_g": 48,
+      "horas_est": 2.4
+    },
+    {
+      "id": "funko-pop-14-patronus-lupin-lobo-95mm",
+      "nome": "Funko Patronus Lupin Lobo • 9,5 cm (Peça Única)",
+      "categoria": "Funko Pop Peça Única",
+      "descricao": "Funko Pop peça única em tamanho original (9,5 cm) impresso em PLA de alta definição. Estimativa Orçamento 3D: ~48 g • ~2.4 h.",
+      "altura_mm": 95.0,
+      "dimensoes_mm": [
+        85.4,
+        90.0,
+        95.2
+      ],
+      "preco": 22.5,
+      "modelo_3d": "assets/models/funko-pop-14-patronus-lupin-lobo-95mm.glb",
+      "preview_bambu": null,
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/funko-pop-14-patronus-lupin-lobo-95mm.webp",
+      "render_capa": "assets/renders/funko-pop-14-patronus-lupin-lobo-95mm.png",
+      "peso_g": 48,
+      "horas_est": 2.4
+    },
+    {
+      "id": "funko-pop-12-patronus-snape-corca-95mm",
+      "nome": "Funko Patronus Snape Corça • 9,5 cm (Peça Única)",
+      "categoria": "Funko Pop Peça Única",
+      "descricao": "Funko Pop peça única em tamanho original (9,5 cm) impresso em PLA de alta definição. Estimativa Orçamento 3D: ~48 g • ~2.4 h.",
+      "altura_mm": 95.0,
+      "dimensoes_mm": [
+        78.7,
+        78.8,
+        95.2
+      ],
+      "preco": 22.5,
+      "modelo_3d": "assets/models/funko-pop-12-patronus-snape-corca-95mm.glb",
+      "preview_bambu": null,
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/funko-pop-12-patronus-snape-corca-95mm.webp",
+      "render_capa": "assets/renders/funko-pop-12-patronus-snape-corca-95mm.png",
+      "peso_g": 48,
+      "horas_est": 2.4
+    },
+    {
+      "id": "funko-pop-02-ron-weasley-95mm",
+      "nome": "Funko Ron Weasley • 9,5 cm (Peça Única)",
+      "categoria": "Funko Pop Peça Única",
+      "descricao": "Funko Pop peça única em tamanho original (9,5 cm) impresso em PLA de alta definição. Estimativa Orçamento 3D: ~48 g • ~2.4 h.",
+      "altura_mm": 95.0,
+      "dimensoes_mm": [
+        66.3,
+        65.2,
+        95.2
+      ],
+      "preco": 22.5,
+      "modelo_3d": "assets/models/funko-pop-02-ron-weasley-95mm.glb",
+      "preview_bambu": null,
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/funko-pop-02-ron-weasley-95mm.webp",
+      "render_capa": "assets/renders/funko-pop-02-ron-weasley-95mm.png",
+      "peso_g": 48,
+      "horas_est": 2.4
     },
     {
       "id": "funko-pop-07-rubeus-hagrid-150mm-supersized",
-      "nome": "Funko Pop Rubeus Hagrid (15cm Super Sized)",
-      "categoria": "Harry Potter — Funko Pop",
-      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
+      "nome": "Funko Rubeus Hagrid • 15 cm (Peça Única)",
+      "categoria": "Funko Pop Peça Única",
+      "descricao": "Funko Pop peça única em tamanho original (15 cm) impresso em PLA de alta definição. Estimativa Orçamento 3D: ~125 g • ~5.2 h.",
       "altura_mm": 150.0,
       "dimensoes_mm": [
         103.8,
         88.5,
         150.0
       ],
-      "preco": 121.9,
+      "preco": 39.5,
       "modelo_3d": "assets/models/funko-pop-07-rubeus-hagrid-150mm-supersized.glb",
       "preview_bambu": null,
       "fotos": [],
       "destaque": true,
       "render_animado": "assets/renders/funko-pop-07-rubeus-hagrid-150mm-supersized.webp",
-      "render_capa": "assets/renders/funko-pop-07-rubeus-hagrid-150mm-supersized.png"
+      "render_capa": "assets/renders/funko-pop-07-rubeus-hagrid-150mm-supersized.png",
+      "peso_g": 125,
+      "horas_est": 5.2
+    },
+    {
+      "id": "funko-pop-05-severus-snape-95mm",
+      "nome": "Funko Severus Snape • 9,5 cm (Peça Única)",
+      "categoria": "Funko Pop Peça Única",
+      "descricao": "Funko Pop peça única em tamanho original (9,5 cm) impresso em PLA de alta definição. Estimativa Orçamento 3D: ~48 g • ~2.4 h.",
+      "altura_mm": 95.0,
+      "dimensoes_mm": [
+        62.2,
+        60.1,
+        95.2
+      ],
+      "preco": 22.5,
+      "modelo_3d": "assets/models/funko-pop-05-severus-snape-95mm.glb",
+      "preview_bambu": null,
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/funko-pop-05-severus-snape-95mm.webp",
+      "render_capa": "assets/renders/funko-pop-05-severus-snape-95mm.png",
+      "peso_g": 48,
+      "horas_est": 2.4
     },
     {
       "id": "sirius-black-as-dog-a1-0-4mm-perfeito",
-      "nome": "Funko Pop Sirius Black (Como Cão)",
-      "categoria": "Harry Potter — Funko Pop",
-      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
-      "altura_mm": 95.3,
+      "nome": "Funko Sirius Black (Como Cão) • 9,5 cm (Peça Única)",
+      "categoria": "Funko Pop Peça Única",
+      "descricao": "Funko Pop peça única em tamanho original (9,5 cm) impresso em PLA de alta definição. Estimativa Orçamento 3D: ~48 g • ~2.4 h.",
+      "altura_mm": 95.0,
       "dimensoes_mm": [
         64.3,
         77.0,
         95.3
       ],
-      "preco": 30.9,
+      "preco": 22.5,
       "modelo_3d": "assets/models/sirius-black-as-dog-a1-0-4mm-perfeito.glb",
       "preview_bambu": null,
       "fotos": [
@@ -1562,445 +1833,220 @@
       ],
       "destaque": true,
       "render_animado": "assets/renders/sirius-black-as-dog-a1-0-4mm-perfeito.webp",
-      "render_capa": "assets/renders/sirius-black-as-dog-a1-0-4mm-perfeito.png"
-    },
-    {
-      "id": "book-nook-harry-potter",
-      "nome": "Book Nook Harry Potter (Luminária)",
-      "categoria": "Harry Potter",
-      "descricao": "Diorama Book Nook completo para estante com encaixe para iluminação interna.",
-      "altura_mm": 797.7,
-      "dimensoes_mm": [
-        797.7,
-        502.1,
-        3.0
-      ],
-      "preco": 19.9,
-      "modelo_3d": "assets/models/book-nook-harry-potter.glb",
-      "preview_bambu": "assets/previews/book-nook-harry-potter.png",
-      "fotos": [],
-      "destaque": false,
-      "render_animado": "assets/renders/book-nook-harry-potter.webp",
-      "render_capa": "assets/renders/book-nook-harry-potter.png"
+      "render_capa": "assets/renders/sirius-black-as-dog-a1-0-4mm-perfeito.png",
+      "peso_g": 48,
+      "horas_est": 2.4
     },
     {
       "id": "100mm",
-      "nome": "Escultura Harry Potter (100mm)",
-      "categoria": "Harry Potter",
-      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
-      "altura_mm": 99.1,
+      "nome": "Escultura Harry Potter • 10 cm (Peça Única)",
+      "categoria": "Colecionáveis Harry Potter",
+      "descricao": "Peça única impressa em 3D em PLA de alta definição na cor de sua preferência. Estimativa Orçamento 3D: ~55 g • ~2.5 h.",
+      "altura_mm": 100.0,
       "dimensoes_mm": [
         64.5,
         50.9,
         99.1
       ],
-      "preco": 19.9,
+      "preco": 23.5,
       "modelo_3d": "assets/models/100mm.glb",
       "preview_bambu": "assets/previews/100mm.png",
       "fotos": [],
       "destaque": false,
       "render_animado": "assets/renders/100mm.webp",
-      "render_capa": "assets/renders/100mm.png"
+      "render_capa": "assets/renders/100mm.png",
+      "peso_g": 55,
+      "horas_est": 2.5
+    },
+    {
+      "id": "book-nook-harry-potter",
+      "nome": "Livro Book Nook Harry Potter • 20,4 cm (Peça Única)",
+      "categoria": "Colecionáveis Harry Potter",
+      "descricao": "Livro Book Nook Harry Potter completo em peça única montada (caixa + tampa + 10 camadas do diorama). Estimativa Orçamento 3D: ~220 g • ~8.5 h.",
+      "altura_mm": 204.0,
+      "dimensoes_mm": [
+        146.9,
+        89.1,
+        203.9
+      ],
+      "preco": 60.0,
+      "modelo_3d": "assets/models/book-nook-harry-potter.glb",
+      "preview_bambu": "assets/previews/book-nook-harry-potter.png",
+      "fotos": [],
+      "destaque": false,
+      "render_animado": "assets/renders/book-nook-harry-potter.webp",
+      "render_capa": "assets/renders/book-nook-harry-potter.png",
+      "peso_g": 220,
+      "horas_est": 8.5
     },
     {
       "id": "patronus-1",
-      "nome": "Patronus Colecionável",
-      "categoria": "Harry Potter",
-      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
+      "nome": "Patronus Colecionável • 10,6 cm (Peça Única)",
+      "categoria": "Colecionáveis Harry Potter",
+      "descricao": "Peça única impressa em 3D em PLA de alta definição na cor de sua preferência. Estimativa Orçamento 3D: ~48 g • ~2.2 h.",
       "altura_mm": 106.0,
       "dimensoes_mm": [
         83.9,
         86.1,
         106.0
       ],
-      "preco": 19.9,
+      "preco": 22.0,
       "modelo_3d": "assets/models/patronus-1.glb",
       "preview_bambu": "assets/previews/patronus-1.png",
       "fotos": [],
       "destaque": false,
       "render_animado": "assets/renders/patronus-1.webp",
-      "render_capa": "assets/renders/patronus-1.png"
+      "render_capa": "assets/renders/patronus-1.png",
+      "peso_g": 48,
+      "horas_est": 2.2
     },
     {
       "id": "v1-hp-9-34",
-      "nome": "Placa Plataforma 9 ¾ (Modelo 1)",
-      "categoria": "Harry Potter",
-      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
-      "altura_mm": 203.2,
+      "nome": "Placa Plataforma 9 ¾ (Modelo 1) • 20,3 cm (Peça Única)",
+      "categoria": "Colecionáveis Harry Potter",
+      "descricao": "Peça única impressa em 3D em PLA de alta definição na cor de sua preferência. Estimativa Orçamento 3D: ~95 g • ~3.8 h.",
+      "altura_mm": 203.0,
       "dimensoes_mm": [
         180.8,
         203.2,
         3.1
       ],
-      "preco": 19.9,
+      "preco": 32.0,
       "modelo_3d": "assets/models/v1-hp-9-34.glb",
       "preview_bambu": "assets/previews/v1-hp-9-34.png",
       "fotos": [],
       "destaque": false,
       "render_animado": "assets/renders/v1-hp-9-34.webp",
-      "render_capa": "assets/renders/v1-hp-9-34.png"
+      "render_capa": "assets/renders/v1-hp-9-34.png",
+      "peso_g": 95,
+      "horas_est": 3.8
     },
     {
       "id": "v2-hp-9-34",
-      "nome": "Placa Plataforma 9 ¾ (Modelo 2)",
-      "categoria": "Harry Potter",
-      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
-      "altura_mm": 203.2,
+      "nome": "Placa Plataforma 9 ¾ (Modelo 2) • 20,3 cm (Peça Única)",
+      "categoria": "Colecionáveis Harry Potter",
+      "descricao": "Peça única impressa em 3D em PLA de alta definição na cor de sua preferência. Estimativa Orçamento 3D: ~95 g • ~3.8 h.",
+      "altura_mm": 203.0,
       "dimensoes_mm": [
         180.8,
         203.2,
         4.1
       ],
-      "preco": 25.9,
+      "preco": 32.0,
       "modelo_3d": "assets/models/v2-hp-9-34.glb",
       "preview_bambu": "assets/previews/v2-hp-9-34.png",
       "fotos": [],
       "destaque": false,
       "render_animado": "assets/renders/v2-hp-9-34.webp",
-      "render_capa": "assets/renders/v2-hp-9-34.png"
+      "render_capa": "assets/renders/v2-hp-9-34.png",
+      "peso_g": 95,
+      "horas_est": 3.8
     },
     {
       "id": "pomo-de-ouro-harry-potter",
-      "nome": "Pomo de Ouro Harry Potter",
-      "categoria": "Harry Potter",
-      "descricao": "Pomo de Ouro colecionável com asas e base de exposição.",
-      "altura_mm": 44.3,
+      "nome": "Pomo de Ouro Harry Potter • 4,5 cm (Peça Única)",
+      "categoria": "Colecionáveis Harry Potter",
+      "descricao": "Peça única impressa em 3D em PLA de alta definição na cor de sua preferência. Estimativa Orçamento 3D: ~22 g • ~1.2 h.",
+      "altura_mm": 45.0,
       "dimensoes_mm": [
         43.8,
         28.4,
         44.3
       ],
-      "preco": 19.9,
+      "preco": 16.0,
       "modelo_3d": "assets/models/pomo-de-ouro-harry-potter.glb",
       "preview_bambu": null,
       "fotos": [],
       "destaque": false,
       "render_animado": "assets/renders/pomo-de-ouro-harry-potter.webp",
-      "render_capa": "assets/renders/pomo-de-ouro-harry-potter.png"
+      "render_capa": "assets/renders/pomo-de-ouro-harry-potter.png",
+      "peso_g": 22,
+      "horas_est": 1.2
     },
     {
       "id": "relikvie-3mf",
-      "nome": "Relíquias da Morte 3D",
-      "categoria": "Harry Potter",
-      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
+      "nome": "Relíquias da Morte 3D • 18 cm (Peça Única)",
+      "categoria": "Colecionáveis Harry Potter",
+      "descricao": "Peça única impressa em 3D em PLA de alta definição na cor de sua preferência. Estimativa Orçamento 3D: ~65 g • ~2.8 h.",
       "altura_mm": 179.0,
       "dimensoes_mm": [
         169.1,
         179.0,
         26.5
       ],
-      "preco": 19.9,
+      "preco": 25.5,
       "modelo_3d": "assets/models/relikvie-3mf.glb",
       "preview_bambu": "assets/previews/relikvie-3mf.png",
       "fotos": [],
       "destaque": false,
       "render_animado": "assets/renders/relikvie-3mf.webp",
-      "render_capa": "assets/renders/relikvie-3mf.png"
-    },
-    {
-      "id": "funko-pop-04-albus-dumbledore-95mm",
-      "nome": "Funko Pop Albus Dumbledore",
-      "categoria": "Harry Potter — Funko Pop",
-      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
-      "altura_mm": 95.2,
-      "dimensoes_mm": [
-        59.2,
-        57.7,
-        95.2
-      ],
-      "preco": 37.9,
-      "modelo_3d": "assets/models/funko-pop-04-albus-dumbledore-95mm.glb",
-      "preview_bambu": null,
-      "fotos": [],
-      "destaque": false,
-      "render_animado": "assets/renders/funko-pop-04-albus-dumbledore-95mm.webp",
-      "render_capa": "assets/renders/funko-pop-04-albus-dumbledore-95mm.png"
-    },
-    {
-      "id": "funko-pop-08-dobby-85mm",
-      "nome": "Funko Pop Dobby",
-      "categoria": "Harry Potter — Funko Pop",
-      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
-      "altura_mm": 95.7,
-      "dimensoes_mm": [
-        95.7,
-        54.8,
-        85.0
-      ],
-      "preco": 28.9,
-      "modelo_3d": "assets/models/funko-pop-08-dobby-85mm.glb",
-      "preview_bambu": null,
-      "fotos": [],
-      "destaque": false,
-      "render_animado": "assets/renders/funko-pop-08-dobby-85mm.webp",
-      "render_capa": "assets/renders/funko-pop-08-dobby-85mm.png"
-    },
-    {
-      "id": "funko-pop-09-hedwig-95mm",
-      "nome": "Funko Pop Hedwig",
-      "categoria": "Harry Potter — Funko Pop",
-      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
-      "altura_mm": 95.2,
-      "dimensoes_mm": [
-        65.6,
-        63.2,
-        95.2
-      ],
-      "preco": 44.9,
-      "modelo_3d": "assets/models/funko-pop-09-hedwig-95mm.glb",
-      "preview_bambu": null,
-      "fotos": [],
-      "destaque": false,
-      "render_animado": "assets/renders/funko-pop-09-hedwig-95mm.webp",
-      "render_capa": "assets/renders/funko-pop-09-hedwig-95mm.png"
-    },
-    {
-      "id": "funko-pop-03-hermione-granger-95mm",
-      "nome": "Funko Pop Hermione Granger",
-      "categoria": "Harry Potter — Funko Pop",
-      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
-      "altura_mm": 95.2,
-      "dimensoes_mm": [
-        73.9,
-        46.7,
-        95.2
-      ],
-      "preco": 34.9,
-      "modelo_3d": "assets/models/funko-pop-03-hermione-granger-95mm.glb",
-      "preview_bambu": null,
-      "fotos": [],
-      "destaque": false,
-      "render_animado": "assets/renders/funko-pop-03-hermione-granger-95mm.webp",
-      "render_capa": "assets/renders/funko-pop-03-hermione-granger-95mm.png"
-    },
-    {
-      "id": "funko-pop-06-lord-voldemort-95mm",
-      "nome": "Funko Pop Lord Voldemort",
-      "categoria": "Harry Potter — Funko Pop",
-      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
-      "altura_mm": 95.2,
-      "dimensoes_mm": [
-        69.8,
-        56.4,
-        95.2
-      ],
-      "preco": 36.9,
-      "modelo_3d": "assets/models/funko-pop-06-lord-voldemort-95mm.glb",
-      "preview_bambu": null,
-      "fotos": [],
-      "destaque": false,
-      "render_animado": "assets/renders/funko-pop-06-lord-voldemort-95mm.webp",
-      "render_capa": "assets/renders/funko-pop-06-lord-voldemort-95mm.png"
-    },
-    {
-      "id": "funko-pop-13-patronus-dumbledore-fenix-95mm",
-      "nome": "Funko Pop Patronus Dumbledore Fenix",
-      "categoria": "Harry Potter — Funko Pop",
-      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
-      "altura_mm": 95.2,
-      "dimensoes_mm": [
-        84.0,
-        69.6,
-        95.2
-      ],
-      "preco": 19.9,
-      "modelo_3d": "assets/models/funko-pop-13-patronus-dumbledore-fenix-95mm.glb",
-      "preview_bambu": null,
-      "fotos": [],
-      "destaque": false,
-      "render_animado": "assets/renders/funko-pop-13-patronus-dumbledore-fenix-95mm.webp",
-      "render_capa": "assets/renders/funko-pop-13-patronus-dumbledore-fenix-95mm.png"
-    },
-    {
-      "id": "funko-pop-10-patronus-harry-cervo-95mm",
-      "nome": "Funko Pop Patronus Harry Cervo",
-      "categoria": "Harry Potter — Funko Pop",
-      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
-      "altura_mm": 95.2,
-      "dimensoes_mm": [
-        69.8,
-        47.7,
-        95.2
-      ],
-      "preco": 19.9,
-      "modelo_3d": "assets/models/funko-pop-10-patronus-harry-cervo-95mm.glb",
-      "preview_bambu": null,
-      "fotos": [],
-      "destaque": false,
-      "render_animado": "assets/renders/funko-pop-10-patronus-harry-cervo-95mm.webp",
-      "render_capa": "assets/renders/funko-pop-10-patronus-harry-cervo-95mm.png"
-    },
-    {
-      "id": "funko-pop-11-patronus-hermione-lontra-95mm",
-      "nome": "Funko Pop Patronus Hermione Lontra",
-      "categoria": "Harry Potter — Funko Pop",
-      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
-      "altura_mm": 95.2,
-      "dimensoes_mm": [
-        60.3,
-        55.3,
-        95.2
-      ],
-      "preco": 23.9,
-      "modelo_3d": "assets/models/funko-pop-11-patronus-hermione-lontra-95mm.glb",
-      "preview_bambu": null,
-      "fotos": [],
-      "destaque": false,
-      "render_animado": "assets/renders/funko-pop-11-patronus-hermione-lontra-95mm.webp",
-      "render_capa": "assets/renders/funko-pop-11-patronus-hermione-lontra-95mm.png"
-    },
-    {
-      "id": "funko-pop-14-patronus-lupin-lobo-95mm",
-      "nome": "Funko Pop Patronus Lupin Lobo",
-      "categoria": "Harry Potter — Funko Pop",
-      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
-      "altura_mm": 95.2,
-      "dimensoes_mm": [
-        85.4,
-        90.0,
-        95.2
-      ],
-      "preco": 33.9,
-      "modelo_3d": "assets/models/funko-pop-14-patronus-lupin-lobo-95mm.glb",
-      "preview_bambu": null,
-      "fotos": [],
-      "destaque": false,
-      "render_animado": "assets/renders/funko-pop-14-patronus-lupin-lobo-95mm.webp",
-      "render_capa": "assets/renders/funko-pop-14-patronus-lupin-lobo-95mm.png"
-    },
-    {
-      "id": "funko-pop-12-patronus-snape-corca-95mm",
-      "nome": "Funko Pop Patronus Snape Corca",
-      "categoria": "Harry Potter — Funko Pop",
-      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
-      "altura_mm": 95.2,
-      "dimensoes_mm": [
-        78.7,
-        78.8,
-        95.2
-      ],
-      "preco": 21.9,
-      "modelo_3d": "assets/models/funko-pop-12-patronus-snape-corca-95mm.glb",
-      "preview_bambu": null,
-      "fotos": [],
-      "destaque": false,
-      "render_animado": "assets/renders/funko-pop-12-patronus-snape-corca-95mm.webp",
-      "render_capa": "assets/renders/funko-pop-12-patronus-snape-corca-95mm.png"
-    },
-    {
-      "id": "funko-pop-02-ron-weasley-95mm",
-      "nome": "Funko Pop Ron Weasley",
-      "categoria": "Harry Potter — Funko Pop",
-      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
-      "altura_mm": 95.2,
-      "dimensoes_mm": [
-        66.3,
-        65.2,
-        95.2
-      ],
-      "preco": 38.9,
-      "modelo_3d": "assets/models/funko-pop-02-ron-weasley-95mm.glb",
-      "preview_bambu": null,
-      "fotos": [],
-      "destaque": false,
-      "render_animado": "assets/renders/funko-pop-02-ron-weasley-95mm.webp",
-      "render_capa": "assets/renders/funko-pop-02-ron-weasley-95mm.png"
-    },
-    {
-      "id": "funko-pop-05-severus-snape-95mm",
-      "nome": "Funko Pop Severus Snape",
-      "categoria": "Harry Potter — Funko Pop",
-      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
-      "altura_mm": 95.2,
-      "dimensoes_mm": [
-        62.2,
-        60.1,
-        95.2
-      ],
-      "preco": 43.9,
-      "modelo_3d": "assets/models/funko-pop-05-severus-snape-95mm.glb",
-      "preview_bambu": null,
-      "fotos": [],
-      "destaque": false,
-      "render_animado": "assets/renders/funko-pop-05-severus-snape-95mm.webp",
-      "render_capa": "assets/renders/funko-pop-05-severus-snape-95mm.png"
+      "render_capa": "assets/renders/relikvie-3mf.png",
+      "peso_g": 65,
+      "horas_est": 2.8
     },
     {
       "id": "anatomisches-herz-schlusselanhanger",
-      "nome": "Chaveiro Coração Anatômico",
-      "categoria": "Personalizados",
-      "descricao": "Chaveiro em formato de coração anatômico — ótimo presente para área da saúde.",
-      "altura_mm": 33.5,
+      "nome": "Chaveiro Coração Anatômico • 3,5 cm (Peça Única)",
+      "categoria": "Personalizados & Presentes",
+      "descricao": "Peça única impressa em 3D em PLA de alta definição na cor de sua preferência. Estimativa Orçamento 3D: ~12 g • ~0.6 h.",
+      "altura_mm": 35.0,
       "dimensoes_mm": [
         21.7,
         21.0,
         33.5
       ],
-      "preco": 19.9,
+      "preco": 15.0,
       "modelo_3d": "assets/models/anatomisches-herz-schlusselanhanger.glb",
       "preview_bambu": "assets/previews/anatomisches-herz-schlusselanhanger.png",
       "fotos": [],
       "destaque": false,
       "render_animado": "assets/renders/anatomisches-herz-schlusselanhanger.webp",
-      "render_capa": "assets/renders/anatomisches-herz-schlusselanhanger.png"
+      "render_capa": "assets/renders/anatomisches-herz-schlusselanhanger.png",
+      "peso_g": 12,
+      "horas_est": 0.6
     },
     {
-      "id": "dra-ana-helisa-porta-canetas",
-      "nome": "Porta-Canetas Personalizado",
-      "categoria": "Personalizados",
-      "descricao": "Porta-canetas personalizado com nome/profissão sob encomenda.",
-      "altura_mm": 122.5,
+      "id": "porta-canetas-personalizado",
+      "nome": "Porta-Canetas Personalizado (Seu Nome) • 12 cm (Peça Única)",
+      "categoria": "Personalizados & Presentes",
+      "descricao": "Porta-canetas personalizado com o seu nome ou profissão (sem nome gravado na versão padrão). Estimativa Orçamento 3D: ~95 g • ~3.8 h.",
+      "altura_mm": 122.0,
       "dimensoes_mm": [
         116.0,
         75.9,
         122.5
       ],
-      "preco": 44.9,
-      "modelo_3d": "assets/models/dra-ana-helisa-porta-canetas.glb",
+      "preco": 32.0,
+      "modelo_3d": "assets/models/porta-canetas-personalizado.glb",
       "preview_bambu": null,
       "fotos": [],
       "destaque": false,
       "render_animado": "assets/renders/dra-ana-helisa-porta-canetas.webp",
-      "render_capa": "assets/renders/dra-ana-helisa-porta-canetas.png"
-    },
-    {
-      "id": "medical-chinese-collar",
-      "nome": "Suporte / Colar Médico 3D",
-      "categoria": "Personalizados",
-      "descricao": "Peça impressa em 3D com acabamento de alta definição em PLA. Produzida sob encomenda na cor de sua preferência.",
-      "altura_mm": 309.3,
-      "dimensoes_mm": [
-        309.3,
-        130.0,
-        204.9
-      ],
-      "preco": 99.9,
-      "modelo_3d": "assets/models/medical-chinese-collar.glb",
-      "preview_bambu": "assets/previews/medical-chinese-collar.png",
-      "fotos": [],
-      "destaque": false,
-      "render_animado": "assets/renders/medical-chinese-collar.webp",
-      "render_capa": "assets/renders/medical-chinese-collar.png"
+      "render_capa": "assets/renders/dra-ana-helisa-porta-canetas.png",
+      "peso_g": 95,
+      "horas_est": 3.8
     },
     {
       "id": "laptop-stand-all",
-      "nome": "Suporte de Notebook Ergonômico",
+      "nome": "Suporte de Notebook Ergonômico • 24 cm (Peça Única)",
       "categoria": "Utilitários",
-      "descricao": "Suporte articulado resistente para notebook, impresso em PLA de alta qualidade.",
-      "altura_mm": 560.4,
+      "descricao": "Peça única impressa em 3D em PLA de alta definição na cor de sua preferência. Estimativa Orçamento 3D: ~165 g • ~5.5 h.",
+      "altura_mm": 240.0,
       "dimensoes_mm": [
         560.4,
         498.4,
         183.5
       ],
-      "preco": 216.9,
+      "preco": 46.0,
       "modelo_3d": "assets/models/laptop-stand-all.glb",
       "preview_bambu": "assets/previews/laptop-stand-all.png",
       "fotos": [],
       "destaque": false,
       "render_animado": "assets/renders/laptop-stand-all.webp",
-      "render_capa": "assets/renders/laptop-stand-all.png"
+      "render_capa": "assets/renders/laptop-stand-all.png",
+      "peso_g": 165,
+      "horas_est": 5.5
     }
   ],
-  "versao_catalogo": "2.0"
+  "versao_catalogo": "1.2"
 }
