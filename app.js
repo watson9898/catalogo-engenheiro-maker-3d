@@ -7,28 +7,53 @@ const LS_STATS = "em3d_stats_cache_v2";
 
 const state = {
   catalog: null,
-  tab: "all", // all | montaveis | liked | store
+  tab: "all",
   category: "Todos",
   search: "",
   activeProduct: null,
   selectedColor: null,
+  savedScrollY: 0,
   likedSet: new Set(JSON.parse(localStorage.getItem(LS_LIKED) || "[]")),
   ratedMap: JSON.parse(localStorage.getItem(LS_RATED) || "{}"),
-  stats: JSON.parse(localStorage.getItem(LS_STATS) || "{}"), // id -> { likes, rsum, rcnt }
+  stats: JSON.parse(localStorage.getItem(LS_STATS) || "{}"),
 };
 
 const els = {
   storeName: document.getElementById("store-name"),
   viewCatalog: document.getElementById("view-catalog"),
   viewStore: document.getElementById("view-store"),
+  bottomDockWrap: document.getElementById("bottom-dock-wrap"),
   searchInput: document.getElementById("search-input"),
   categoryTabs: document.getElementById("category-tabs"),
   resultsCount: document.getElementById("results-count"),
   grid: document.getElementById("catalog-grid"),
   btnHeroMontaveis: document.getElementById("btn-hero-montaveis"),
   modal: document.getElementById("product-modal"),
-  modalCategory: document.getElementById("modal-category"),
   modalTitle: document.getElementById("modal-title"),
+  studioSubtitle: document.getElementById("studio-subtitle"),
+  victoryBanner: document.getElementById("victory-banner"),
+  assemblyTray: document.getElementById("assembly-tray"),
+  asmStepLabel: document.getElementById("asm-step-label"),
+  asmProgress: document.getElementById("asm-progress"),
+  asmProgressFill: document.getElementById("asm-progress-fill"),
+  asmTip: document.getElementById("asm-tip"),
+  partsTrayScroll: document.getElementById("parts-tray-scroll"),
+  btnAsmSnap: document.getElementById("btn-asm-snap"),
+  btnAsmAll: document.getElementById("btn-asm-all"),
+  btnAsmExplode: document.getElementById("btn-asm-explode"),
+  singleTray: document.getElementById("single-tray"),
+  selectedColorName: document.getElementById("selected-color-name"),
+  singlePriceBadge: document.getElementById("single-price-badge"),
+  colorSwatches: document.getElementById("color-swatches"),
+  btnSingleLike: document.getElementById("btn-single-like"),
+  singleLikeNum: document.getElementById("single-like-num"),
+  btnSingleDetails: document.getElementById("btn-single-details"),
+  btnSingleOrder: document.getElementById("btn-single-order"),
+  detailsDrawer: document.getElementById("details-drawer"),
+  detailsScrim: document.getElementById("details-scrim"),
+  btnOpenDetails: document.getElementById("btn-open-details"),
+  btnCloseDetails: document.getElementById("btn-close-details"),
+  modalCategory: document.getElementById("modal-category"),
   modalDesc: document.getElementById("modal-desc"),
   modalHeight: document.getElementById("modal-height"),
   modalPartsCount: document.getElementById("modal-parts-count"),
@@ -38,19 +63,6 @@ const els = {
   modalLikeCount: document.getElementById("modal-like-count"),
   modalStars: document.getElementById("modal-stars"),
   modalRatingSummary: document.getElementById("modal-rating-summary"),
-  assemblyHud: document.getElementById("assembly-hud"),
-  asmStepLabel: document.getElementById("asm-step-label"),
-  asmProgress: document.getElementById("asm-progress"),
-  asmTip: document.getElementById("asm-tip"),
-  asmSlider: document.getElementById("asm-explode-slider"),
-  btnAsmNext: document.getElementById("btn-asm-next"),
-  btnAsmAll: document.getElementById("btn-asm-all"),
-  btnAsmExplode: document.getElementById("btn-asm-explode"),
-  partsSection: document.getElementById("parts-section"),
-  partsList: document.getElementById("parts-list"),
-  colorPicker: document.getElementById("color-picker"),
-  colorSwatches: document.getElementById("color-swatches"),
-  selectedColorName: document.getElementById("selected-color-name"),
   modalIgOrder: document.getElementById("modal-ig-order"),
   btnToggleSpin: document.getElementById("btn-toggle-spin"),
   btnResetCam: document.getElementById("btn-reset-cam"),
@@ -71,23 +83,37 @@ function showToast(msg) {
   els.toast.textContent = msg;
   els.toast.hidden = false;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => (els.toast.hidden = true), 3400);
+  toastTimer = setTimeout(() => (els.toast.hidden = true), 3000);
 }
 
-// ---------- Shared Cloud Likes & Ratings (CountAPI + localStorage cache) ----------
+// ---------- Bulletproof Scroll Lock (iOS Safari + Android WebView) ----------
+function lockBackgroundScroll() {
+  state.savedScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+  document.documentElement.classList.add("studio-locked");
+  document.body.classList.add("studio-locked");
+  document.body.style.top = `-${state.savedScrollY}px`;
+  els.bottomDockWrap.classList.add("hidden-dock");
+}
+
+function unlockBackgroundScroll() {
+  document.documentElement.classList.remove("studio-locked");
+  document.body.classList.remove("studio-locked");
+  document.body.style.top = "";
+  els.bottomDockWrap.classList.remove("hidden-dock");
+  window.scrollTo(0, state.savedScrollY);
+}
+
+// ---------- Shared Cloud Likes & Ratings ----------
 function keySafe(id) {
   return id.replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 48);
 }
-
 function getStat(id) {
   if (!state.stats[id]) state.stats[id] = { likes: 0, rsum: 0, rcnt: 0 };
   return state.stats[id];
 }
-
 function saveStatsCache() {
   localStorage.setItem(LS_STATS, JSON.stringify(state.stats));
 }
-
 async function fetchCounter(key) {
   try {
     const r = await fetch(`${COUNT_API}/get/${key}`);
@@ -98,7 +124,6 @@ async function fetchCounter(key) {
     return null;
   }
 }
-
 async function hitCounter(key, times = 1) {
   let val = null;
   for (let i = 0; i < times; i++) {
@@ -112,7 +137,6 @@ async function hitCounter(key, times = 1) {
   }
   return val;
 }
-
 async function syncProductStats(id) {
   const k = keySafe(id);
   const [likes, rsum, rcnt] = await Promise.all([
@@ -126,21 +150,20 @@ async function syncProductStats(id) {
   if (rcnt !== null) st.rcnt = Math.max(st.rcnt, rcnt);
   saveStatsCache();
   updateCardStatsDOM(id);
-  if (state.activeProduct && state.activeProduct.id === id) renderModalSocial(id);
+  if (state.activeProduct?.id === id) renderModalSocial(id);
 }
 
 async function toggleLike(id, ev) {
   if (ev) ev.stopPropagation();
   const st = getStat(id);
-  const already = state.likedSet.has(id);
-  if (already) {
+  if (state.likedSet.has(id)) {
     state.likedSet.delete(id);
     st.likes = Math.max(0, st.likes - 1);
-    showToast("Curtida removida dos favoritos.");
+    showToast("Curtida removida.");
   } else {
     state.likedSet.add(id);
     st.likes += 1;
-    showToast("♥ Peça curtida! Todos podem ver sua curtida.");
+    showToast("♥ Peça curtida!");
     hitCounter(`em3d_lk_${keySafe(id)}`, 1).then((v) => {
       if (v !== null) {
         st.likes = Math.max(st.likes, v);
@@ -159,7 +182,7 @@ async function toggleLike(id, ev) {
 
 async function rateProduct(id, stars) {
   if (state.ratedMap[id]) {
-    showToast(`Você já avaliou esta peça com ${state.ratedMap[id]}★!`);
+    showToast(`Você já avaliou com ${state.ratedMap[id]}★!`);
     return;
   }
   state.ratedMap[id] = stars;
@@ -170,7 +193,7 @@ async function rateProduct(id, stars) {
   saveStatsCache();
   renderModalSocial(id);
   updateCardStatsDOM(id);
-  showToast(`Obrigado! Avaliação ${stars}★ publicada.`);
+  showToast(`Avaliação ${stars}★ enviada!`);
 
   const k = keySafe(id);
   const [newSum, newCnt] = await Promise.all([
@@ -205,6 +228,8 @@ function renderModalSocial(id) {
   els.modalLikeBtn.classList.toggle("liked", liked);
   els.modalLikeText.textContent = liked ? "Curtido" : "Curtir";
   els.modalLikeCount.textContent = st.likes;
+  els.singleLikeNum.textContent = st.likes;
+  els.btnSingleLike.style.color = liked ? "#ff7ea0" : "#fff";
 
   const myRating = state.ratedMap[id] || 0;
   const avg = st.rcnt > 0 ? st.rsum / st.rcnt : 0;
@@ -214,17 +239,16 @@ function renderModalSocial(id) {
     b.type = "button";
     b.className = "star-btn" + (i <= (myRating || Math.round(avg)) ? " filled" : "");
     b.textContent = "★";
-    b.title = `Avaliar com ${i} estrela(s)`;
     b.onclick = () => rateProduct(id, i);
     els.modalStars.appendChild(b);
   }
   els.modalRatingSummary.textContent =
     st.rcnt > 0
-      ? `Nota média ${avg.toFixed(1)}★ (${st.rcnt} avaliação${st.rcnt > 1 ? "ões" : ""}) • ${st.likes} curtida${st.likes === 1 ? "" : "s"}`
-      : "Toque nas estrelas acima para avaliar esta peça!";
+      ? `Nota ${avg.toFixed(1)}★ (${st.rcnt} avaliação${st.rcnt > 1 ? "ões" : ""}) • ${st.likes} curtida${st.likes === 1 ? "" : "s"}`
+      : "Toque nas estrelas acima para avaliar!";
 }
 
-// ---------- Catalog Rendering ----------
+// ---------- Catalog Grid ----------
 function getFilteredProducts() {
   const all = state.catalog?.produtos || [];
   const q = state.search.trim().toLowerCase();
@@ -274,7 +298,7 @@ function renderGrid() {
     card.innerHTML = `
       <div class="card-media">
         ${imgSrc ? `<img src="${imgSrc}" alt="${p.nome}" loading="lazy" />` : `<div style="color:#64748b;font-weight:700;">3D</div>`}
-        ${p.montavel ? `<span class="badge-montavel">⚡ Montável (${p.pecas.length} pçs)</span>` : ""}
+        ${p.montavel ? `<span class="badge-montavel">🎮 Montar (${p.pecas.length} pçs)</span>` : ""}
         <button type="button" class="card-like-btn ${state.likedSet.has(p.id) ? "liked" : ""}" aria-label="Curtir">
           ♥ <span class="like-num">${st.likes}</span>
         </button>
@@ -295,55 +319,83 @@ function renderGrid() {
   }
 }
 
-// ---------- Interactive 3D Modal & Assembly Manual ----------
-modalViewer.onAssemblyChange = ({ total, done, nextIdx, avgExplode, parts }) => {
+// ---------- Interactive 3D Assembly Game Loop ----------
+modalViewer.onAssemblyChange = ({ total, done, selectedIdx, parts }) => {
   if (!total) return;
   els.asmProgress.textContent = `${done}/${total}`;
-  els.asmSlider.value = String(Math.round(avgExplode * 100));
-  if (nextIdx >= 0) {
-    const nxt = parts[nextIdx].meta;
-    els.asmStepLabel.textContent = `Passo ${nxt.passo}/${total} • ${nxt.nome} (${nxt.cor})`;
-    els.asmTip.textContent = nxt.dica;
-    els.btnAsmNext.textContent = nxt.rosca ? "🔩 Rosquear Próxima" : "⚡ Encaixar Próxima";
+  els.asmProgressFill.style.width = `${Math.round((done / total) * 100)}%`;
+  els.victoryBanner.hidden = done < total;
+
+  if (done === total) {
+    els.asmStepLabel.textContent = "🎉 Colecionável 100% Montado!";
+    els.asmTip.textContent = "Gire em 360° ou toque em Resetar para montar de novo!";
+    els.btnAsmSnap.textContent = "💥 Jogar de Novo";
+  } else if (selectedIdx >= 0 && parts[selectedIdx]) {
+    const sel = parts[selectedIdx];
+    const isDone = sel.target <= 0.05;
+    els.asmStepLabel.textContent = `Peça ${sel.meta.passo}: ${sel.meta.nome}`;
+    els.asmTip.textContent = sel.meta.dica;
+    els.btnAsmSnap.textContent = isDone
+      ? `↩ Soltar ${sel.meta.nome}`
+      : sel.meta.rosca
+      ? `🔩 Rosquear ${sel.meta.nome}`
+      : `⚡ Encaixar ${sel.meta.nome}`;
   } else {
-    els.asmStepLabel.textContent = "🎉 Montagem 100% Concluída!";
-    els.asmTip.textContent = "Gire o colecionável em 360° ou toque em Explodir para montar de novo!";
-    els.btnAsmNext.textContent = "💥 Desmontar Novamente";
+    els.asmStepLabel.textContent = "Selecione uma peça abaixo para encaixar";
+    els.btnAsmSnap.textContent = "⚡ Encaixar Próxima";
   }
 
-  // Update interactive parts checklist
-  els.partsList.innerHTML = "";
+  // Render horizontal game piece cards
+  els.partsTrayScroll.innerHTML = "";
   parts.forEach((p, idx) => {
     const isDone = p.target <= 0.05;
-    const row = document.createElement("div");
-    row.className = "part-item" + (isDone ? " done" : idx === nextIdx ? " active" : "");
-    row.innerHTML = `
-      <div class="part-left">
+    const isSel = idx === selectedIdx;
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "piece-card" + (isDone ? " done" : "") + (isSel ? " selected" : "");
+    card.innerHTML = `
+      <div class="piece-card-top">
         <span class="part-dot" style="background:${p.meta.hex}"></span>
-        <span><strong>${p.meta.passo}.</strong> ${p.meta.nome} <small style="color:#98a2b8">(${p.meta.cor})</small></span>
+        <span class="piece-step">${isDone ? "✓ OK" : `#${p.meta.passo}`}</span>
       </div>
-      <span>${isDone ? "✓ Encaixada" : "Toque p/ encaixar"}</span>
+      <span class="piece-name">${p.meta.nome}</span>
+      <span class="piece-color">${p.meta.cor}</span>
     `;
-    row.onclick = () => modalViewer.togglePart(idx);
-    els.partsList.appendChild(row);
+    card.onclick = () => {
+      if (isSel && !isDone) {
+        modalViewer.snapPart(idx); // 2nd tap on selected piece snaps it immediately!
+      } else {
+        modalViewer.selectPart(idx);
+      }
+    };
+    els.partsTrayScroll.appendChild(card);
+    if (isSel) {
+      card.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
   });
 };
 
 function openProductModal(p) {
   state.activeProduct = p;
+  lockBackgroundScroll();
   els.modal.hidden = false;
-  document.body.style.overflow = "hidden";
+  els.detailsDrawer.hidden = true;
+  els.victoryBanner.hidden = true;
+
+  els.modalTitle.textContent = p.nome;
+  els.studioSubtitle.textContent = p.montavel
+    ? `Modo Jogo • ${p.pecas.length} peças • ${formatBRL(p.preco)}`
+    : `Visualização 360° • ${formatBRL(p.preco)}`;
 
   els.modalCategory.textContent = p.categoria;
-  els.modalTitle.textContent = p.nome;
   els.modalDesc.textContent = p.descricao || "";
   els.modalHeight.textContent = `${Math.round(p.altura_mm || 95)} mm`;
   els.modalPartsCount.textContent = p.montavel ? `${p.pecas.length} peças` : "Peça única";
   els.modalPrice.textContent = formatBRL(p.preco);
+  els.singlePriceBadge.textContent = formatBRL(p.preco);
 
-  els.assemblyHud.hidden = !p.montavel;
-  els.partsSection.hidden = !p.montavel;
-  els.colorPicker.hidden = Boolean(p.montavel);
+  els.assemblyTray.hidden = !p.montavel;
+  els.singleTray.hidden = Boolean(p.montavel);
 
   if (!p.montavel) {
     const cores = state.catalog?.cores_padrao || [{ nome: "Preto Fosco", hex: "#23262e" }];
@@ -373,13 +425,18 @@ function openProductModal(p) {
 }
 
 function closeModal() {
+  els.detailsDrawer.hidden = true;
   els.modal.hidden = true;
-  document.body.style.overflow = "";
   modalViewer.close();
   state.activeProduct = null;
+  unlockBackgroundScroll();
 }
 
 window.fecharModalVoltar = () => {
+  if (!els.detailsDrawer.hidden) {
+    els.detailsDrawer.hidden = true;
+    return true;
+  }
   if (!els.modal.hidden) {
     closeModal();
     return true;
@@ -391,8 +448,10 @@ async function orderActiveOnInstagram() {
   const p = state.activeProduct;
   if (!p) return;
   const handle = state.catalog?.instagram_handle || "EngenheiroMaker3D";
-  const detalhe = p.montavel ? `Edição Montável 20 cm (${p.pecas.length} peças coloridas)` : `Cor: ${state.selectedColor?.nome || "A combinar"}`;
-  const msg = `Olá @${handle}! Vi no App Catálogo 3D e quero encomendar: ${p.nome} | ${detalhe} | Valor: ${formatBRL(p.preco)}`;
+  const detalhe = p.montavel
+    ? `Edição Montável 20 cm (${p.pecas.length} peças coloridas)`
+    : `Cor: ${state.selectedColor?.nome || "A combinar"}`;
+  const msg = `Olá @${handle}! Montei no App Catálogo 3D e quero encomendar: ${p.nome} | ${detalhe} | Valor: ${formatBRL(p.preco)}`;
   try {
     await navigator.clipboard.writeText(msg);
   } catch (_) {}
@@ -404,15 +463,20 @@ async function orderActiveOnInstagram() {
 
 // ---------- Wiring ----------
 document.querySelectorAll("[data-close-modal]").forEach((el) => el.addEventListener("click", closeModal));
+els.btnOpenDetails.addEventListener("click", () => (els.detailsDrawer.hidden = false));
+els.btnCloseDetails.addEventListener("click", () => (els.detailsDrawer.hidden = true));
+els.detailsScrim.addEventListener("click", () => (els.detailsDrawer.hidden = true));
+els.btnSingleDetails.addEventListener("click", () => (els.detailsDrawer.hidden = false));
+els.btnSingleLike.addEventListener("click", () => state.activeProduct && toggleLike(state.activeProduct.id));
+els.btnSingleOrder.addEventListener("click", orderActiveOnInstagram);
 els.modalLikeBtn.addEventListener("click", () => state.activeProduct && toggleLike(state.activeProduct.id));
 els.modalIgOrder.addEventListener("click", orderActiveOnInstagram);
 els.btnToggleSpin.addEventListener("click", () => {
   modalViewer.autoSpin = !modalViewer.autoSpin;
-  els.btnToggleSpin.textContent = modalViewer.autoSpin ? "⏸ Girar" : "▶ Girar";
+  els.btnToggleSpin.textContent = modalViewer.autoSpin ? "⏸" : "▶";
 });
 els.btnResetCam.addEventListener("click", () => modalViewer.resetCamera());
-els.asmSlider.addEventListener("input", (e) => modalViewer.setExplodeFactor(Number(e.target.value) / 100));
-els.btnAsmNext.addEventListener("click", () => modalViewer.assembleNext());
+els.btnAsmSnap.addEventListener("click", () => modalViewer.snapSelected());
 els.btnAsmAll.addEventListener("click", () => modalViewer.assembleAll());
 els.btnAsmExplode.addEventListener("click", () => modalViewer.explodeAll());
 els.searchInput.addEventListener("input", (e) => {
@@ -437,11 +501,10 @@ async function init() {
   }
   const res = await fetch("./data/catalogo.json");
   state.catalog = await res.json();
-  els.storeName.textContent = state.catalog.loja_nome || "Engenheiro Maker 3D";
+  els.storeName.innerHTML = `${state.catalog.loja_nome || "Engenheiro Maker 3D"} <span style="font-size:0.68rem;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(255,107,43,0.22);color:#ffb28c;vertical-align:middle;">v1.1</span>`;
   renderCategoryTabs();
   renderGrid();
 
-  // Sync top visible products' live likes/ratings from cloud in background
   const top = (state.catalog.produtos || []).slice(0, 18);
   top.forEach((p, idx) => setTimeout(() => syncProductStats(p.id), idx * 120));
 }

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <title>Engenheiro Maker 3D — Catálogo &amp; Manual de Montagem 3D</title>
-  <meta name="description" content="Explore peças em 3D interativo, monte colecionáveis passo a passo antes de comprar, curta e avalie. Loja oficial @EngenheiroMaker3D." />
+  <title>Engenheiro Maker 3D — Catálogo &amp; Jogo de Montagem 3D</title>
+  <meta name="description" content="Explore peças em 3D interativo, monte colecionáveis peça por peça como um jogo antes de comprar, curta e avalie. Loja oficial @EngenheiroMaker3D." />
   <meta name="theme-color" content="#080a0f" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -35,7 +35,7 @@
           </svg>
         </div>
         <div>
-          <h1 id="store-name">Engenheiro Maker 3D</h1>
+          <h1 id="store-name">Engenheiro Maker 3D <span style="font-size:0.68rem;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(255,107,43,0.22);color:#ffb28c;vertical-align:middle;">v1.1</span></h1>
           <p class="brand-sub">Catálogo 3D Interativo • Monte antes de comprar</p>
         </div>
       </div>
@@ -56,11 +56,11 @@
     <section id="view-catalog">
       <div class="hero-card">
         <div>
-          <span class="hero-tag">✨ NOVIDADE • MANUAL DE MONTAGEM 3D</span>
-          <h2>Monte sua peça 3D no celular antes de comprar</h2>
-          <p>Gire em 360°, exploda cada parte colorida e encaixe passo a passo com rosca M18 e travas de clique.</p>
+          <span class="hero-tag">🎮 NOVO • JOGO DE MONTAGEM 3D</span>
+          <h2>Monte sua peça 3D uma por uma antes de comprar</h2>
+          <p>Selecione cada peça na bandeja ou direto no 3D, encaixe com clique e rosca M18 em tela limpa sem menus na frente.</p>
         </div>
-        <button type="button" id="btn-hero-montaveis" class="hero-cta">Explorar Montáveis 3D →</button>
+        <button type="button" id="btn-hero-montaveis" class="hero-cta">Jogar Montáveis 3D →</button>
       </div>
 
       <section class="controls-bar" aria-label="Filtros">
@@ -86,12 +86,13 @@
       <div class="info-card">
         <h3>Sobre a Engenheiro Maker 3D</h3>
         <p>Produzimos colecionáveis multi-partes coloridos (escala 20 cm com rosca M18 e encaixes de clique sem cola) e utilitários personalizados em impressão 3D de alta definição.</p>
+        <p style="margin-top:8px;"><strong>Versão do App:</strong> <code>v1.1</code> (Modo Jogo de Montagem 3D + Visual iOS 27 Liquid Glass)</p>
       </div>
       <div class="info-card">
         <h3>Como instalar como App no iPhone (iOS) e Android</h3>
         <ul>
           <li><strong>iPhone / iPad (Safari):</strong> toque em <em>Compartilhar</em> (quadrado com seta) → <em>Adicionar à Tela de Início</em>.</li>
-          <li><strong>Android:</strong> use o APK oficial <code>EngenheiroMaker3D_v1.0.apk</code> ou toque em <em>Instalar App</em> no navegador.</li>
+          <li><strong>Android:</strong> use o APK oficial <code>EngenheiroMaker3D_v1.1.apk</code> ou toque em <em>Instalar App</em> no navegador.</li>
         </ul>
       </div>
       <div class="info-card">
@@ -102,8 +103,8 @@
     </section>
   </main>
 
-  <!-- Floating iOS 27 Bottom Dock -->
-  <div class="bottom-dock-wrap">
+  <!-- Floating iOS 27 Bottom Dock (auto-hidden when 3D studio is open!) -->
+  <div id="bottom-dock-wrap" class="bottom-dock-wrap">
     <nav class="bottom-dock lg-regular" aria-label="Navegação principal">
       <button type="button" class="dock-btn active" data-tab="all">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
@@ -124,45 +125,75 @@
     </nav>
   </div>
 
-  <!-- Interactive 3D & Assembly Modal -->
-  <div id="product-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
-    <div class="modal-backdrop" data-close-modal></div>
-    <div class="modal-sheet lg-thick">
-      <button class="modal-close" type="button" data-close-modal aria-label="Fechar">&times;</button>
+  <!-- FULLSCREEN UNOBSTRUCTED 3D STUDIO & ASSEMBLY GAME SCREEN -->
+  <div id="product-modal" class="studio-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <!-- 1. Slim Top Bar (OUTSIDE 3D canvas — NEVER covers the model!) -->
+    <header class="studio-header lg-regular">
+      <button type="button" class="studio-icon-btn" data-close-modal aria-label="Voltar">←</button>
+      <div class="studio-title-wrap">
+        <h2 id="modal-title">Carregando...</h2>
+        <span id="studio-subtitle" class="studio-sub">3D Interativo</span>
+      </div>
+      <div class="studio-header-actions">
+        <button type="button" id="btn-toggle-spin" class="studio-icon-btn" title="Girar/Pausar">⏸</button>
+        <button type="button" id="btn-reset-cam" class="studio-icon-btn" title="Centralizar câmera">⟲</button>
+        <button type="button" id="btn-open-details" class="studio-pill-btn" title="Preço, curtidas e pedido">ℹ Pedir</button>
+      </div>
+    </header>
 
-      <div class="modal-media">
-        <div class="modal-3d-stage">
-          <canvas id="modal-3d-canvas"></canvas>
-          <div id="modal-3d-loader" class="stage-loader">Carregando modelo 3D...</div>
-          <div class="stage-top-controls">
-            <button type="button" id="btn-toggle-spin" class="stage-btn">⏸ Girar</button>
-            <button type="button" id="btn-reset-cam" class="stage-btn">⟲ Reset</button>
-          </div>
+    <!-- 2. 100% CLEAN, UNOBSTRUCTED 3D VIEWPORT (ZERO menus over the canvas!) -->
+    <div class="studio-stage-wrap">
+      <canvas id="modal-3d-canvas"></canvas>
+      <div id="modal-3d-loader" class="stage-loader">Carregando modelo 3D...</div>
+      <div id="victory-banner" class="victory-banner" hidden>
+        🎉 Montagem 100% concluída!
+      </div>
+    </div>
 
-          <!-- Interactive Assembly HUD (shown for multi-part models!) -->
-          <div id="assembly-hud" class="assembly-hud lg-regular" hidden>
-            <div class="asm-step-row">
-              <strong id="asm-step-label">Manual 3D • Pronto para montar</strong>
-              <span id="asm-progress">0/0</span>
-            </div>
-            <p id="asm-tip" class="asm-tip">Arraste o controle abaixo ou toque em "Encaixar Próxima" para montar peça por peça!</p>
-            <div class="asm-slider-row">
-              <span>Montado</span>
-              <input id="asm-explode-slider" type="range" min="0" max="100" value="100" />
-              <span>Explodido</span>
-            </div>
-            <div class="asm-actions">
-              <button type="button" id="btn-asm-next" class="asm-btn primary">⚡ Encaixar Próxima</button>
-              <button type="button" id="btn-asm-all" class="asm-btn">✓ Montar Tudo</button>
-              <button type="button" id="btn-asm-explode" class="asm-btn">💥 Explodir</button>
-            </div>
-          </div>
+    <!-- 3. Dedicated Bottom Control Tray (BELOW the 3D canvas — NEVER covers the model!) -->
+    <section id="assembly-tray" class="studio-tray lg-thick" hidden>
+      <div class="tray-head">
+        <div class="tray-progress-wrap">
+          <strong id="asm-step-label">Selecione uma peça para montar</strong>
+          <span id="asm-progress" class="tray-badge">0/0</span>
         </div>
+        <div class="tray-progress-bar"><div id="asm-progress-fill"></div></div>
+        <p id="asm-tip" class="tray-tip">Toque em uma peça na bandeja abaixo (ou direto no 3D) e clique em Encaixar!</p>
       </div>
 
-      <div class="modal-info">
-        <span id="modal-category" class="badge"></span>
-        <h2 id="modal-title"></h2>
+      <!-- Horizontal Piece Cards Tray (Game-style piece selector!) -->
+      <div id="parts-tray-scroll" class="parts-tray-scroll"></div>
+
+      <!-- Compact Action Row -->
+      <div class="tray-actions">
+        <button type="button" id="btn-asm-snap" class="asm-btn primary">⚡ Encaixar Peça</button>
+        <button type="button" id="btn-asm-all" class="asm-btn">✓ Tudo</button>
+        <button type="button" id="btn-asm-explode" class="asm-btn">💥 Resetar</button>
+      </div>
+    </section>
+
+    <!-- Single-piece Color Bar (BELOW 3D canvas for non-multipart models) -->
+    <section id="single-tray" class="studio-tray lg-thick" hidden>
+      <div class="single-tray-top">
+        <span>Cor: <strong id="selected-color-name">Preto Fosco</strong></span>
+        <strong id="single-price-badge" class="price-highlight">—</strong>
+      </div>
+      <div id="color-swatches" class="color-swatches"></div>
+      <div class="tray-actions" style="margin-top:8px;">
+        <button type="button" id="btn-single-like" class="asm-btn">♥ <span id="single-like-num">0</span></button>
+        <button type="button" id="btn-single-details" class="asm-btn">★ Avaliar</button>
+        <button type="button" id="btn-single-order" class="asm-btn primary">Encomendar →</button>
+      </div>
+    </section>
+
+    <!-- Slide-up Details / Likes / Ratings / Order Sheet (only shown when user taps "Pedir / Info") -->
+    <div id="details-drawer" class="details-drawer" hidden>
+      <div class="details-scrim" id="details-scrim"></div>
+      <div class="details-sheet lg-thick">
+        <div class="details-head">
+          <span id="modal-category" class="badge"></span>
+          <button type="button" id="btn-close-details" class="studio-icon-btn" aria-label="Fechar detalhes">&times;</button>
+        </div>
         <p id="modal-desc" class="modal-desc"></p>
 
         <div class="specs-strip">
@@ -171,7 +202,6 @@
           <div class="spec-box"><span class="spec-label">Valor</span><strong id="modal-price" class="price-highlight">—</strong></div>
         </div>
 
-        <!-- Shared Likes & Star Ratings -->
         <div class="social-box">
           <div class="social-top">
             <button type="button" id="modal-like-btn" class="like-big-btn">
@@ -181,19 +211,7 @@
             </button>
             <div class="stars-row" id="modal-stars" aria-label="Avaliar de 1 a 5 estrelas"></div>
           </div>
-          <div id="modal-rating-summary" class="rating-summary">Seja o primeiro a avaliar esta peça!</div>
-        </div>
-
-        <!-- Parts list (Multi-part assembly guide) -->
-        <div id="parts-section" hidden>
-          <div style="font-size:0.8rem;font-weight:700;margin-bottom:6px;">Peças &amp; Cores (toque para encaixar/destacar):</div>
-          <div id="parts-list" class="parts-list"></div>
-        </div>
-
-        <!-- Color picker (Single-piece items) -->
-        <div id="color-picker" class="color-picker" hidden>
-          <div style="font-size:0.8rem;">Cor desejada: <strong id="selected-color-name">Preto Fosco</strong></div>
-          <div id="color-swatches" class="color-swatches"></div>
+          <div id="modal-rating-summary" class="rating-summary">Toque nas estrelas para avaliar!</div>
         </div>
 
         <button type="button" id="modal-ig-order" class="btn-ig-primary">

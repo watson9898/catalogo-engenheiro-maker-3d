@@ -16,8 +16,8 @@ function playSnapSound(isScrew = false) {
     const gain = ctx.createGain();
     osc.type = isScrew ? "triangle" : "sine";
     const now = ctx.currentTime;
-    osc.frequency.setValueAtTime(isScrew ? 260 : 520, now);
-    osc.frequency.exponentialRampToValueAtTime(isScrew ? 620 : 180, now + (isScrew ? 0.14 : 0.065));
+    osc.frequency.setValueAtTime(isScrew ? 260 : 540, now);
+    osc.frequency.exponentialRampToValueAtTime(isScrew ? 640 : 210, now + (isScrew ? 0.14 : 0.065));
     gain.gain.setValueAtTime(0.11, now);
     gain.gain.exponentialRampToValueAtTime(0.001, now + (isScrew ? 0.16 : 0.08));
     osc.connect(gain);
@@ -27,6 +27,30 @@ function playSnapSound(isScrew = false) {
   } catch (_) {}
   try {
     if (navigator.vibrate) navigator.vibrate(isScrew ? [18, 25, 22] : 22);
+  } catch (_) {}
+}
+
+function playVictoryChord() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!window._em3dAC) window._em3dAC = new AC();
+    const ctx = window._em3dAC;
+    if (ctx.state === "suspended") ctx.resume();
+    const now = ctx.currentTime;
+    [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, now + i * 0.07);
+      gain.gain.setValueAtTime(0.08, now + i * 0.07);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.28);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + i * 0.07);
+      osc.stop(now + i * 0.07 + 0.3);
+    });
+    if (navigator.vibrate) navigator.vibrate([30, 40, 30, 40, 60]);
   } catch (_) {}
 }
 
@@ -46,8 +70,10 @@ export class ModalViewer {
     this.active = false;
     this.autoSpin = true;
     this.isMultipart = false;
-    this.parts = []; // { mesh, meta, progress (0=assembled, 1=exploded), target, screwSpin }
+    this.parts = [];
+    this.selectedIdx = -1;
     this.onAssemblyChange = null;
+    this._pulseTime = 0;
 
     this.renderer = new THREE.WebGLRenderer({
       canvas,
@@ -58,31 +84,29 @@ export class ModalViewer {
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.08;
+    this.renderer.toneMappingExposure = 1.1;
 
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(36, 1, 0.05, 50);
-    this.camera.position.set(0, 0.45, 3.6);
+    this.camera.position.set(0, 0.45, 3.8);
 
-    // Studio 3-point + hemisphere lighting
-    this.scene.add(new THREE.HemisphereLight(0xf2f6ff, 0x1b2030, 1.35));
+    this.scene.add(new THREE.HemisphereLight(0xf2f6ff, 0x1b2030, 1.38));
     const key = new THREE.DirectionalLight(0xffffff, 1.85);
     key.position.set(2.8, 4.2, 3.4);
     this.scene.add(key);
-    const rim = new THREE.DirectionalLight(0xff9b6a, 0.85);
+    const rim = new THREE.DirectionalLight(0xff9b6a, 0.88);
     rim.position.set(-2.8, 2.2, -2.6);
     this.scene.add(rim);
     const fill = new THREE.DirectionalLight(0x88b4ff, 0.65);
     fill.position.set(-2.2, -0.5, 2.2);
     this.scene.add(fill);
 
-    // Subtle studio pedestal disc
     const floor = new THREE.Mesh(
-      new THREE.CircleGeometry(1.45, 48),
+      new THREE.CircleGeometry(1.5, 48),
       new THREE.MeshStandardMaterial({ color: 0x131826, roughness: 0.85, metalness: 0.1 })
     );
     floor.rotation.x = -Math.PI / 2;
-    floor.position.y = -0.95;
+    floor.position.y = -0.98;
     this.scene.add(floor);
 
     this.rootGroup = new THREE.Group();
@@ -93,7 +117,7 @@ export class ModalViewer {
     this.controls.dampingFactor = 0.07;
     this.controls.enablePan = false;
     this.controls.minDistance = 1.6;
-    this.controls.maxDistance = 7.2;
+    this.controls.maxDistance = 7.5;
 
     this.singleMat = new THREE.MeshStandardMaterial({
       color: new THREE.Color("#23262e"),
@@ -101,7 +125,7 @@ export class ModalViewer {
       metalness: 0.08,
     });
 
-    // Raycaster for direct 3D tap-to-assemble!
+    // Direct 3D Tap: 1st tap selects & highlights piece, tap on selected floating piece snaps it in!
     this.raycaster = new THREE.Raycaster();
     this.pointer = new THREE.Vector2();
     this._downPos = null;
@@ -112,18 +136,25 @@ export class ModalViewer {
       if (!this.isMultipart || !this._downPos) return;
       const dist = Math.hypot(e.clientX - this._downPos.x, e.clientY - this._downPos.y);
       this._downPos = null;
-      if (dist > 8) return; // drag orbit, not tap
+      if (dist > 8) return;
       const rect = canvas.getBoundingClientRect();
       this.pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       this.pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
       this.raycaster.setFromCamera(this.pointer, this.camera);
-      const meshes = this.parts.map((p) => p.mesh);
-      const hits = this.raycaster.intersectObjects(meshes, true);
+      const hits = this.raycaster.intersectObjects(this.parts.map((p) => p.mesh), true);
       if (hits.length > 0) {
-        let obj = hits[0].object;
+        const obj = hits[0].object;
         const idx = this.parts.findIndex((p) => p.mesh === obj || p.mesh.getObjectById(obj.id));
         if (idx >= 0) {
-          this.togglePart(idx);
+          if (this.parts[idx].target > 0.5) {
+            if (this.selectedIdx === idx) {
+              this.snapPart(idx);
+            } else {
+              this.selectPart(idx);
+            }
+          } else {
+            this.selectPart(idx);
+          }
         }
       }
     });
@@ -148,9 +179,10 @@ export class ModalViewer {
     this.autoSpin = true;
     this.isMultipart = Boolean(produto.montavel && produto.pecas && produto.pecas.length > 1);
     this.parts = [];
+    this.selectedIdx = -1;
     this.loaderEl.hidden = false;
     this.loaderEl.textContent = "Carregando modelo 3D...";
-    this.resize();
+    requestAnimationFrame(() => this.resize());
 
     while (this.rootGroup.children.length) {
       this.rootGroup.remove(this.rootGroup.children[0]);
@@ -161,30 +193,27 @@ export class ModalViewer {
       const clone = raw.clone(true);
 
       if (this.isMultipart) {
-        // Multi-part model is already centered & normalized in export_multipart_glbs.py
         this.rootGroup.add(clone);
         for (const meta of produto.pecas) {
           const obj = clone.getObjectByName(meta.node);
           if (!obj) continue;
-          // Clone material per part so highlight emissive works independently
           obj.traverse((ch) => {
-            if (ch.isMesh && ch.material) {
-              ch.material = ch.material.clone();
-            }
+            if (ch.isMesh && ch.material) ch.material = ch.material.clone();
           });
           this.parts.push({
             mesh: obj,
             meta,
             basePos: obj.position.clone(),
             offset: new THREE.Vector3(meta.offset[0], meta.offset[1], meta.offset[2]),
-            progress: 1.0, // starts exploded so the customer immediately sees every colored part!
+            progress: 1.0,
             target: 1.0,
             flash: 0,
           });
         }
+        this.selectedIdx = this.parts.length > 0 ? 0 : -1;
         this._applyPartTransforms();
-        this.camera.position.set(1.4, 0.9, 4.3);
-        this.controls.target.set(0, 0.15, 0);
+        this.camera.position.set(1.5, 0.85, 4.5);
+        this.controls.target.set(0, 0.1, 0);
       } else {
         const box = new THREE.Box3().setFromObject(clone);
         const center = box.getCenter(new THREE.Vector3());
@@ -197,12 +226,13 @@ export class ModalViewer {
           if (ch.isMesh) ch.material = this.singleMat;
         });
         this.rootGroup.add(clone);
-        this.camera.position.set(0, 0.45, 3.4);
+        this.camera.position.set(0, 0.4, 3.3);
         this.controls.target.set(0, 0, 0);
       }
 
       this.controls.update();
       this.loaderEl.hidden = true;
+      this.resize();
       this._emitAssemblyState();
     } catch (err) {
       console.error("Erro ao carregar 3D:", err);
@@ -215,50 +245,59 @@ export class ModalViewer {
   }
 
   setColor(hex) {
-    if (!this.isMultipart) {
-      this.singleMat.color.set(hex);
-    }
+    if (!this.isMultipart) this.singleMat.color.set(hex);
   }
 
   resetCamera() {
     this.rootGroup.rotation.set(0, 0, 0);
     if (this.isMultipart) {
-      this.camera.position.set(1.4, 0.9, 4.3);
-      this.controls.target.set(0, 0.15, 0);
+      this.camera.position.set(1.5, 0.85, 4.5);
+      this.controls.target.set(0, 0.1, 0);
     } else {
-      this.camera.position.set(0, 0.45, 3.4);
+      this.camera.position.set(0, 0.4, 3.3);
       this.controls.target.set(0, 0, 0);
     }
     this.controls.update();
   }
 
-  setExplodeFactor(t) {
-    for (const p of this.parts) {
-      p.target = t;
-    }
+  selectPart(idx) {
+    if (idx < 0 || idx >= this.parts.length) return;
+    this.selectedIdx = idx;
+    this.parts[idx].flash = 0.85;
     this._emitAssemblyState();
   }
 
-  assembleNext() {
-    const idx = this.parts.findIndex((p) => p.target > 0.05);
-    if (idx < 0) {
-      this.explodeAll();
-      return -1;
-    }
-    this.parts[idx].target = 0.0;
-    this.parts[idx].flash = 1.0;
-    playSnapSound(this.parts[idx].meta.rosca);
-    this._emitAssemblyState();
-    return idx;
-  }
-
-  togglePart(idx) {
+  snapPart(idx) {
     const p = this.parts[idx];
     if (!p) return;
-    p.target = p.target > 0.5 ? 0.0 : 1.0;
+    const wasAssembled = p.target <= 0.05;
+    p.target = wasAssembled ? 1.0 : 0.0;
     p.flash = 1.0;
-    if (p.target === 0.0) playSnapSound(p.meta.rosca);
+
+    if (!wasAssembled) {
+      playSnapSound(p.meta.rosca);
+      const nextUnmounted = this.parts.findIndex((item) => item.target > 0.05);
+      this.selectedIdx = nextUnmounted;
+      if (nextUnmounted < 0) {
+        setTimeout(() => this.active && playVictoryChord(), 260);
+      }
+    } else {
+      this.selectedIdx = idx;
+    }
     this._emitAssemblyState();
+  }
+
+  snapSelected() {
+    if (this.selectedIdx >= 0 && this.parts[this.selectedIdx]) {
+      this.snapPart(this.selectedIdx);
+      return;
+    }
+    const nextIdx = this.parts.findIndex((p) => p.target > 0.05);
+    if (nextIdx >= 0) {
+      this.snapPart(nextIdx);
+    } else {
+      this.explodeAll();
+    }
   }
 
   assembleAll() {
@@ -267,16 +306,20 @@ export class ModalViewer {
         if (!this.active) return;
         p.target = 0.0;
         p.flash = 0.8;
-        if (i === this.parts.length - 1 || i % 2 === 0) playSnapSound(p.meta.rosca);
+        if (i === this.parts.length - 1) {
+          this.selectedIdx = -1;
+          playVictoryChord();
+        } else if (i % 2 === 0) {
+          playSnapSound(p.meta.rosca);
+        }
         this._emitAssemblyState();
-      }, i * 160);
+      }, i * 150);
     });
   }
 
   explodeAll() {
-    for (const p of this.parts) {
-      p.target = 1.0;
-    }
+    for (const p of this.parts) p.target = 1.0;
+    this.selectedIdx = this.parts.length > 0 ? 0 : -1;
     this._emitAssemblyState();
   }
 
@@ -284,52 +327,49 @@ export class ModalViewer {
     if (!this.onAssemblyChange) return;
     const total = this.parts.length;
     const done = this.parts.filter((p) => p.target <= 0.05).length;
-    const nextIdx = this.parts.findIndex((p) => p.target > 0.05);
-    const avgExplode = total ? this.parts.reduce((s, p) => s + p.target, 0) / total : 0;
-    this.onAssemblyChange({ total, done, nextIdx, avgExplode, parts: this.parts });
+    this.onAssemblyChange({ total, done, selectedIdx: this.selectedIdx, parts: this.parts });
   }
 
   _applyPartTransforms() {
-    for (const p of this.parts) {
+    const pulse = 0.5 + 0.5 * Math.sin(this._pulseTime * 5.0);
+    this.parts.forEach((p, idx) => {
       const t = p.progress;
       p.mesh.position.set(
         p.basePos.x + p.offset.x * t,
         p.basePos.y + p.offset.y * t,
         p.basePos.z + p.offset.z * t
       );
-      // Rosca M18 gira 360° enquanto sobe/desce!
       if (p.meta.rosca) {
         p.mesh.rotation.y = t * Math.PI * 2.0;
       }
-      if (p.flash > 0.01) {
-        p.flash *= 0.9;
-        p.mesh.traverse((ch) => {
-          if (ch.isMesh && ch.material && ch.material.emissive) {
-            ch.material.emissive.setRGB(0.28 * p.flash, 0.12 * p.flash, 0.04 * p.flash);
-          }
-        });
-      }
-    }
+      const isSel = idx === this.selectedIdx && p.target > 0.05;
+      const glow = Math.max(p.flash, isSel ? 0.35 + 0.45 * pulse : 0);
+      if (p.flash > 0.01) p.flash *= 0.88;
+      p.mesh.traverse((ch) => {
+        if (ch.isMesh && ch.material && ch.material.emissive) {
+          ch.material.emissive.setRGB(0.32 * glow, 0.14 * glow, 0.04 * glow);
+        }
+      });
+    });
   }
 
   _loop() {
     requestAnimationFrame(() => this._loop());
     if (!this.active) return;
 
+    this._pulseTime += 0.016;
     if (this.autoSpin) {
-      this.rootGroup.rotation.y += 0.0055;
+      this.rootGroup.rotation.y += 0.005;
     }
 
     if (this.isMultipart && this.parts.length) {
-      let dirty = false;
       for (const p of this.parts) {
         const diff = p.target - p.progress;
-        if (Math.abs(diff) > 0.001 || p.flash > 0.01) {
-          p.progress += diff * 0.14;
-          dirty = true;
+        if (Math.abs(diff) > 0.0008) {
+          p.progress += diff * 0.15;
         }
       }
-      if (dirty) this._applyPartTransforms();
+      this._applyPartTransforms();
     }
 
     this.controls.update();
