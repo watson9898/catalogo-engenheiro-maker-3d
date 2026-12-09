@@ -33,6 +33,1476 @@
   ],
   "produtos": [
     {
+      "id": "01-harry-potter-quadribol-20cm",
+      "nome": "Harry Potter Quadribol (20 cm Montável)",
+      "categoria": "Montáveis 3D — 20 cm",
+      "descricao": "Edição Colecionador 20 cm em 10 peças coloridas separadas (sem cola, rosca M18 e encaixes com clique). Monte passo a passo no visualizador 3D antes de encomendar!",
+      "altura_mm": 200.0,
+      "dimensoes_mm": [
+        135.0,
+        120.0,
+        200.0
+      ],
+      "peso_g": 112,
+      "preco": 149.9,
+      "modelo_3d": "assets/models/montaveis/01-harry-potter-quadribol-20cm.glb",
+      "render_capa": "assets/renders/01-harry-potter-quadribol-20cm.png",
+      "render_animado": null,
+      "fotos": [
+        "assets/renders/01-harry-potter-quadribol-20cm.png"
+      ],
+      "destaque": true,
+      "montavel": true,
+      "pecas": [
+        {
+          "passo": 1,
+          "node": "part_01",
+          "nome": "Base Pedestal",
+          "cor": "Preto Fosco",
+          "hex": "#14171c",
+          "role": "base",
+          "offset": [
+            0.0,
+            -0.2627,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Posicione a base pedestal firme na mesa."
+        },
+        {
+          "passo": 2,
+          "node": "part_02",
+          "nome": "Pernas e Sapatos",
+          "cor": "Marrom Escuro",
+          "hex": "#38241a",
+          "role": "legs",
+          "offset": [
+            0.0,
+            -0.0876,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Encaixe os sapatos nos 2 pinos elásticos da base até ouvir o clique."
+        },
+        {
+          "passo": 3,
+          "node": "part_03",
+          "nome": "Manto Quadribol",
+          "cor": "Bordô Grifinória",
+          "hex": "#85141c",
+          "role": "body",
+          "offset": [
+            0.0,
+            0.1576,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Encaixe o manto bordô sobre os pinos das pernas."
+        },
+        {
+          "passo": 4,
+          "node": "part_04",
+          "nome": "Luva Mao Esquerda",
+          "cor": "Marrom Couro",
+          "hex": "#522e1a",
+          "role": "glove",
+          "offset": [
+            0.2276,
+            0.1576,
+            0.2452
+          ],
+          "rosca": false,
+          "dica": "Encaixe a luva esquerda no punho da manga."
+        },
+        {
+          "passo": 5,
+          "node": "part_05",
+          "nome": "Vassoura e Luva Dir",
+          "cor": "Marrom Madeira",
+          "hex": "#6b3817",
+          "role": "broom",
+          "offset": [
+            -0.4203,
+            0.1576,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Conecte a vassoura Nimbus 2000 no punho direito e na base."
+        },
+        {
+          "passo": 6,
+          "node": "part_06",
+          "nome": "Pomo de Ouro",
+          "cor": "Dourado Silk",
+          "hex": "#e6b82e",
+          "role": "snitch",
+          "offset": [
+            0.3327,
+            0.3152,
+            0.3677
+          ],
+          "rosca": false,
+          "dica": "Encaixe o Pomo de Ouro dourado na palma da luva esquerda."
+        },
+        {
+          "passo": 7,
+          "node": "part_07",
+          "nome": "Cabeca Rosto",
+          "cor": "Cor de Pele",
+          "hex": "#e0b294",
+          "role": "head",
+          "offset": [
+            0.0,
+            0.5429,
+            0.0
+          ],
+          "rosca": true,
+          "dica": "Rosqueie a cabeça na Rosca M18×3,0 mm do pescoço (giro 360°)."
+        },
+        {
+          "passo": 8,
+          "node": "part_08",
+          "nome": "Olhos Pretos",
+          "cor": "Preto Brilhante",
+          "hex": "#0a0a0d",
+          "role": "eyes",
+          "offset": [
+            0.0,
+            0.5429,
+            0.3502
+          ],
+          "rosca": false,
+          "dica": "Pressione os olhos pretos até travarem com clique."
+        },
+        {
+          "passo": 9,
+          "node": "part_09",
+          "nome": "Oculos Harry",
+          "cor": "Preto Fosco",
+          "hex": "#0f0f14",
+          "role": "glass",
+          "offset": [
+            0.0,
+            0.5429,
+            0.6304
+          ],
+          "rosca": false,
+          "dica": "Encaixe os óculos nos 3 pinos rentes ao rosto."
+        },
+        {
+          "passo": 10,
+          "node": "part_10",
+          "nome": "Cabelo Completo",
+          "cor": "Castanho Escuro",
+          "hex": "#241c17",
+          "role": "hair",
+          "offset": [
+            0.0,
+            1.1207,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Deslize a peruca oca de cima para baixo no trilho Dovetail até travar."
+        }
+      ]
+    },
+    {
+      "id": "02-ron-weasley-20cm",
+      "nome": "Ron Weasley 20cm (20 cm Montável)",
+      "categoria": "Montáveis 3D — 20 cm",
+      "descricao": "Edição Colecionador 20 cm em 6 peças coloridas separadas (sem cola, rosca M18 e encaixes com clique). Monte passo a passo no visualizador 3D antes de encomendar!",
+      "altura_mm": 200.0,
+      "dimensoes_mm": [
+        135.0,
+        120.0,
+        200.0
+      ],
+      "peso_g": 354,
+      "preco": 129.9,
+      "modelo_3d": "assets/models/montaveis/02-ron-weasley-20cm.glb",
+      "render_capa": "assets/renders/02-ron-weasley-20cm.png",
+      "render_animado": null,
+      "fotos": [
+        "assets/renders/02-ron-weasley-20cm.png"
+      ],
+      "destaque": true,
+      "montavel": true,
+      "pecas": [
+        {
+          "passo": 1,
+          "node": "part_01",
+          "nome": "Base Pedestal",
+          "cor": "Preto Fosco",
+          "hex": "#0f1113",
+          "role": "base",
+          "offset": [
+            0.0,
+            -0.2422,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Posicione a base pedestal chanfrada na mesa."
+        },
+        {
+          "passo": 2,
+          "node": "part_02",
+          "nome": "Pernas e Sapatos",
+          "cor": "Cinza Escuro / Sapatos",
+          "hex": "#242429",
+          "role": "legs",
+          "offset": [
+            0.0,
+            -0.0692,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Encaixe as pernas/botas nos pinos elásticos da base até ouvir o clique."
+        },
+        {
+          "passo": 3,
+          "node": "part_03",
+          "nome": "Corpo Roupa",
+          "cor": "Preto Hogwarts",
+          "hex": "#121214",
+          "role": "body",
+          "offset": [
+            0.0,
+            0.1384,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Encaixe o corpo/roupa firmemente sobre os pinos inferiores."
+        },
+        {
+          "passo": 4,
+          "node": "part_04",
+          "nome": "Cabeca Rosto",
+          "cor": "Cor de Pele",
+          "hex": "#d9a380",
+          "role": "head",
+          "offset": [
+            0.0,
+            0.5017,
+            0.0
+          ],
+          "rosca": true,
+          "dica": "Rosqueie a cabeça na Rosca M18×3,0 mm do pescoço (giro 360°)."
+        },
+        {
+          "passo": 5,
+          "node": "part_05",
+          "nome": "Olhos",
+          "cor": "Preto Brilhante",
+          "hex": "#050506",
+          "role": "eyes",
+          "offset": [
+            0.0,
+            0.5017,
+            0.3633
+          ],
+          "rosca": false,
+          "dica": "Encaixe os olhos nos pinos frontais com clique suave."
+        },
+        {
+          "passo": 6,
+          "node": "part_06",
+          "nome": "Cabelo Completo",
+          "cor": "Ruivo / Laranja Queimado",
+          "hex": "#9e380f",
+          "role": "hair",
+          "offset": [
+            0.0,
+            1.0207,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Deslize a peruca oca de cima para baixo no trilho Dovetail traseiro."
+        }
+      ]
+    },
+    {
+      "id": "03-hermione-granger-20cm",
+      "nome": "Hermione Granger 20cm (20 cm Montável)",
+      "categoria": "Montáveis 3D — 20 cm",
+      "descricao": "Edição Colecionador 20 cm em 6 peças coloridas separadas (sem cola, rosca M18 e encaixes com clique). Monte passo a passo no visualizador 3D antes de encomendar!",
+      "altura_mm": 200.0,
+      "dimensoes_mm": [
+        135.0,
+        120.0,
+        200.0
+      ],
+      "peso_g": 121,
+      "preco": 129.9,
+      "modelo_3d": "assets/models/montaveis/03-hermione-granger-20cm.glb",
+      "render_capa": "assets/renders/03-hermione-granger-20cm.png",
+      "render_animado": null,
+      "fotos": [
+        "assets/renders/03-hermione-granger-20cm.png"
+      ],
+      "destaque": true,
+      "montavel": true,
+      "pecas": [
+        {
+          "passo": 1,
+          "node": "part_01",
+          "nome": "Base Pedestal",
+          "cor": "Preto Fosco",
+          "hex": "#0f1113",
+          "role": "base",
+          "offset": [
+            0.0,
+            -0.2422,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Posicione a base pedestal chanfrada na mesa."
+        },
+        {
+          "passo": 2,
+          "node": "part_02",
+          "nome": "Pernas e Sapatos",
+          "cor": "Cinza / Sapatos",
+          "hex": "#242429",
+          "role": "legs",
+          "offset": [
+            0.0,
+            -0.0692,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Encaixe as pernas/botas nos pinos elásticos da base até ouvir o clique."
+        },
+        {
+          "passo": 3,
+          "node": "part_03",
+          "nome": "Corpo Roupa",
+          "cor": "Preto Hogwarts",
+          "hex": "#121214",
+          "role": "body",
+          "offset": [
+            0.0,
+            0.1384,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Encaixe o corpo/roupa firmemente sobre os pinos inferiores."
+        },
+        {
+          "passo": 4,
+          "node": "part_04",
+          "nome": "Cabeca Rosto",
+          "cor": "Cor de Pele",
+          "hex": "#d9a380",
+          "role": "head",
+          "offset": [
+            0.0,
+            0.5016,
+            0.0
+          ],
+          "rosca": true,
+          "dica": "Rosqueie a cabeça na Rosca M18×3,0 mm do pescoço (giro 360°)."
+        },
+        {
+          "passo": 5,
+          "node": "part_05",
+          "nome": "Olhos",
+          "cor": "Preto Brilhante",
+          "hex": "#050506",
+          "role": "eyes",
+          "offset": [
+            0.0,
+            0.5016,
+            0.3632
+          ],
+          "rosca": false,
+          "dica": "Encaixe os olhos nos pinos frontais com clique suave."
+        },
+        {
+          "passo": 6,
+          "node": "part_06",
+          "nome": "Cabelo Completo",
+          "cor": "Castanho",
+          "hex": "#3d2111",
+          "role": "hair",
+          "offset": [
+            0.0,
+            1.0205,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Deslize a peruca oca de cima para baixo no trilho Dovetail traseiro."
+        }
+      ]
+    },
+    {
+      "id": "04-albus-dumbledore-20cm",
+      "nome": "Albus Dumbledore 20cm (20 cm Montável)",
+      "categoria": "Montáveis 3D — 20 cm",
+      "descricao": "Edição Colecionador 20 cm em 6 peças coloridas separadas (sem cola, rosca M18 e encaixes com clique). Monte passo a passo no visualizador 3D antes de encomendar!",
+      "altura_mm": 200.0,
+      "dimensoes_mm": [
+        135.0,
+        120.0,
+        200.0
+      ],
+      "peso_g": 116,
+      "preco": 129.9,
+      "modelo_3d": "assets/models/montaveis/04-albus-dumbledore-20cm.glb",
+      "render_capa": "assets/renders/04-albus-dumbledore-20cm.png",
+      "render_animado": null,
+      "fotos": [
+        "assets/renders/04-albus-dumbledore-20cm.png"
+      ],
+      "destaque": true,
+      "montavel": true,
+      "pecas": [
+        {
+          "passo": 1,
+          "node": "part_01",
+          "nome": "Base Pedestal",
+          "cor": "Preto Fosco",
+          "hex": "#0f1113",
+          "role": "base",
+          "offset": [
+            0.0,
+            -0.2456,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Posicione a base pedestal chanfrada na mesa."
+        },
+        {
+          "passo": 2,
+          "node": "part_02",
+          "nome": "Corpo Roupa",
+          "cor": "Roxo / Lilas Mago",
+          "hex": "#4c386b",
+          "role": "body",
+          "offset": [
+            0.0,
+            0.1403,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Encaixe o corpo/roupa firmemente sobre os pinos inferiores."
+        },
+        {
+          "passo": 3,
+          "node": "part_03",
+          "nome": "Cabeca Rosto",
+          "cor": "Cor de Pele",
+          "hex": "#d9a88a",
+          "role": "head",
+          "offset": [
+            0.0,
+            0.5086,
+            0.0
+          ],
+          "rosca": true,
+          "dica": "Rosqueie a cabeça na Rosca M18×3,0 mm do pescoço (giro 360°)."
+        },
+        {
+          "passo": 4,
+          "node": "part_04",
+          "nome": "Olhos",
+          "cor": "Preto Brilhante",
+          "hex": "#050506",
+          "role": "eyes",
+          "offset": [
+            0.0,
+            0.5086,
+            0.3683
+          ],
+          "rosca": false,
+          "dica": "Encaixe os olhos nos pinos frontais com clique suave."
+        },
+        {
+          "passo": 5,
+          "node": "part_05",
+          "nome": "Cabelo e Barba",
+          "cor": "Prata / Branco (Cabelo e Barba)",
+          "hex": "#d6d9e0",
+          "role": "hair",
+          "offset": [
+            0.0,
+            1.0348,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Deslize a peruca oca de cima para baixo no trilho Dovetail traseiro."
+        },
+        {
+          "passo": 6,
+          "node": "part_06",
+          "nome": "Chapeu",
+          "cor": "Roxo Bordo (Chapeu)",
+          "hex": "#57243d",
+          "role": "hat",
+          "offset": [
+            0.0,
+            1.333,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Encaixe o chapéu nos pinos elásticos no topo da cabeça."
+        }
+      ]
+    },
+    {
+      "id": "05-severus-snape-20cm",
+      "nome": "Severus Snape 20cm (20 cm Montável)",
+      "categoria": "Montáveis 3D — 20 cm",
+      "descricao": "Edição Colecionador 20 cm em 6 peças coloridas separadas (sem cola, rosca M18 e encaixes com clique). Monte passo a passo no visualizador 3D antes de encomendar!",
+      "altura_mm": 200.0,
+      "dimensoes_mm": [
+        135.0,
+        120.0,
+        200.0
+      ],
+      "peso_g": 141,
+      "preco": 129.9,
+      "modelo_3d": "assets/models/montaveis/05-severus-snape-20cm.glb",
+      "render_capa": "assets/renders/05-severus-snape-20cm.png",
+      "render_animado": null,
+      "fotos": [
+        "assets/renders/05-severus-snape-20cm.png"
+      ],
+      "destaque": true,
+      "montavel": true,
+      "pecas": [
+        {
+          "passo": 1,
+          "node": "part_01",
+          "nome": "Base Pedestal",
+          "cor": "Preto Fosco",
+          "hex": "#0f1113",
+          "role": "base",
+          "offset": [
+            0.0,
+            -0.2454,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Posicione a base pedestal chanfrada na mesa."
+        },
+        {
+          "passo": 2,
+          "node": "part_02",
+          "nome": "Pernas e Sapatos",
+          "cor": "Preto / Sapatos",
+          "hex": "#1a1a1c",
+          "role": "legs",
+          "offset": [
+            0.0,
+            -0.0701,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Encaixe as pernas/botas nos pinos elásticos da base até ouvir o clique."
+        },
+        {
+          "passo": 3,
+          "node": "part_03",
+          "nome": "Corpo Roupa",
+          "cor": "Preto Sonserina",
+          "hex": "#0f1113",
+          "role": "body",
+          "offset": [
+            0.0,
+            0.1402,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Encaixe o corpo/roupa firmemente sobre os pinos inferiores."
+        },
+        {
+          "passo": 4,
+          "node": "part_04",
+          "nome": "Cabeca Rosto",
+          "cor": "Pele Clara",
+          "hex": "#d6b89e",
+          "role": "head",
+          "offset": [
+            0.0,
+            0.5083,
+            0.0
+          ],
+          "rosca": true,
+          "dica": "Rosqueie a cabeça na Rosca M18×3,0 mm do pescoço (giro 360°)."
+        },
+        {
+          "passo": 5,
+          "node": "part_05",
+          "nome": "Olhos",
+          "cor": "Preto Brilhante",
+          "hex": "#050506",
+          "role": "eyes",
+          "offset": [
+            0.0,
+            0.5083,
+            0.3681
+          ],
+          "rosca": false,
+          "dica": "Encaixe os olhos nos pinos frontais com clique suave."
+        },
+        {
+          "passo": 6,
+          "node": "part_06",
+          "nome": "Cabelo Completo",
+          "cor": "Preto",
+          "hex": "#09090a",
+          "role": "hair",
+          "offset": [
+            0.0,
+            1.0342,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Deslize a peruca oca de cima para baixo no trilho Dovetail traseiro."
+        }
+      ]
+    },
+    {
+      "id": "06-lord-voldemort-20cm",
+      "nome": "Lord Voldemort 20cm (20 cm Montável)",
+      "categoria": "Montáveis 3D — 20 cm",
+      "descricao": "Edição Colecionador 20 cm em 4 peças coloridas separadas (sem cola, rosca M18 e encaixes com clique). Monte passo a passo no visualizador 3D antes de encomendar!",
+      "altura_mm": 200.0,
+      "dimensoes_mm": [
+        135.0,
+        120.0,
+        200.0
+      ],
+      "peso_g": 78,
+      "preco": 119.9,
+      "modelo_3d": "assets/models/montaveis/06-lord-voldemort-20cm.glb",
+      "render_capa": "assets/renders/06-lord-voldemort-20cm.png",
+      "render_animado": null,
+      "fotos": [
+        "assets/renders/06-lord-voldemort-20cm.png"
+      ],
+      "destaque": true,
+      "montavel": true,
+      "pecas": [
+        {
+          "passo": 1,
+          "node": "part_01",
+          "nome": "Base Pedestal",
+          "cor": "Preto / Verde Sonserina",
+          "hex": "#0d140f",
+          "role": "base",
+          "offset": [
+            0.0,
+            -0.2457,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Posicione a base pedestal chanfrada na mesa."
+        },
+        {
+          "passo": 2,
+          "node": "part_02",
+          "nome": "Corpo Roupa",
+          "cor": "Preto Fosco",
+          "hex": "#0e0f11",
+          "role": "body",
+          "offset": [
+            0.0,
+            0.1404,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Encaixe o corpo/roupa firmemente sobre os pinos inferiores."
+        },
+        {
+          "passo": 3,
+          "node": "part_03",
+          "nome": "Cabeca Rosto",
+          "cor": "Cinza Palido",
+          "hex": "#c2c4bf",
+          "role": "head",
+          "offset": [
+            0.0,
+            0.509,
+            0.0
+          ],
+          "rosca": true,
+          "dica": "Rosqueie a cabeça na Rosca M18×3,0 mm do pescoço (giro 360°)."
+        },
+        {
+          "passo": 4,
+          "node": "part_04",
+          "nome": "Olhos",
+          "cor": "Vermelho / Preto",
+          "hex": "#730808",
+          "role": "eyes",
+          "offset": [
+            0.0,
+            0.509,
+            0.3686
+          ],
+          "rosca": false,
+          "dica": "Encaixe os olhos nos pinos frontais com clique suave."
+        }
+      ]
+    },
+    {
+      "id": "07-rubeus-hagrid-20cm",
+      "nome": "Rubeus Hagrid 20cm (20 cm Montável)",
+      "categoria": "Montáveis 3D — 20 cm",
+      "descricao": "Edição Colecionador 20 cm em 7 peças coloridas separadas (sem cola, rosca M18 e encaixes com clique). Monte passo a passo no visualizador 3D antes de encomendar!",
+      "altura_mm": 200.0,
+      "dimensoes_mm": [
+        135.0,
+        120.0,
+        200.0
+      ],
+      "peso_g": 134,
+      "preco": 134.9,
+      "modelo_3d": "assets/models/montaveis/07-rubeus-hagrid-20cm.glb",
+      "render_capa": "assets/renders/07-rubeus-hagrid-20cm.png",
+      "render_animado": null,
+      "fotos": [
+        "assets/renders/07-rubeus-hagrid-20cm.png"
+      ],
+      "destaque": true,
+      "montavel": true,
+      "pecas": [
+        {
+          "passo": 1,
+          "node": "part_01",
+          "nome": "Base Pedestal",
+          "cor": "Marrom Terra / Preto",
+          "hex": "#14120f",
+          "role": "base",
+          "offset": [
+            0.0,
+            -0.2458,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Posicione a base pedestal chanfrada na mesa."
+        },
+        {
+          "passo": 2,
+          "node": "part_02",
+          "nome": "Pernas e Sapatos",
+          "cor": "Marrom Escuro (Botas)",
+          "hex": "#1f140f",
+          "role": "legs",
+          "offset": [
+            0.0,
+            -0.0702,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Encaixe as pernas/botas nos pinos elásticos da base até ouvir o clique."
+        },
+        {
+          "passo": 3,
+          "node": "part_03",
+          "nome": "Corpo Roupa",
+          "cor": "Marrom Couro (Casaco)",
+          "hex": "#382114",
+          "role": "body",
+          "offset": [
+            0.0,
+            0.1404,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Encaixe o corpo/roupa firmemente sobre os pinos inferiores."
+        },
+        {
+          "passo": 4,
+          "node": "part_04",
+          "nome": "Cabeca Rosto",
+          "cor": "Cor de Pele",
+          "hex": "#d69e7a",
+          "role": "head",
+          "offset": [
+            0.0,
+            0.5091,
+            0.0
+          ],
+          "rosca": true,
+          "dica": "Rosqueie a cabeça na Rosca M18×3,0 mm do pescoço (giro 360°)."
+        },
+        {
+          "passo": 5,
+          "node": "part_05",
+          "nome": "Olhos",
+          "cor": "Preto Brilhante",
+          "hex": "#050506",
+          "role": "eyes",
+          "offset": [
+            0.0,
+            0.5091,
+            0.3687
+          ],
+          "rosca": false,
+          "dica": "Encaixe os olhos nos pinos frontais com clique suave."
+        },
+        {
+          "passo": 6,
+          "node": "part_06",
+          "nome": "Cabelo Completo",
+          "cor": "Marrom Escuro (Cabelo)",
+          "hex": "#24140d",
+          "role": "hair",
+          "offset": [
+            0.0,
+            1.0358,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Deslize a peruca oca de cima para baixo no trilho Dovetail traseiro."
+        },
+        {
+          "passo": 7,
+          "node": "part_07",
+          "nome": "Barba",
+          "cor": "Marrom Escuro (Barba)",
+          "hex": "#24140d",
+          "role": "beard",
+          "offset": [
+            0.0,
+            0.5091,
+            0.2984
+          ],
+          "rosca": false,
+          "dica": "Encaixe a barba nos 2 pinos frontais do queixo."
+        }
+      ]
+    },
+    {
+      "id": "08-dobby-20cm",
+      "nome": "Dobby 20cm (20 cm Montável)",
+      "categoria": "Montáveis 3D — 20 cm",
+      "descricao": "Edição Colecionador 20 cm em 5 peças coloridas separadas (sem cola, rosca M18 e encaixes com clique). Monte passo a passo no visualizador 3D antes de encomendar!",
+      "altura_mm": 200.0,
+      "dimensoes_mm": [
+        135.0,
+        120.0,
+        200.0
+      ],
+      "peso_g": 88,
+      "preco": 124.9,
+      "modelo_3d": "assets/models/montaveis/08-dobby-20cm.glb",
+      "render_capa": "assets/renders/08-dobby-20cm.png",
+      "render_animado": null,
+      "fotos": [
+        "assets/renders/08-dobby-20cm.png"
+      ],
+      "destaque": true,
+      "montavel": true,
+      "pecas": [
+        {
+          "passo": 1,
+          "node": "part_01",
+          "nome": "Base Pedestal",
+          "cor": "Preto Fosco",
+          "hex": "#0f1113",
+          "role": "base",
+          "offset": [
+            0.0,
+            -0.2235,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Posicione a base pedestal chanfrada na mesa."
+        },
+        {
+          "passo": 2,
+          "node": "part_02",
+          "nome": "Pernas e Sapatos",
+          "cor": "Pele Dobby",
+          "hex": "#c79e80",
+          "role": "legs",
+          "offset": [
+            0.0,
+            -0.0638,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Encaixe as pernas/botas nos pinos elásticos da base até ouvir o clique."
+        },
+        {
+          "passo": 3,
+          "node": "part_03",
+          "nome": "Corpo Roupa",
+          "cor": "Bege Trapo / Diario",
+          "hex": "#94856b",
+          "role": "body",
+          "offset": [
+            0.0,
+            0.1277,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Encaixe o corpo/roupa firmemente sobre os pinos inferiores."
+        },
+        {
+          "passo": 4,
+          "node": "part_04",
+          "nome": "Cabeca Rosto",
+          "cor": "Pele Dobby",
+          "hex": "#c79e80",
+          "role": "head",
+          "offset": [
+            0.0,
+            0.4629,
+            0.0
+          ],
+          "rosca": true,
+          "dica": "Rosqueie a cabeça na Rosca M18×3,0 mm do pescoço (giro 360°)."
+        },
+        {
+          "passo": 5,
+          "node": "part_05",
+          "nome": "Olhos",
+          "cor": "Verde Esmeralda",
+          "hex": "#1f7a2e",
+          "role": "eyes",
+          "offset": [
+            0.0,
+            0.4629,
+            0.3352
+          ],
+          "rosca": false,
+          "dica": "Encaixe os olhos nos pinos frontais com clique suave."
+        }
+      ]
+    },
+    {
+      "id": "09-hedwig-20cm",
+      "nome": "Hedwig 20cm (20 cm Montável)",
+      "categoria": "Montáveis 3D — 20 cm",
+      "descricao": "Edição Colecionador 20 cm em 4 peças coloridas separadas (sem cola, rosca M18 e encaixes com clique). Monte passo a passo no visualizador 3D antes de encomendar!",
+      "altura_mm": 200.0,
+      "dimensoes_mm": [
+        135.0,
+        120.0,
+        200.0
+      ],
+      "peso_g": 88,
+      "preco": 119.9,
+      "modelo_3d": "assets/models/montaveis/09-hedwig-20cm.glb",
+      "render_capa": "assets/renders/09-hedwig-20cm.png",
+      "render_animado": null,
+      "fotos": [
+        "assets/renders/09-hedwig-20cm.png"
+      ],
+      "destaque": true,
+      "montavel": true,
+      "pecas": [
+        {
+          "passo": 1,
+          "node": "part_01",
+          "nome": "Base Pedestal",
+          "cor": "Marrom Tronco / Preto",
+          "hex": "#24170f",
+          "role": "base",
+          "offset": [
+            0.0,
+            -0.2426,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Posicione a base pedestal chanfrada na mesa."
+        },
+        {
+          "passo": 2,
+          "node": "part_02",
+          "nome": "Corpo Roupa",
+          "cor": "Branco Neve",
+          "hex": "#ebebe6",
+          "role": "body",
+          "offset": [
+            0.0,
+            0.1386,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Encaixe o corpo/roupa firmemente sobre os pinos inferiores."
+        },
+        {
+          "passo": 3,
+          "node": "part_03",
+          "nome": "Cabeca Rosto",
+          "cor": "Branco Neve",
+          "hex": "#ebebe6",
+          "role": "head",
+          "offset": [
+            0.0,
+            0.5025,
+            0.0
+          ],
+          "rosca": true,
+          "dica": "Rosqueie a cabeça na Rosca M18×3,0 mm do pescoço (giro 360°)."
+        },
+        {
+          "passo": 4,
+          "node": "part_04",
+          "nome": "Olhos",
+          "cor": "Amarelo Ouro / Preto",
+          "hex": "#d99e14",
+          "role": "eyes",
+          "offset": [
+            0.0,
+            0.5025,
+            0.3639
+          ],
+          "rosca": false,
+          "dica": "Encaixe os olhos nos pinos frontais com clique suave."
+        }
+      ]
+    },
+    {
+      "id": "10-patronus-cervo-20cm",
+      "nome": "Patronus Cervo 20cm (20 cm Montável)",
+      "categoria": "Montáveis 3D — 20 cm",
+      "descricao": "Edição Colecionador 20 cm em 4 peças coloridas separadas (sem cola, rosca M18 e encaixes com clique). Monte passo a passo no visualizador 3D antes de encomendar!",
+      "altura_mm": 200.0,
+      "dimensoes_mm": [
+        135.0,
+        120.0,
+        200.0
+      ],
+      "peso_g": 104,
+      "preco": 119.9,
+      "modelo_3d": "assets/models/montaveis/10-patronus-cervo-20cm.glb",
+      "render_capa": "assets/renders/10-patronus-cervo-20cm.png",
+      "render_animado": null,
+      "fotos": [
+        "assets/renders/10-patronus-cervo-20cm.png"
+      ],
+      "destaque": true,
+      "montavel": true,
+      "pecas": [
+        {
+          "passo": 1,
+          "node": "part_01",
+          "nome": "Base Pedestal",
+          "cor": "Azul Escuro",
+          "hex": "#0d1a33",
+          "role": "base",
+          "offset": [
+            0.0,
+            -0.2429,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Posicione a base pedestal chanfrada na mesa."
+        },
+        {
+          "passo": 2,
+          "node": "part_02",
+          "nome": "Corpo Roupa",
+          "cor": "Azul Patrono",
+          "hex": "#3d94e0",
+          "role": "body",
+          "offset": [
+            0.0,
+            0.1388,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Encaixe o corpo/roupa firmemente sobre os pinos inferiores."
+        },
+        {
+          "passo": 3,
+          "node": "part_03",
+          "nome": "Cabeca Rosto",
+          "cor": "Azul Patrono",
+          "hex": "#3d94e0",
+          "role": "head",
+          "offset": [
+            0.0,
+            0.5032,
+            0.0
+          ],
+          "rosca": true,
+          "dica": "Rosqueie a cabeça na Rosca M18×3,0 mm do pescoço (giro 360°)."
+        },
+        {
+          "passo": 4,
+          "node": "part_04",
+          "nome": "Galhada",
+          "cor": "Azul Claro (Galhada)",
+          "hex": "#8cd1fa",
+          "role": "hair",
+          "offset": [
+            0.0,
+            1.0238,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Deslize a peruca oca de cima para baixo no trilho Dovetail traseiro."
+        }
+      ]
+    },
+    {
+      "id": "11-patronus-lontra-20cm",
+      "nome": "Patronus Lontra 20cm (20 cm Montável)",
+      "categoria": "Montáveis 3D — 20 cm",
+      "descricao": "Edição Colecionador 20 cm em 3 peças coloridas separadas (sem cola, rosca M18 e encaixes com clique). Monte passo a passo no visualizador 3D antes de encomendar!",
+      "altura_mm": 200.0,
+      "dimensoes_mm": [
+        135.0,
+        120.0,
+        200.0
+      ],
+      "peso_g": 64,
+      "preco": 119.9,
+      "modelo_3d": "assets/models/montaveis/11-patronus-lontra-20cm.glb",
+      "render_capa": "assets/renders/11-patronus-lontra-20cm.png",
+      "render_animado": null,
+      "fotos": [
+        "assets/renders/11-patronus-lontra-20cm.png"
+      ],
+      "destaque": true,
+      "montavel": true,
+      "pecas": [
+        {
+          "passo": 1,
+          "node": "part_01",
+          "nome": "Base Pedestal",
+          "cor": "Azul Escuro",
+          "hex": "#0d1a33",
+          "role": "base",
+          "offset": [
+            0.0,
+            -0.2432,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Posicione a base pedestal chanfrada na mesa."
+        },
+        {
+          "passo": 2,
+          "node": "part_02",
+          "nome": "Corpo Roupa",
+          "cor": "Azul Patrono",
+          "hex": "#3d94e0",
+          "role": "body",
+          "offset": [
+            0.0,
+            0.139,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Encaixe o corpo/roupa firmemente sobre os pinos inferiores."
+        },
+        {
+          "passo": 3,
+          "node": "part_03",
+          "nome": "Cabeca Rosto",
+          "cor": "Azul Patrono",
+          "hex": "#3d94e0",
+          "role": "head",
+          "offset": [
+            0.0,
+            0.5038,
+            0.0
+          ],
+          "rosca": true,
+          "dica": "Rosqueie a cabeça na Rosca M18×3,0 mm do pescoço (giro 360°)."
+        }
+      ]
+    },
+    {
+      "id": "12-patronus-corca-20cm",
+      "nome": "Patronus Corca 20cm (20 cm Montável)",
+      "categoria": "Montáveis 3D — 20 cm",
+      "descricao": "Edição Colecionador 20 cm em 3 peças coloridas separadas (sem cola, rosca M18 e encaixes com clique). Monte passo a passo no visualizador 3D antes de encomendar!",
+      "altura_mm": 200.0,
+      "dimensoes_mm": [
+        135.0,
+        120.0,
+        200.0
+      ],
+      "peso_g": 120,
+      "preco": 119.9,
+      "modelo_3d": "assets/models/montaveis/12-patronus-corca-20cm.glb",
+      "render_capa": "assets/renders/12-patronus-corca-20cm.png",
+      "render_animado": null,
+      "fotos": [
+        "assets/renders/12-patronus-corca-20cm.png"
+      ],
+      "destaque": true,
+      "montavel": true,
+      "pecas": [
+        {
+          "passo": 1,
+          "node": "part_01",
+          "nome": "Base Pedestal",
+          "cor": "Azul Escuro",
+          "hex": "#0d1a33",
+          "role": "base",
+          "offset": [
+            0.0,
+            -0.2425,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Posicione a base pedestal chanfrada na mesa."
+        },
+        {
+          "passo": 2,
+          "node": "part_02",
+          "nome": "Corpo Roupa",
+          "cor": "Azul Patrono",
+          "hex": "#3d94e0",
+          "role": "body",
+          "offset": [
+            0.0,
+            0.1386,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Encaixe o corpo/roupa firmemente sobre os pinos inferiores."
+        },
+        {
+          "passo": 3,
+          "node": "part_03",
+          "nome": "Cabeca Rosto",
+          "cor": "Azul Patrono",
+          "hex": "#3d94e0",
+          "role": "head",
+          "offset": [
+            0.0,
+            0.5024,
+            0.0
+          ],
+          "rosca": true,
+          "dica": "Rosqueie a cabeça na Rosca M18×3,0 mm do pescoço (giro 360°)."
+        }
+      ]
+    },
+    {
+      "id": "13-patronus-fenix-20cm",
+      "nome": "Patronus Fenix 20cm (20 cm Montável)",
+      "categoria": "Montáveis 3D — 20 cm",
+      "descricao": "Edição Colecionador 20 cm em 3 peças coloridas separadas (sem cola, rosca M18 e encaixes com clique). Monte passo a passo no visualizador 3D antes de encomendar!",
+      "altura_mm": 200.0,
+      "dimensoes_mm": [
+        135.0,
+        120.0,
+        200.0
+      ],
+      "peso_g": 77,
+      "preco": 119.9,
+      "modelo_3d": "assets/models/montaveis/13-patronus-fenix-20cm.glb",
+      "render_capa": "assets/renders/13-patronus-fenix-20cm.png",
+      "render_animado": null,
+      "fotos": [
+        "assets/renders/13-patronus-fenix-20cm.png"
+      ],
+      "destaque": true,
+      "montavel": true,
+      "pecas": [
+        {
+          "passo": 1,
+          "node": "part_01",
+          "nome": "Base Pedestal",
+          "cor": "Azul Escuro",
+          "hex": "#0d1a33",
+          "role": "base",
+          "offset": [
+            0.0,
+            -0.2422,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Posicione a base pedestal chanfrada na mesa."
+        },
+        {
+          "passo": 2,
+          "node": "part_02",
+          "nome": "Corpo Roupa",
+          "cor": "Azul Patrono",
+          "hex": "#3d94e0",
+          "role": "body",
+          "offset": [
+            0.0,
+            0.1384,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Encaixe o corpo/roupa firmemente sobre os pinos inferiores."
+        },
+        {
+          "passo": 3,
+          "node": "part_03",
+          "nome": "Cabeca Rosto",
+          "cor": "Azul Claro",
+          "hex": "#59adf2",
+          "role": "head",
+          "offset": [
+            0.0,
+            0.5017,
+            0.0
+          ],
+          "rosca": true,
+          "dica": "Rosqueie a cabeça na Rosca M18×3,0 mm do pescoço (giro 360°)."
+        }
+      ]
+    },
+    {
+      "id": "14-patronus-lobo-20cm",
+      "nome": "Patronus Lobo 20cm (20 cm Montável)",
+      "categoria": "Montáveis 3D — 20 cm",
+      "descricao": "Edição Colecionador 20 cm em 3 peças coloridas separadas (sem cola, rosca M18 e encaixes com clique). Monte passo a passo no visualizador 3D antes de encomendar!",
+      "altura_mm": 200.0,
+      "dimensoes_mm": [
+        135.0,
+        120.0,
+        200.0
+      ],
+      "peso_g": 86,
+      "preco": 119.9,
+      "modelo_3d": "assets/models/montaveis/14-patronus-lobo-20cm.glb",
+      "render_capa": "assets/renders/14-patronus-lobo-20cm.png",
+      "render_animado": null,
+      "fotos": [
+        "assets/renders/14-patronus-lobo-20cm.png"
+      ],
+      "destaque": true,
+      "montavel": true,
+      "pecas": [
+        {
+          "passo": 1,
+          "node": "part_01",
+          "nome": "Base Pedestal",
+          "cor": "Azul Escuro",
+          "hex": "#0d1a33",
+          "role": "base",
+          "offset": [
+            0.0,
+            -0.243,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Posicione a base pedestal chanfrada na mesa."
+        },
+        {
+          "passo": 2,
+          "node": "part_02",
+          "nome": "Corpo Roupa",
+          "cor": "Azul Patrono",
+          "hex": "#3d94e0",
+          "role": "body",
+          "offset": [
+            0.0,
+            0.1389,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Encaixe o corpo/roupa firmemente sobre os pinos inferiores."
+        },
+        {
+          "passo": 3,
+          "node": "part_03",
+          "nome": "Cabeca Rosto",
+          "cor": "Azul Patrono",
+          "hex": "#3d94e0",
+          "role": "head",
+          "offset": [
+            0.0,
+            0.5034,
+            0.0
+          ],
+          "rosca": true,
+          "dica": "Rosqueie a cabeça na Rosca M18×3,0 mm do pescoço (giro 360°)."
+        }
+      ]
+    },
+    {
+      "id": "15-sirius-black-cachorro-20cm",
+      "nome": "Sirius Black Cachorro 20cm (20 cm Montável)",
+      "categoria": "Montáveis 3D — 20 cm",
+      "descricao": "Edição Colecionador 20 cm em 4 peças coloridas separadas (sem cola, rosca M18 e encaixes com clique). Monte passo a passo no visualizador 3D antes de encomendar!",
+      "altura_mm": 200.0,
+      "dimensoes_mm": [
+        135.0,
+        120.0,
+        200.0
+      ],
+      "peso_g": 150,
+      "preco": 119.9,
+      "modelo_3d": "assets/models/montaveis/15-sirius-black-cachorro-20cm.glb",
+      "render_capa": "assets/renders/15-sirius-black-cachorro-20cm.png",
+      "render_animado": null,
+      "fotos": [
+        "assets/renders/15-sirius-black-cachorro-20cm.png"
+      ],
+      "destaque": true,
+      "montavel": true,
+      "pecas": [
+        {
+          "passo": 1,
+          "node": "part_01",
+          "nome": "Base Pedestal",
+          "cor": "Cinza Pedra",
+          "hex": "#242426",
+          "role": "base",
+          "offset": [
+            0.0,
+            -0.2427,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Posicione a base pedestal chanfrada na mesa."
+        },
+        {
+          "passo": 2,
+          "node": "part_02",
+          "nome": "Corpo Roupa",
+          "cor": "Preto Grafite",
+          "hex": "#0e0e0f",
+          "role": "body",
+          "offset": [
+            0.0,
+            0.1387,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Encaixe o corpo/roupa firmemente sobre os pinos inferiores."
+        },
+        {
+          "passo": 3,
+          "node": "part_03",
+          "nome": "Cabeca Rosto",
+          "cor": "Preto Grafite",
+          "hex": "#0e0e0f",
+          "role": "head",
+          "offset": [
+            0.0,
+            0.5027,
+            0.0
+          ],
+          "rosca": true,
+          "dica": "Rosqueie a cabeça na Rosca M18×3,0 mm do pescoço (giro 360°)."
+        },
+        {
+          "passo": 4,
+          "node": "part_04",
+          "nome": "Olhos",
+          "cor": "Ambar / Preto Brilhante",
+          "hex": "#d9b833",
+          "role": "eyes",
+          "offset": [
+            0.0,
+            0.5027,
+            0.364
+          ],
+          "rosca": false,
+          "dica": "Encaixe os olhos nos pinos frontais com clique suave."
+        }
+      ]
+    },
+    {
       "id": "funko-pop-01-harry-potter-quadribol-95mm",
       "nome": "Funko Pop Harry Potter (Quadribol)",
       "categoria": "Harry Potter — Funko Pop",
@@ -531,5 +2001,6 @@
       "render_animado": "assets/renders/laptop-stand-all.webp",
       "render_capa": "assets/renders/laptop-stand-all.png"
     }
-  ]
+  ],
+  "versao_catalogo": "2.0"
 }

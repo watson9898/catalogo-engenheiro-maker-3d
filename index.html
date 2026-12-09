@@ -2,12 +2,15 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Engenheiro Maker 3D — Catálogo 3D Interativo</title>
-  <meta name="description" content="Catálogo interativo 3D da Engenheiro Maker 3D. Gire as peças em 360°, escolha sua cor e peça direto no Instagram @EngenheiroMaker3D." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>Engenheiro Maker 3D — Catálogo &amp; Manual de Montagem 3D</title>
+  <meta name="description" content="Explore peças em 3D interativo, monte colecionáveis passo a passo antes de comprar, curta e avalie. Loja oficial @EngenheiroMaker3D." />
+  <meta name="theme-color" content="#080a0f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Maker 3D" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
   <link rel="stylesheet" href="styles.css" />
   <script type="importmap">
     {
@@ -19,8 +22,11 @@
   </script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <!-- Floating iOS 27 Liquid Glass Header -->
+  <div class="topbar-wrap">
+    <header class="topbar lg-regular">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 28 28" fill="none">
@@ -30,111 +36,175 @@
         </div>
         <div>
           <h1 id="store-name">Engenheiro Maker 3D</h1>
-          <p class="brand-sub">Impressão 3D sob encomenda • Toque em qualquer peça para girar em 360°</p>
+          <p class="brand-sub">Catálogo 3D Interativo • Monte antes de comprar</p>
         </div>
       </div>
 
-      <a id="header-ig-link" class="ig-pill" href="https://ig.me/m/EngenheiroMaker3D" target="_blank" rel="noopener noreferrer" aria-label="Abrir Direct do Instagram @EngenheiroMaker3D">
-        <span class="ig-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-          </svg>
-        </span>
-        <span id="header-ig-handle">@EngenheiroMaker3D</span>
-      </a>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="controls-bar" aria-label="Filtros do catálogo">
-      <div class="search-wrap">
-        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="11" cy="11" r="7"></circle>
-          <path d="M20 20l-3.5-3.5"></path>
+      <a id="header-ig-link" class="ig-pill" href="https://ig.me/m/EngenheiroMaker3D" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
         </svg>
-        <input id="search-input" type="search" placeholder="Buscar peça (ex: Harry, Dobby, Suporte...)" autocomplete="off" />
+        <span>Direct</span>
+      </a>
+    </header>
+  </div>
+
+  <!-- Main Content -->
+  <main class="container">
+    <section id="view-catalog">
+      <div class="hero-card">
+        <div>
+          <span class="hero-tag">✨ NOVIDADE • MANUAL DE MONTAGEM 3D</span>
+          <h2>Monte sua peça 3D no celular antes de comprar</h2>
+          <p>Gire em 360°, exploda cada parte colorida e encaixe passo a passo com rosca M18 e travas de clique.</p>
+        </div>
+        <button type="button" id="btn-hero-montaveis" class="hero-cta">Explorar Montáveis 3D →</button>
       </div>
 
-      <div id="category-tabs" class="category-tabs" role="tablist" aria-label="Categorias"></div>
+      <section class="controls-bar" aria-label="Filtros">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <input id="search-input" type="search" placeholder="Buscar peça (Harry, Hermione, Oloide, Suporte...)" autocomplete="off" />
+        </div>
+        <div id="category-tabs" class="category-tabs" role="tablist"></div>
+      </section>
+
+      <div class="status-row">
+        <span id="results-count">Carregando catálogo 3D...</span>
+        <span>Toque em qualquer peça para abrir em 3D</span>
+      </div>
+
+      <section id="catalog-grid" class="catalog-grid" aria-live="polite"></section>
     </section>
 
-    <div class="status-row">
-      <span id="results-count">Carregando peças 3D...</span>
-      <span class="hint-360">↻ Modelos 3D girando ao vivo</span>
-    </div>
-
-    <section id="catalog-grid" class="catalog-grid" aria-live="polite"></section>
+    <section id="view-store" class="store-panel" hidden>
+      <div class="info-card">
+        <h3>Sobre a Engenheiro Maker 3D</h3>
+        <p>Produzimos colecionáveis multi-partes coloridos (escala 20 cm com rosca M18 e encaixes de clique sem cola) e utilitários personalizados em impressão 3D de alta definição.</p>
+      </div>
+      <div class="info-card">
+        <h3>Como instalar como App no iPhone (iOS) e Android</h3>
+        <ul>
+          <li><strong>iPhone / iPad (Safari):</strong> toque em <em>Compartilhar</em> (quadrado com seta) → <em>Adicionar à Tela de Início</em>.</li>
+          <li><strong>Android:</strong> use o APK oficial <code>EngenheiroMaker3D_v1.0.apk</code> ou toque em <em>Instalar App</em> no navegador.</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Encomenda Personalizada</h3>
+        <p>Quer outro personagem, outra escala ou uma peça exclusiva? Chame direto no Instagram <strong>@EngenheiroMaker3D</strong>.</p>
+        <a class="btn-ig-primary" href="https://ig.me/m/EngenheiroMaker3D" target="_blank" rel="noopener noreferrer" style="text-decoration:none;margin-top:8px;">Abrir Direct @EngenheiroMaker3D</a>
+      </div>
+    </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <p><strong>Engenheiro Maker 3D</strong> • Peças impressas sob encomenda com acabamento profissional.</p>
-      <p class="footer-note">Quer uma peça personalizada ou em outra escala? Chama no Direct do Instagram.</p>
-    </div>
-  </footer>
+  <!-- Floating iOS 27 Bottom Dock -->
+  <div class="bottom-dock-wrap">
+    <nav class="bottom-dock lg-regular" aria-label="Navegação principal">
+      <button type="button" class="dock-btn active" data-tab="all">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+        <span>Catálogo</span>
+      </button>
+      <button type="button" class="dock-btn" data-tab="montaveis">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        <span>Montáveis</span>
+      </button>
+      <button type="button" class="dock-btn" data-tab="liked">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span>Curtidos</span>
+      </button>
+      <button type="button" class="dock-btn" data-tab="store">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Loja</span>
+      </button>
+    </nav>
+  </div>
 
-  <!-- Interactive 3D Product Modal -->
+  <!-- Interactive 3D & Assembly Modal -->
   <div id="product-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
     <div class="modal-backdrop" data-close-modal></div>
-    <div class="modal-sheet">
-      <button class="modal-close" type="button" data-close-modal aria-label="Fechar detalhes">&times;</button>
+    <div class="modal-sheet lg-thick">
+      <button class="modal-close" type="button" data-close-modal aria-label="Fechar">&times;</button>
 
       <div class="modal-media">
-        <div id="modal-3d-stage" class="modal-3d-stage">
+        <div class="modal-3d-stage">
           <canvas id="modal-3d-canvas"></canvas>
-          <div id="modal-3d-loader" class="stage-loader">Carregando 3D...</div>
-          <div class="stage-controls">
-            <button type="button" id="btn-toggle-spin" class="stage-btn" title="Pausar/Retomar rotação">⏸ Girar</button>
-            <button type="button" id="btn-reset-cam" class="stage-btn" title="Centralizar câmera">⟲ Reset</button>
+          <div id="modal-3d-loader" class="stage-loader">Carregando modelo 3D...</div>
+          <div class="stage-top-controls">
+            <button type="button" id="btn-toggle-spin" class="stage-btn">⏸ Girar</button>
+            <button type="button" id="btn-reset-cam" class="stage-btn">⟲ Reset</button>
           </div>
-          <div class="stage-hint">Arraste para girar • Zoom com pinça ou scroll</div>
+
+          <!-- Interactive Assembly HUD (shown for multi-part models!) -->
+          <div id="assembly-hud" class="assembly-hud lg-regular" hidden>
+            <div class="asm-step-row">
+              <strong id="asm-step-label">Manual 3D • Pronto para montar</strong>
+              <span id="asm-progress">0/0</span>
+            </div>
+            <p id="asm-tip" class="asm-tip">Arraste o controle abaixo ou toque em "Encaixar Próxima" para montar peça por peça!</p>
+            <div class="asm-slider-row">
+              <span>Montado</span>
+              <input id="asm-explode-slider" type="range" min="0" max="100" value="100" />
+              <span>Explodido</span>
+            </div>
+            <div class="asm-actions">
+              <button type="button" id="btn-asm-next" class="asm-btn primary">⚡ Encaixar Próxima</button>
+              <button type="button" id="btn-asm-all" class="asm-btn">✓ Montar Tudo</button>
+              <button type="button" id="btn-asm-explode" class="asm-btn">💥 Explodir</button>
+            </div>
+          </div>
         </div>
       </div>
 
       <div class="modal-info">
         <span id="modal-category" class="badge"></span>
         <h2 id="modal-title"></h2>
+        <p id="modal-desc" class="modal-desc"></p>
 
         <div class="specs-strip">
-          <div class="spec-box">
-            <span class="spec-label">Tamanho</span>
-            <strong id="modal-height">—</strong>
-          </div>
-          <div class="spec-box">
-            <span class="spec-label">Valor</span>
-            <strong id="modal-price" class="price-highlight">—</strong>
-          </div>
+          <div class="spec-box"><span class="spec-label">Altura</span><strong id="modal-height">—</strong></div>
+          <div class="spec-box"><span class="spec-label">Peças</span><strong id="modal-parts-count">1 peça</strong></div>
+          <div class="spec-box"><span class="spec-label">Valor</span><strong id="modal-price" class="price-highlight">—</strong></div>
         </div>
 
-        <div class="color-picker">
-          <div class="color-picker-head">
-            <span>Escolha a cor desejada:</span>
-            <strong id="selected-color-name">Preto Fosco</strong>
+        <!-- Shared Likes & Star Ratings -->
+        <div class="social-box">
+          <div class="social-top">
+            <button type="button" id="modal-like-btn" class="like-big-btn">
+              <span>♥</span>
+              <span id="modal-like-text">Curtir</span>
+              <strong id="modal-like-count">0</strong>
+            </button>
+            <div class="stars-row" id="modal-stars" aria-label="Avaliar de 1 a 5 estrelas"></div>
           </div>
+          <div id="modal-rating-summary" class="rating-summary">Seja o primeiro a avaliar esta peça!</div>
+        </div>
+
+        <!-- Parts list (Multi-part assembly guide) -->
+        <div id="parts-section" hidden>
+          <div style="font-size:0.8rem;font-weight:700;margin-bottom:6px;">Peças &amp; Cores (toque para encaixar/destacar):</div>
+          <div id="parts-list" class="parts-list"></div>
+        </div>
+
+        <!-- Color picker (Single-piece items) -->
+        <div id="color-picker" class="color-picker" hidden>
+          <div style="font-size:0.8rem;">Cor desejada: <strong id="selected-color-name">Preto Fosco</strong></div>
           <div id="color-swatches" class="color-swatches"></div>
         </div>
 
         <button type="button" id="modal-ig-order" class="btn-ig-primary">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-          </svg>
-          <span>Pedir no Direct (@EngenheiroMaker3D)</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          <span>Encomendar no Instagram</span>
         </button>
-
-        <div id="order-preview-box" class="order-preview-box" hidden>
-          <p class="order-preview-label">Mensagem copiada! Se o Direct não preencher sozinho, basta colar:</p>
-          <textarea id="order-preview-text" readonly rows="2"></textarea>
-        </div>
       </div>
     </div>
   </div>
 
-  <!-- Toast notification -->
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="toast" class="toast" hidden></div>
 
   <script type="module" src="app.js"></script>
 </body>
