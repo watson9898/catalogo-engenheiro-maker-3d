@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <title>Engenheiro Maker 3D — Painel Admin v1.0</title>
+  <title>Engenheiro Maker 3D — Painel Admin v1.1</title>
   <meta name="theme-color" content="#080a0f" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -12,6 +12,7 @@
   <link rel="apple-touch-icon" href="assets/icon-192.png" />
   <link rel="stylesheet" href="styles.css" />
   <style>
+    #login-screen[hidden], #admin-app[hidden] { display: none !important; }
     .login-wrap {
       min-height: 100dvh; display: grid; place-items: center; padding: 20px; position: relative; z-index: 2;
     }
@@ -60,6 +61,22 @@
       border-radius: 26px 26px 0 0; padding: 18px 18px calc(24px + var(--safe-bottom));
       display: flex; flex-direction: column; gap: 12px;
     }
+    .price-list { display: flex; flex-direction: column; gap: 7px; }
+    .price-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 12px; border-radius: 13px; background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .price-row-info { min-width: 0; flex: 1; }
+    .price-row-info strong { display: block; font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .price-row-info span { font-size: 0.68rem; color: var(--ink-muted); }
+    .price-input {
+      width: 92px; flex-shrink: 0; padding: 8px 10px; border-radius: 10px; text-align: right;
+      border: 1px solid rgba(255,255,255,0.14); background: rgba(12,16,26,0.9);
+      color: #fff; font-size: 0.92rem; font-weight: 700; font-family: inherit; outline: none;
+    }
+    .price-input:focus { border-color: var(--accent); }
+    .price-input.invalid { border-color: #ef4444; }
   </style>
 </head>
 <body>
@@ -73,7 +90,7 @@
           <svg viewBox="0 0 28 28" fill="none"><path d="M14 2L25 8.5V19.5L14 26L3 19.5V8.5L14 2Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
         </div>
         <div>
-          <h1>Maker 3D Admin <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(255,107,43,0.22);color:#ffb28c;">v1.0</span></h1>
+          <h1>Maker 3D Admin <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(255,107,43,0.22);color:#ffb28c;">v1.1</span></h1>
           <p>Acesso restrito do lojista</p>
         </div>
       </div>
@@ -101,7 +118,7 @@
             <svg viewBox="0 0 28 28" fill="none"><path d="M14 2L25 8.5V19.5L14 26L3 19.5V8.5L14 2Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
           </div>
           <div>
-            <h1>Admin Maker 3D <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(255,107,43,0.22);color:#ffb28c;">v1.0</span></h1>
+            <h1>Admin Maker 3D <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(255,107,43,0.22);color:#ffb28c;">v1.1</span></h1>
             <p class="brand-sub" id="admin-status">Catálogo editável • Backup automático ativo</p>
           </div>
         </div>
@@ -125,6 +142,24 @@
         </div>
 
         <div id="admin-list" class="admin-grid"></div>
+      </section>
+
+      <!-- TAB: PREÇOS -->
+      <section id="tab-prices" class="store-panel" hidden>
+        <div class="info-card">
+          <h3>💰 Editor Rápido de Preços</h3>
+          <p>Ajuste os valores de todas as peças e salve de uma vez. Cada salvamento cria um backup automático.</p>
+          <div class="search-wrap" style="margin:10px 0;">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input id="price-search" type="search" placeholder="Filtrar peça..." />
+          </div>
+          <div class="admin-toolbar">
+            <button type="button" id="btn-save-prices" class="btn-sm primary">✓ Salvar Preços</button>
+            <button type="button" id="btn-recalc-prices" class="btn-sm">⚡ Recalcular pela Fórmula</button>
+            <button type="button" id="btn-publish-prices" class="btn-sm primary">🚀 Publicar p/ Clientes</button>
+          </div>
+          <div id="price-list" class="price-list" style="margin-top:10px;"></div>
+        </div>
       </section>
 
       <!-- TAB: BACKUP & PUBLICAÇÃO -->
@@ -182,8 +217,9 @@
 
     <!-- Floating Bottom Dock (Admin) -->
     <div class="bottom-dock-wrap">
-      <nav class="bottom-dock lg-regular" style="grid-template-columns: repeat(3, 1fr);">
+      <nav class="bottom-dock lg-regular" style="grid-template-columns: repeat(4, 1fr);">
         <button type="button" class="dock-btn active" data-atab="products"><span>📦 Peças</span></button>
+        <button type="button" class="dock-btn" data-atab="prices"><span>💰 Preços</span></button>
         <button type="button" class="dock-btn" data-atab="backup"><span>💾 Backup</span></button>
         <button type="button" class="dock-btn" data-atab="security"><span>🔐 Senha</span></button>
       </nav>

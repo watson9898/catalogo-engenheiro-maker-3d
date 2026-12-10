@@ -151,6 +151,82 @@ function renderProducts() {
   });
 }
 
+function parsePriceInput(value) {
+  let s = String(value || "").trim();
+  if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
+  return Number(s);
+}
+
+function renderPrices() {
+  const q = ($("price-search").value || "").trim().toLowerCase();
+  const list = $("price-list");
+  list.innerHTML = "";
+  const items = catalog?.produtos || [];
+  items.forEach((p, idx) => {
+    if (q && !(`${p.nome} ${p.categoria}`.toLowerCase().includes(q))) return;
+    const row = document.createElement("div");
+    row.className = "price-row";
+    row.innerHTML = `
+      <div class="price-row-info">
+        <strong>${p.nome}</strong>
+        <span>${p.categoria} • ~${p.peso_g || 0}g / ${p.horas_est || 0}h</span>
+      </div>
+    `;
+    const input = document.createElement("input");
+    input.className = "price-input";
+    input.type = "text";
+    input.inputMode = "decimal";
+    input.value = Number(p.preco || 0).toFixed(2).replace(".", ",");
+    input.dataset.idx = String(idx);
+    row.appendChild(input);
+    list.appendChild(row);
+  });
+  if (!list.children.length) {
+    list.innerHTML = `<div style="color:var(--ink-muted);font-size:0.8rem;">Nenhuma peça encontrada.</div>`;
+  }
+}
+
+function savePrices() {
+  if (!catalog) return;
+  let invalid = 0;
+  let changed = 0;
+  document.querySelectorAll("#price-list .price-input").forEach((input) => {
+    const idx = Number(input.dataset.idx);
+    const value = parsePriceInput(input.value);
+    if (!(value > 0)) {
+      invalid++;
+      input.classList.add("invalid");
+      return;
+    }
+    input.classList.remove("invalid");
+    const p = catalog.produtos[idx];
+    if (p && Math.abs(Number(p.preco || 0) - value) > 1e-9) {
+      p.preco = Math.round(value * 100) / 100;
+      changed++;
+    }
+  });
+  if (invalid) {
+    showToast(`${invalid} preço(s) inválido(s). Corrija os campos em vermelho.`);
+    return;
+  }
+  if (changed) saveDraftAndSnapshot("Preços atualizados (editor rápido)");
+  renderProducts();
+  renderPrices();
+  showToast(changed ? `✓ ${changed} preço(s) atualizados!` : "Nenhuma alteração de preço.");
+}
+
+function recalcPrices() {
+  if (!catalog) return;
+  if (!confirm("Recalcular todos os preços na fórmula PLA R$100/kg + R$6 emb. + 100% lucro?")) return;
+  catalog.produtos.forEach((p) => {
+    p.preco = calcPrecoOficial(p.peso_g || 40, p.horas_est || 2, Boolean(p.montavel));
+  });
+  saveDraftAndSnapshot("Recálculo em lote (preços)");
+  renderProducts();
+  renderPrices();
+  showToast("Todos os preços recalculados!");
+}
+
 function openEditor(idx) {
   editingIndex = idx;
   const isNew = idx < 0;
@@ -176,8 +252,10 @@ function closeEditor() {
 function switchAdminTab(tab) {
   document.querySelectorAll(".dock-btn").forEach((b) => b.classList.toggle("active", b.dataset.atab === tab));
   $("tab-products").hidden = tab !== "products";
+  $("tab-prices").hidden = tab !== "prices";
   $("tab-backup").hidden = tab !== "backup";
   $("tab-security").hidden = tab !== "security";
+  if (tab === "prices") renderPrices();
 }
 
 // ---------- Auth & Boot ----------
@@ -231,6 +309,10 @@ $("btn-logout").onclick = () => {
 
 $("admin-search").addEventListener("input", renderProducts);
 $("btn-new-product").onclick = () => openEditor(-1);
+$("price-search").addEventListener("input", renderPrices);
+$("btn-save-prices").onclick = savePrices;
+$("btn-recalc-prices").onclick = recalcPrices;
+$("btn-publish-prices").onclick = publishToGitHub;
 $("btn-close-editor").onclick = closeEditor;
 $("editor-scrim").onclick = closeEditor;
 $("btn-quick-backup").onclick = () => {
