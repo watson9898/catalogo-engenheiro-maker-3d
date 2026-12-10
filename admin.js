@@ -37,7 +37,7 @@ function loadStore() {
     filGramasRolo: 1000,
     lucroPct: 100,
     minimo: 15,
-    embalagemPadrao: 6,
+    embalagemPadrao: 0,
     investimento: 2700,
     chavePix: "(35) 99899-3135",
   };
@@ -74,10 +74,10 @@ function showToast(msg) {
 }
 
 // ---------- Formula Helper (Bambu Lab A1) ----------
-function calcBambuA1({ gramas, horas, material = "PLA", precoKg, extras, lucroPct, isMontavel = false }) {
+function calcBambuA1({ gramas, horas, material = "PLA", precoKg, extras, lucroPct }) {
   const kgPrice = Number(precoKg) > 0 ? Number(precoKg) : store.precosKg[material] || 100;
-  const prepMin = isMontavel ? 25 : Number(store.cfg.preparoMin || 15);
-  const ext = extras !== undefined && extras !== "" ? Number(extras) : Number(store.cfg.embalagemPadrao ?? 6);
+  const prepMin = Number(store.cfg.preparoMin || 15);
+  const ext = extras !== undefined && extras !== "" ? Number(extras) : Number(store.cfg.embalagemPadrao ?? 0);
   const lucro = lucroPct !== undefined && lucroPct !== "" ? Number(lucroPct) : Number(store.cfg.lucroPct ?? 100);
 
   return Calc.calcQuote(
