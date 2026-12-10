@@ -2028,24 +2028,87 @@
     },
     {
       "id": "laptop-stand-all",
-      "nome": "Suporte de Notebook Ergonômico • 24 cm (Peça Única)",
+      "nome": "Suporte de Notebook Ergonômico • 18 cm (Montável • 4 pçs)",
       "categoria": "Utilitários",
-      "descricao": "Peça única impressa em 3D em PLA de alta definição na cor de sua preferência. Estimativa Orçamento 3D: ~165 g • ~5.5 h.",
-      "altura_mm": 240.0,
+      "descricao": "Suporte ergonômico reforçado para notebook (ventilação colmeia, 4 peças de encaixe rápido sem cola). Estimativa Orçamento 3D: ~370 g • ~13,5 h • 30 min preparo.",
+      "altura_mm": 183.5,
       "dimensoes_mm": [
-        560.4,
-        498.4,
+        251.0,
+        266.1,
         183.5
       ],
-      "preco": 46.0,
+      "preco": 102.5,
       "modelo_3d": "assets/models/laptop-stand-all.glb",
       "preview_bambu": "assets/previews/laptop-stand-all.png",
       "fotos": [],
       "destaque": false,
       "render_animado": "assets/renders/laptop-stand-all.webp",
       "render_capa": "assets/renders/laptop-stand-all.png",
-      "peso_g": 165,
-      "horas_est": 5.5
+      "peso_g": 370,
+      "horas_est": 13.5,
+      "montavel": true,
+      "pecas": [
+        {
+          "passo": 1,
+          "node": "part_01",
+          "nome": "Base Esquerda Colmeia",
+          "cor": "Preto Grafite",
+          "hex": "#262b38",
+          "role": "base",
+          "offset": [
+            0.0,
+            0.0,
+            0.4734
+          ],
+          "rosca": false,
+          "dica": "Posicione o lado esquerdo do suporte sobre a mesa."
+        },
+        {
+          "passo": 2,
+          "node": "part_02",
+          "nome": "Base Direita Colmeia",
+          "cor": "Cinza Grafite",
+          "hex": "#343a4a",
+          "role": "body",
+          "offset": [
+            0.0,
+            0.0,
+            -0.4734
+          ],
+          "rosca": false,
+          "dica": "Encaixe o lado direito alinhando os trilhos centrais."
+        },
+        {
+          "passo": 3,
+          "node": "part_03",
+          "nome": "Trava Inferior",
+          "cor": "Laranja Maker",
+          "hex": "#ff6b2b",
+          "role": "pin",
+          "offset": [
+            0.0,
+            0.372,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Insira a trava inferior para unir as duas metades com firmeza."
+        },
+        {
+          "passo": 4,
+          "node": "part_04",
+          "nome": "Trava Superior",
+          "cor": "Laranja Maker",
+          "hex": "#ff6b2b",
+          "role": "pin",
+          "offset": [
+            0.0,
+            0.6425,
+            0.0
+          ],
+          "rosca": false,
+          "dica": "Encaixe a trava superior para travamento estrutural completo."
+        }
+      ]
     }
   ],
   "versao_catalogo": "1.2"
