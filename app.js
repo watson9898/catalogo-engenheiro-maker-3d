@@ -78,6 +78,16 @@ function formatBRL(v) {
   return Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 
+function formatSizeCm(p) {
+  const h = Number(p.altura_mm || 0) / 10;
+  const hStr = Math.abs(h - Math.round(h)) < 0.15 ? `${Math.round(h)} cm` : `${h.toFixed(1).replace(".", ",")} cm`;
+  if (Array.isArray(p.dimensoes_mm) && p.dimensoes_mm.length === 3) {
+    const [w, d, z] = p.dimensoes_mm.map((v) => (Number(v) / 10).toFixed(1).replace(".", ","));
+    return `${hStr} (${w}×${d}×${z} cm)`;
+  }
+  return hStr;
+}
+
 let toastTimer = null;
 function showToast(msg) {
   els.toast.textContent = msg;
@@ -307,6 +317,7 @@ function renderGrid() {
       <div class="card-body">
         <span class="card-cat">${p.categoria}</span>
         <h3 class="card-title">${p.nome}</h3>
+        <div class="card-size-line">📏 ${formatSizeCm(p)} • ${p.montavel ? `Montável (${p.pecas.length} pçs)` : "Peça Única"}</div>
         <div class="card-meta">
           <span class="card-price">${formatBRL(p.preco)}</span>
           <span class="card-rating">${st.rcnt > 0 ? `★ ${(st.rsum / st.rcnt).toFixed(1)}` : "★ Novo"}</span>
@@ -389,7 +400,7 @@ function openProductModal(p) {
 
   els.modalCategory.textContent = p.categoria;
   els.modalDesc.textContent = p.descricao || "";
-  els.modalHeight.textContent = `${Math.round(p.altura_mm || 95)} mm`;
+  els.modalHeight.textContent = formatSizeCm(p);
   els.modalPartsCount.textContent = p.montavel ? `${p.pecas.length} peças` : "Peça única";
   els.modalPrice.textContent = formatBRL(p.preco);
   els.singlePriceBadge.textContent = formatBRL(p.preco);
@@ -501,7 +512,7 @@ async function init() {
   }
   const res = await fetch("./data/catalogo.json");
   state.catalog = await res.json();
-  els.storeName.innerHTML = `${state.catalog.loja_nome || "Engenheiro Maker 3D"} <span style="font-size:0.68rem;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(255,107,43,0.22);color:#ffb28c;vertical-align:middle;">v1.2</span>`;
+  els.storeName.innerHTML = `${state.catalog.loja_nome || "Engenheiro Maker 3D"} <span style="font-size:0.68rem;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(255,107,43,0.22);color:#ffb28c;vertical-align:middle;">v1.3</span>`;
   renderCategoryTabs();
   renderGrid();
 
