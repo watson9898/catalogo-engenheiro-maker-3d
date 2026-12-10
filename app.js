@@ -505,19 +505,72 @@ function switchTab(tab) {
 }
 document.querySelectorAll(".dock-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
 
+const REMOTE_CATALOG_URL = "https://raw.githubusercontent.com/watson9898/catalogo-engenheiro-maker-3d/main/data/catalogo.json";
+const LS_CLIENT_CATALOG_CACHE = "em3d_client_catalog_cache_v1";
+
+function applyCatalogData(data) {
+  if (!data || !Array.isArray(data.produtos)) return;
+  state.catalog = data;
+  els.storeName.innerHTML = `${state.catalog.loja_nome || "Engenheiro Maker 3D"} <span style="font-size:0.68rem;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(255,107,43,0.22);color:#ffb28c;vertical-align:middle;">v1.6</span>`;
+  renderCategoryTabs();
+  renderGrid();
+}
+
+async function fetchRemoteCatalog() {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 5000);
+  try {
+    const res = await fetch(`${REMOTE_CATALOG_URL}?t=${Date.now()}`, {
+      cache: "no-store",
+      signal: ctrl.signal,
+    });
+    if (!res.ok) return null;
+    const remote = await res.json();
+    if (remote && Array.isArray(remote.produtos)) {
+      localStorage.setItem(LS_CLIENT_CATALOG_CACHE, JSON.stringify(remote));
+      return remote;
+    }
+  } catch (_) {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+  return null;
+}
+
 // ---------- Boot ----------
 async function init() {
   if ("serviceWorker" in navigator && location.protocol.startsWith("http") && !location.hostname.endsWith(".local")) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   }
-  const res = await fetch("./data/catalogo.json");
-  state.catalog = await res.json();
-  els.storeName.innerHTML = `${state.catalog.loja_nome || "Engenheiro Maker 3D"} <span style="font-size:0.68rem;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(255,107,43,0.22);color:#ffb28c;vertical-align:middle;">v1.5</span>`;
-  renderCategoryTabs();
-  renderGrid();
 
-  const top = (state.catalog.produtos || []).slice(0, 18);
-  top.forEach((p, idx) => setTimeout(() => syncProductStats(p.id), idx * 120));
+  let initial = null;
+  try {
+    const cachedStr = localStorage.getItem(LS_CLIENT_CATALOG_CACHE);
+    if (cachedStr) {
+      const parsed = JSON.parse(cachedStr);
+      if (parsed && Array.isArray(parsed.produtos)) initial = parsed;
+    }
+  } catch (_) {}
+
+  if (!initial) {
+    try {
+      const res = await fetch("./data/catalogo.json");
+      initial = await res.json();
+    } catch (_) {}
+  }
+
+  if (initial) {
+    applyCatalogData(initial);
+    const top = (initial.produtos || []).slice(0, 18);
+    top.forEach((p, idx) => setTimeout(() => syncProductStats(p.id), idx * 120));
+  }
+
+  // Busca atualizacoes publicadas pelo Admin em tempo real (funciona no APK e na Web)
+  const remote = await fetchRemoteCatalog();
+  if (remote && JSON.stringify(remote) !== JSON.stringify(initial)) {
+    applyCatalogData(remote);
+  }
 }
 
 init();

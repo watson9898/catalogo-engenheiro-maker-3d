@@ -1,4 +1,4 @@
-const CACHE_NAME = "engenheiro-maker-3d-v2.7";
+const CACHE_NAME = "engenheiro-maker-3d-v2.8";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -27,6 +27,20 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== "GET") return;
   if (url.hostname.includes("countapi")) return; // always live network for shared likes/ratings
+  if (url.pathname.endsWith("/data/catalogo.json") || url.hostname.includes("raw.githubusercontent.com")) {
+    event.respondWith(
+      fetch(event.request, { cache: "no-store" })
+        .then((res) => {
+          if (res && res.status === 200) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return res;
+        })
+        .catch(() => caches.match(event.request))
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(event.request).then((cached) => {

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <title>Engenheiro Maker 3D — Painel Admin v1.2</title>
+  <title>Engenheiro Maker 3D — Admin &amp; Orçamento 3D</title>
   <meta name="theme-color" content="#080a0f" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -12,54 +12,53 @@
   <link rel="apple-touch-icon" href="assets/icon-192.png" />
   <link rel="stylesheet" href="styles.css" />
   <style>
-    #login-screen[hidden], #admin-app[hidden] { display: none !important; }
-    .login-wrap {
-      min-height: 100dvh; display: grid; place-items: center; padding: 20px; position: relative; z-index: 2;
-    }
-    .login-card {
-      width: 100%; max-width: 390px; border-radius: 28px; padding: 26px 22px; display: flex; flex-direction: column; gap: 14px;
-    }
-    .login-card h1 { margin: 0; font-size: 1.3rem; }
-    .login-card p { margin: 0; color: var(--ink-muted); font-size: 0.84rem; }
-    .field { display: flex; flex-direction: column; gap: 5px; }
-    .field label { font-size: 0.76rem; font-weight: 600; color: var(--ink-muted); }
+    #admin-app { padding-bottom: calc(96px + var(--safe-bottom)); }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 8px; }
+    .field label { font-size: 0.74rem; font-weight: 600; color: var(--ink-muted); }
     .field input, .field select, .field textarea {
-      width: 100%; padding: 11px 13px; border-radius: 13px;
-      border: 1px solid rgba(255,255,255,0.13); background: rgba(12,16,26,0.9);
-      color: #fff; font-size: 0.9rem; font-family: inherit; outline: none;
+      width: 100%; padding: 10px 12px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.13); background: rgba(12,16,26,0.92);
+      color: #fff; font-size: 0.88rem; font-family: inherit; outline: none; box-sizing: border-box;
     }
     .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
-    .admin-grid { display: flex; flex-direction: column; gap: 10px; padding-bottom: calc(95px + var(--safe-bottom)); }
+    .admin-grid { display: flex; flex-direction: column; gap: 10px; }
     .admin-item {
       background: var(--bg-card); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px;
-      padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 13px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .admin-thumb {
+      width: 48px; height: 48px; border-radius: 12px; object-fit: cover;
+      background: rgba(255,255,255,0.06); flex-shrink: 0;
     }
     .admin-item-info { min-width: 0; flex: 1; }
-    .admin-item-info strong { display: block; font-size: 0.88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .admin-item-info span { font-size: 0.74rem; color: var(--ink-muted); }
+    .admin-item-info strong { display: block; font-size: 0.86rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .admin-item-info span { font-size: 0.72rem; color: var(--ink-muted); display: block; margin-top: 2px; }
     .admin-item-actions { display: flex; gap: 6px; flex-shrink: 0; }
     .btn-sm {
       padding: 8px 11px; border-radius: 11px; border: 1px solid rgba(255,255,255,0.14);
-      background: rgba(255,255,255,0.08); color: #fff; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+      background: rgba(255,255,255,0.08); color: #fff; font-size: 0.75rem; font-weight: 700;
+      cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
     }
-    .btn-sm.primary { background: linear-gradient(135deg, #ff6b2b, #ff8844); border: 0; }
+    .btn-sm.primary { background: linear-gradient(135deg, #ff6b2b, #ff8844); border: 0; color: #fff; }
+    .btn-sm.green { background: linear-gradient(135deg, #16a34a, #22c55e); border: 0; color: #fff; }
     .btn-sm.danger { background: rgba(239,68,68,0.18); border-color: rgba(239,68,68,0.45); color: #fca5a5; }
-    .admin-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .admin-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
     .snap-list { display: flex; flex-direction: column; gap: 8px; }
     .snap-row {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
-      font-size: 0.8rem;
+      padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08); font-size: 0.78rem;
     }
     .editor-sheet {
       position: fixed; inset: 0; z-index: 95; display: flex; align-items: flex-end; justify-content: center;
     }
     .editor-sheet[hidden] { display: none !important; }
     .editor-panel {
-      position: relative; z-index: 2; width: 100%; max-width: 560px; max-height: 90dvh; overflow-y: auto;
+      position: relative; z-index: 2; width: 100%; max-width: 560px; max-height: 92dvh; overflow-y: auto;
       border-radius: 26px 26px 0 0; padding: 18px 18px calc(24px + var(--safe-bottom));
-      display: flex; flex-direction: column; gap: 12px;
+      display: flex; flex-direction: column; gap: 8px;
     }
     .price-list { display: flex; flex-direction: column; gap: 7px; }
     .price-row {
@@ -77,41 +76,66 @@
     }
     .price-input:focus { border-color: var(--accent); }
     .price-input.invalid { border-color: #ef4444; }
+
+    /* Orcamento 3D integrated styles */
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .chip-btn {
+      padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06); color: var(--ink-muted); font-size: 0.76rem;
+      font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .chip-btn.on { background: rgba(255,107,43,0.22); border-color: var(--accent); color: #fff; }
+    .drop-box {
+      display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 16px;
+      border: 1.5px dashed rgba(255,107,43,0.45); background: rgba(255,107,43,0.07);
+      cursor: pointer; margin-bottom: 10px;
+    }
+    .drop-box input { display: none; }
+    .drop-ic {
+      width: 38px; height: 38px; border-radius: 11px; background: rgba(255,107,43,0.2);
+      color: #ffb28c; display: grid; place-items: center; font-size: 1.2rem; flex-shrink: 0;
+    }
+    .calc-box {
+      border-radius: 16px; padding: 12px 14px; margin: 8px 0;
+      background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.28);
+    }
+    .calc-box-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .calc-k { font-size: 0.7rem; color: var(--ink-muted); }
+    .calc-v { font-size: 1.15rem; font-weight: 800; color: #fff; }
+    .calc-v.green { color: #4ade80; }
+    .roi-bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; margin: 8px 0; }
+    .roi-bar > i { display: block; height: 100%; background: linear-gradient(90deg, #ff6b2b, #22c55e); width: 0%; transition: width .3s; }
+    .hist-item {
+      background: var(--bg-card); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px;
+      padding: 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .hist-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .badge-sold {
+      font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: rgba(34,197,94,0.2); color: #4ade80;
+    }
+    .badge-pend {
+      font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: rgba(255,107,43,0.18); color: #ffb28c;
+    }
+    .foto-preview-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .foto-thumb-box {
+      width: 62px; height: 62px; border-radius: 14px; background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12); overflow: hidden; display: grid; place-items: center;
+      font-size: 0.68rem; color: var(--ink-muted); flex-shrink: 0;
+    }
+    .foto-thumb-box img { width: 100%; height: 100%; object-fit: cover; }
+    .check-row { display: flex; gap: 16px; align-items: center; margin: 4px 0 8px; font-size: 0.82rem; }
+    .check-row label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+    .cost-details { font-size: 0.76rem; color: var(--ink-muted); margin-top: 6px; }
+    .cost-line { display: flex; justify-content: space-between; padding: 2px 0; }
   </style>
 </head>
 <body>
   <div class="ambient-bg" aria-hidden="true"></div>
 
-  <!-- LOGIN SCREEN -->
-  <section id="login-screen" class="login-wrap">
-    <form id="login-form" class="login-card lg-thick">
-      <div class="brand">
-        <div class="brand-mark">
-          <svg viewBox="0 0 28 28" fill="none"><path d="M14 2L25 8.5V19.5L14 26L3 19.5V8.5L14 2Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
-        </div>
-        <div>
-          <h1>Maker 3D Admin <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(255,107,43,0.22);color:#ffb28c;">v1.2</span></h1>
-          <p>Acesso restrito do lojista</p>
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="login-user">Usuário</label>
-        <input id="login-user" type="text" value="admin" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required />
-      </div>
-      <div class="field">
-        <label for="login-pass">Senha</label>
-        <input id="login-pass" type="password" placeholder="Digite sua senha" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required />
-      </div>
-      <button type="submit" class="btn-ig-primary">🔓 Entrar no Painel Admin</button>
-      <p id="login-err" style="color:#fca5a5;font-size:0.8rem;margin:0;" hidden>Usuário ou senha incorretos. Se você alterou a senha antes, toque em "Esqueci a senha" abaixo.</p>
-      <button type="button" id="btn-reset-pass" style="background:none;border:0;color:var(--accent);font-size:0.8rem;font-family:inherit;text-decoration:underline;cursor:pointer;">Esqueci a senha — redefinir para o padrão</button>
-      <a href="./index.html" style="text-align:center;font-size:0.8rem;color:var(--ink-muted);text-decoration:none;">← Abrir versão Cliente (somente leitura)</a>
-    </form>
-  </section>
-
-  <!-- ADMIN APP (HIDDEN UNTIL AUTHENTICATED) -->
-  <div id="admin-app" hidden>
+  <!-- ADMIN APP (SEM LOGIN — ACESSO DIRETO DO LOJISTA) -->
+  <div id="admin-app">
     <div class="topbar-wrap">
       <header class="topbar lg-regular">
         <div class="brand">
@@ -119,115 +143,279 @@
             <svg viewBox="0 0 28 28" fill="none"><path d="M14 2L25 8.5V19.5L14 26L3 19.5V8.5L14 2Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
           </div>
           <div>
-            <h1>Admin Maker 3D <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(255,107,43,0.22);color:#ffb28c;">v1.2</span></h1>
-            <p class="brand-sub" id="admin-status">Catálogo editável • Backup automático ativo</p>
+            <h1>Maker 3D Admin <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(255,107,43,0.22);color:#ffb28c;">v2.0</span></h1>
+            <p class="brand-sub" id="admin-status">Catálogo + Orçamento 3D • Bambu Lab A1</p>
           </div>
         </div>
-        <button type="button" id="btn-logout" class="btn-sm">Sair</button>
+        <a href="./index.html" class="btn-sm" style="text-decoration:none;">👁 Cliente</a>
       </header>
     </div>
 
     <main class="container">
-      <!-- TAB: PRODUTOS -->
+      <!-- TAB 1: PEÇAS DO CATÁLOGO -->
       <section id="tab-products">
         <div class="admin-toolbar">
           <button type="button" id="btn-new-product" class="btn-sm primary">+ Nova Peça</button>
-          <button type="button" id="btn-recalc-all" class="btn-sm">⚡ Recalcular Todos Preços</button>
-          <button type="button" id="btn-quick-backup" class="btn-sm">💾 Salvar Backup</button>
-          <button type="button" id="btn-publish-gh" class="btn-sm primary">🚀 Publicar p/ Clientes</button>
+          <button type="button" id="btn-recalc-all" class="btn-sm">⚡ Recalcular 100%</button>
+          <button type="button" id="btn-sync-cloud" class="btn-sm">☁️ Sincronizar</button>
+          <button type="button" id="btn-publish-gh" class="btn-sm green">🚀 Publicar p/ Clientes</button>
         </div>
 
         <div class="search-wrap" style="margin-bottom:10px;">
           <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-          <input id="admin-search" type="search" placeholder="Filtrar produto para editar..." />
+          <input id="admin-search" type="search" placeholder="Filtrar peça para editar..." />
         </div>
 
         <div id="admin-list" class="admin-grid"></div>
       </section>
 
-      <!-- TAB: PREÇOS -->
+      <!-- TAB 2: ORÇAMENTO 3D COMPLETO (BAMBU LAB A1) -->
+      <section id="tab-quote" class="store-panel" hidden>
+        <div class="info-card">
+          <label class="drop-box">
+            <input type="file" id="q-file" accept=".stl,.3mf,.gcode,application/octet-stream" />
+            <div class="drop-ic">⇪</div>
+            <div>
+              <strong style="display:block;font-size:0.86rem;">Anexar .STL, .3MF ou .GCODE</strong>
+              <span style="font-size:0.74rem;color:var(--ink-muted);" id="q-file-info">Preenche peso, tempo, tamanho (L×P×A) e foto automaticamente</span>
+            </div>
+          </label>
+
+          <div id="q-stl-opts" hidden style="margin-bottom:10px;">
+            <div class="row-2">
+              <div class="field" style="margin:0;">
+                <label for="q-infill">Preenchimento STL</label>
+                <select id="q-infill">
+                  <option value="10">10% (leve)</option>
+                  <option value="15" selected>15% (padrão)</option>
+                  <option value="20">20% (reforçado)</option>
+                  <option value="30">30% (forte)</option>
+                  <option value="50">50% (muito forte)</option>
+                  <option value="100">100% (maciço)</option>
+                </select>
+              </div>
+              <div class="field" style="margin:0;">
+                <label>Dimensões detectadas</label>
+                <input id="q-stl-dim" readonly value="—" />
+              </div>
+            </div>
+          </div>
+
+          <div class="foto-preview-row">
+            <div class="foto-thumb-box" id="q-foto-thumb"><span>Sem foto</span></div>
+            <div style="flex:1;min-width:0;">
+              <strong style="display:block;font-size:0.8rem;">Foto da peça (para o PDF)</strong>
+              <span style="font-size:0.72rem;color:var(--ink-muted);display:block;margin-bottom:6px;" id="q-foto-tx">Automática do .3MF ou escolha da galeria</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <label class="btn-sm" style="cursor:pointer;">📷 Galeria <input type="file" id="q-foto-input" accept="image/*" hidden /></label>
+                <button type="button" class="btn-sm danger" id="q-foto-rem" hidden>Remover</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>Filamento (Bambu A1)</label>
+              <div class="chip-row" id="q-mat-chips">
+                <button type="button" class="chip-btn on" data-mat="PLA">PLA</button>
+                <button type="button" class="chip-btn" data-mat="PETG">PETG</button>
+                <button type="button" class="chip-btn" data-mat="ABS">ABS</button>
+                <button type="button" class="chip-btn" data-mat="TPU">TPU</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="q-preco-kg">Preço 1 kg (R$)</label>
+              <input id="q-preco-kg" inputmode="decimal" value="100,00" />
+            </div>
+          </div>
+
+          <div class="row-3">
+            <div class="field"><label for="q-gramas">Peso (g)</label><input id="q-gramas" inputmode="decimal" placeholder="0" /></div>
+            <div class="field"><label for="q-hh">Horas</label><input id="q-hh" inputmode="numeric" placeholder="0" /></div>
+            <div class="field"><label for="q-mm">Minutos</label><input id="q-mm" inputmode="numeric" placeholder="0" /></div>
+          </div>
+
+          <div class="row-3">
+            <div class="field"><label for="q-dim-l">Largura (cm)</label><input id="q-dim-l" inputmode="decimal" placeholder="0" /></div>
+            <div class="field"><label for="q-dim-p">Profund. (cm)</label><input id="q-dim-p" inputmode="decimal" placeholder="0" /></div>
+            <div class="field"><label for="q-dim-a">Altura (cm)</label><input id="q-dim-a" inputmode="decimal" placeholder="0" /></div>
+          </div>
+
+          <div class="field"><label for="q-peca">Nome da Peça / Produto</label><input id="q-peca" placeholder="Ex.: Funko Harry Potter 20cm" /></div>
+
+          <div class="row-2">
+            <div class="field"><label for="q-cliente">Cliente (opcional)</label><input id="q-cliente" placeholder="Nome do cliente" /></div>
+            <div class="field"><label for="q-fone">WhatsApp (opcional)</label><input id="q-fone" inputmode="tel" placeholder="(35) 99999-9999" /></div>
+          </div>
+
+          <div class="row-3">
+            <div class="field"><label for="q-qtd">Qtd</label><input id="q-qtd" inputmode="numeric" value="1" /></div>
+            <div class="field"><label for="q-trab">Preparo (min)</label><input id="q-trab" inputmode="numeric" value="15" /></div>
+            <div class="field"><label for="q-extras">Embal./Extras (R$)</label><input id="q-extras" inputmode="decimal" value="6,00" /></div>
+          </div>
+
+          <div class="row-2">
+            <div class="field"><label for="q-prazo">Prazo (dias)</label><input id="q-prazo" inputmode="numeric" value="3" /></div>
+            <div class="field"><label for="q-cupom">Cupom (ex: PIX5, PROMO15)</label><input id="q-cupom" placeholder="Opcional" /></div>
+          </div>
+
+          <div class="field">
+            <label>Canal de venda</label>
+            <div class="chip-row" id="q-canal-chips">
+              <button type="button" class="chip-btn on" data-ch="direto">Direto (0%)</button>
+              <button type="button" class="chip-btn" data-ch="shopee">Shopee (20%+R$4)</button>
+              <button type="button" class="chip-btn" data-ch="ml">Mercado Livre (16%+R$6)</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="q-lucro">Lucro sobre o custo: <b id="q-lucro-tx">100%</b> <span id="q-margem-tx" style="color:var(--ink-muted);"></span></label>
+            <input type="range" id="q-lucro" min="0" max="300" step="10" value="100" style="padding:0;" />
+          </div>
+
+          <div class="calc-box">
+            <div class="calc-box-grid">
+              <div>
+                <div class="calc-k">Preço para o cliente</div>
+                <div class="calc-v" id="q-res-preco">R$ 0,00</div>
+                <div class="calc-k" id="q-res-unit"></div>
+              </div>
+              <div style="text-align:right;">
+                <div class="calc-k">Seu lucro líquido</div>
+                <div class="calc-v green" id="q-res-lucro">R$ 0,00</div>
+                <div class="calc-k" id="q-res-ganho"></div>
+              </div>
+            </div>
+
+            <div class="row-2" style="margin-top:10px;align-items:end;">
+              <div class="field" style="margin:0;">
+                <label for="q-preco-manual">Escolher preço final (R$)</label>
+                <input id="q-preco-manual" inputmode="decimal" placeholder="Automático (100%)" />
+              </div>
+              <button type="button" class="btn-sm" id="q-btn-reset-preco" style="height:40px;">↺ Voltar p/ Auto</button>
+            </div>
+
+            <div id="q-mercado" style="margin-top:8px;font-size:0.75rem;color:var(--ink-muted);" hidden></div>
+
+            <details style="margin-top:8px;">
+              <summary style="cursor:pointer;font-size:0.76rem;color:var(--ink-muted);">Custo interno Bambu A1: <b id="q-res-custo" style="color:#fff;">R$ 0,00</b> (ver detalhes)</summary>
+              <div id="q-res-itens" class="cost-details"></div>
+            </details>
+          </div>
+
+          <div class="admin-toolbar" style="margin-bottom:0;">
+            <button type="button" id="q-btn-pdf" class="btn-sm primary">📄 PDF Cliente</button>
+            <button type="button" id="q-btn-zap" class="btn-sm green">💬 WhatsApp</button>
+            <button type="button" id="q-btn-copy" class="btn-sm">📋 Copiar</button>
+            <button type="button" id="q-btn-save-hist" class="btn-sm">💾 Salvar Hist.</button>
+            <button type="button" id="q-btn-save-cat" class="btn-sm primary">📦 Salvar no Catálogo</button>
+            <button type="button" id="q-btn-clear" class="btn-sm danger">Limpar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: PREÇOS EM LOTE -->
       <section id="tab-prices" class="store-panel" hidden>
         <div class="info-card">
           <h3>💰 Editor Rápido de Preços</h3>
-          <p>Ajuste os valores de todas as peças e salve de uma vez. Cada salvamento cria um backup automático.</p>
+          <p>Altere os preços direto na lista e clique em Publicar para atualizar na hora o app dos clientes.</p>
           <div class="search-wrap" style="margin:10px 0;">
             <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
             <input id="price-search" type="search" placeholder="Filtrar peça..." />
           </div>
           <div class="admin-toolbar">
             <button type="button" id="btn-save-prices" class="btn-sm primary">✓ Salvar Preços</button>
-            <button type="button" id="btn-recalc-prices" class="btn-sm">⚡ Recalcular pela Fórmula</button>
-            <button type="button" id="btn-publish-prices" class="btn-sm primary">🚀 Publicar p/ Clientes</button>
+            <button type="button" id="btn-recalc-prices" class="btn-sm">⚡ Recalcular 100%</button>
+            <button type="button" id="btn-publish-prices" class="btn-sm green">🚀 Publicar p/ Clientes</button>
           </div>
           <div id="price-list" class="price-list" style="margin-top:10px;"></div>
         </div>
       </section>
 
-      <!-- TAB: BACKUP & PUBLICAÇÃO -->
-      <section id="tab-backup" class="store-panel" hidden>
+      <!-- TAB 4: HISTÓRICO & ROI -->
+      <section id="tab-history" class="store-panel" hidden>
         <div class="info-card">
-          <h3>💾 Backup e Restauração (JSON)</h3>
-          <p>Exporte uma cópia de segurança do catálogo para o celular/Google Drive ou restaure um arquivo salvo anteriormente.</p>
-          <div class="admin-toolbar">
-            <button type="button" id="btn-export-json" class="btn-sm primary">⬇ Exportar Backup JSON</button>
-            <label class="btn-sm" style="display:inline-flex;align-items:center;cursor:pointer;">
-              ⬆ Importar Backup JSON
-              <input id="input-import-json" type="file" accept=".json,application/json" hidden />
-            </label>
-          </div>
+          <div style="font-size:0.75rem;color:var(--ink-muted);">Retorno da Bambu Lab A1 + Filamentos</div>
+          <div style="font-size:1.2rem;font-weight:800;margin-top:2px;"><b id="roi-val" style="color:#4ade80;">R$ 0,00</b> <span style="font-size:0.82rem;color:var(--ink-muted);">de <span id="roi-tot">R$ 2.700,00</span></span></div>
+          <div class="roi-bar"><i id="roi-bar"></i></div>
+          <div id="roi-tx" style="font-size:0.76rem;color:var(--ink-muted);">Marque os orçamentos como vendidos para acompanhar seu lucro.</div>
         </div>
 
+        <div class="chip-row" id="hist-filters" style="margin:10px 0;">
+          <button type="button" class="chip-btn on" data-f="todos">Todos</button>
+          <button type="button" class="chip-btn" data-f="pendente">Pendentes</button>
+          <button type="button" class="chip-btn" data-f="vendido">Vendidos</button>
+        </div>
+
+        <div id="hist-list" class="admin-grid"></div>
+      </section>
+
+      <!-- TAB 5: AJUSTES, PUBLICAÇÃO & BACKUP -->
+      <section id="tab-settings" class="store-panel" hidden>
         <div class="info-card">
-          <h3>🚀 Publicar Direto para Todos os Clientes (GitHub Pages)</h3>
-          <p>Opcional: informe um token pessoal do GitHub (salvo apenas neste aparelho) para publicar suas edições direto em <code>data/catalogo.json</code> no link dos clientes com 1 toque.</p>
+          <h3>🚀 Publicar para Todos os Clientes</h3>
+          <p>Ao clicar em publicar, os preços e peças novas atualizam automaticamente no site e no APK dos clientes.</p>
           <div class="field" style="margin-top:8px;">
             <label for="gh-token">GitHub Token (repo: watson9898/catalogo-engenheiro-maker-3d)</label>
             <input id="gh-token" type="password" placeholder="ghp_..." />
           </div>
           <div class="admin-toolbar">
             <button type="button" id="btn-save-token" class="btn-sm">Salvar Token</button>
-            <button type="button" id="btn-publish-gh-2" class="btn-sm primary">🚀 Publicar Agora</button>
+            <button type="button" id="btn-publish-gh-2" class="btn-sm green">🚀 Publicar Agora</button>
+            <button type="button" id="btn-copy-client-link" class="btn-sm primary">📋 Link Clientes</button>
           </div>
         </div>
 
         <div class="info-card">
-          <h3>🕒 Histórico de Backups Automáticos (últimos 10)</h3>
-          <p>A cada edição, um ponto de restauração é salvo automaticamente no seu aparelho.</p>
+          <h3>⚙️ Custos Padrão — Bambu Lab A1</h3>
+          <p>Estes valores são usados no cálculo automático de 100% de lucro (tanto no Catálogo quanto no Orçamento 3D).</p>
+          <div class="row-2" style="margin-top:8px;">
+            <div class="field"><label>PLA (R$/kg)</label><input id="cfg-pla-kg" inputmode="decimal" /></div>
+            <div class="field"><label>Lucro Padrão (%)</label><input id="cfg-lucro-pct" inputmode="numeric" /></div>
+          </div>
+          <div class="row-2">
+            <div class="field"><label>Embalagem Padrão (R$)</label><input id="cfg-emb" inputmode="decimal" /></div>
+            <div class="field"><label>Valor Hora Trabalho (R$)</label><input id="cfg-hora-trab" inputmode="decimal" /></div>
+          </div>
+          <div class="row-2">
+            <div class="field"><label>Energia (R$/kWh)</label><input id="cfg-kwh" inputmode="decimal" /></div>
+            <div class="field"><label>Taxa Falhas (%)</label><input id="cfg-falha" inputmode="numeric" /></div>
+          </div>
+          <div class="row-2">
+            <div class="field"><label>Preço Impressora (R$)</label><input id="cfg-imp-preco" inputmode="decimal" /></div>
+            <div class="field"><label>Investimento Total ROI (R$)</label><input id="cfg-invest" inputmode="decimal" /></div>
+          </div>
+          <div class="row-2">
+            <div class="field"><label>Chave Pix (no PDF)</label><input id="cfg-pix" /></div>
+            <div class="field"><label>Preço Mínimo (R$)</label><input id="cfg-min" inputmode="decimal" /></div>
+          </div>
+          <button type="button" id="btn-save-cfg" class="btn-sm primary">✓ Salvar Configurações</button>
+        </div>
+
+        <div class="info-card">
+          <h3>💾 Backup e Restauração (JSON)</h3>
+          <div class="admin-toolbar">
+            <button type="button" id="btn-export-json" class="btn-sm primary">⬇ Exportar Catálogo JSON</button>
+            <label class="btn-sm" style="cursor:pointer;">⬆ Importar JSON <input id="input-import-json" type="file" accept=".json,application/json" hidden /></label>
+          </div>
           <div id="snap-list" class="snap-list" style="margin-top:10px;"></div>
-        </div>
-      </section>
-
-      <!-- TAB: SEGURANÇA / SENHA -->
-      <section id="tab-security" class="store-panel" hidden>
-        <div class="info-card">
-          <h3>🔐 Alterar Senha do Admin</h3>
-          <p>A senha padrão inicial é <code>maker3d2026</code>. Altere abaixo para sua senha pessoal (armazenada em hash SHA-256).</p>
-          <div class="field" style="margin-top:10px;">
-            <label for="new-pass">Nova senha</label>
-            <input id="new-pass" type="password" placeholder="Mínimo 4 caracteres" />
-          </div>
-          <button type="button" id="btn-change-pass" class="btn-sm primary" style="margin-top:10px;">Salvar Nova Senha</button>
-        </div>
-        <div class="info-card">
-          <h3>🔗 Link para Enviar aos Clientes (Somente Leitura)</h3>
-          <p><code>https://watson9898.github.io/catalogo-engenheiro-maker-3d/</code></p>
-          <button type="button" id="btn-copy-client-link" class="btn-sm primary">📋 Copiar Link dos Clientes</button>
         </div>
       </section>
     </main>
 
-    <!-- Floating Bottom Dock (Admin) -->
+    <!-- Floating Bottom Dock (5 Tabs) -->
     <div class="bottom-dock-wrap">
-      <nav class="bottom-dock lg-regular" style="grid-template-columns: repeat(4, 1fr);">
+      <nav class="bottom-dock lg-regular" style="grid-template-columns: repeat(5, 1fr);">
         <button type="button" class="dock-btn active" data-atab="products"><span>📦 Peças</span></button>
+        <button type="button" class="dock-btn" data-atab="quote"><span>🧮 Orçar</span></button>
         <button type="button" class="dock-btn" data-atab="prices"><span>💰 Preços</span></button>
-        <button type="button" class="dock-btn" data-atab="backup"><span>💾 Backup</span></button>
-        <button type="button" class="dock-btn" data-atab="security"><span>🔐 Senha</span></button>
+        <button type="button" class="dock-btn" data-atab="history"><span>📊 Hist.</span></button>
+        <button type="button" class="dock-btn" data-atab="settings"><span>⚙️ Ajustes</span></button>
       </nav>
     </div>
   </div>
 
-  <!-- PRODUCT EDITOR SHEET -->
+  <!-- PRODUCT EDITOR SHEET (COM CÁLCULO BAMBU LAB A1 + TAMANHO + PESO + STL/3MF) -->
   <div id="editor-sheet" class="editor-sheet" hidden>
     <div class="details-scrim" id="editor-scrim"></div>
     <form id="editor-form" class="editor-panel lg-thick">
@@ -236,35 +424,95 @@
         <button type="button" id="btn-close-editor" class="studio-icon-btn">&times;</button>
       </div>
 
+      <label class="drop-box" style="margin-bottom:4px;padding:10px 12px;">
+        <input type="file" id="ed-file" accept=".stl,.3mf,.gcode,application/octet-stream" />
+        <div class="drop-ic" style="width:32px;height:32px;font-size:1rem;">⇪</div>
+        <div>
+          <strong style="display:block;font-size:0.8rem;">Importar .STL / .3MF / .GCODE</strong>
+          <span style="font-size:0.7rem;color:var(--ink-muted);" id="ed-file-info">Preenche peso, tempo e tamanho (L×P×A) sozinho</span>
+        </div>
+      </label>
+
       <div class="field"><label>Nome da peça</label><input id="ed-nome" required /></div>
-      <div class="field">
-        <label>Categoria</label>
-        <select id="ed-cat">
-          <option>Funko Pop Montáveis 20 cm</option>
-          <option>Funko Pop Peça Única</option>
-          <option>Colecionáveis Harry Potter</option>
-          <option>Personalizados &amp; Presentes</option>
-          <option>Utilitários</option>
-        </select>
-      </div>
       <div class="row-2">
-        <div class="field"><label>Peso PLA (g)</label><input id="ed-peso" type="number" step="1" /></div>
-        <div class="field"><label>Tempo Imp. (h)</label><input id="ed-horas" type="number" step="0.1" /></div>
+        <div class="field">
+          <label>Categoria</label>
+          <input id="ed-cat" list="ed-cat-list" required />
+          <datalist id="ed-cat-list">
+            <option value="Funko Pop Montáveis 20 cm"></option>
+            <option value="Funko Pop Peça Única"></option>
+            <option value="Colecionáveis Harry Potter"></option>
+            <option value="Personalizados & Presentes"></option>
+            <option value="Utilitários"></option>
+          </datalist>
+        </div>
+        <div class="field">
+          <label>Material</label>
+          <select id="ed-mat">
+            <option value="PLA" selected>PLA (R$100/kg)</option>
+            <option value="PETG">PETG</option>
+            <option value="ABS">ABS</option>
+            <option value="TPU">TPU</option>
+          </select>
+        </div>
       </div>
+
+      <div class="row-3">
+        <div class="field"><label>Largura (cm)</label><input id="ed-largura" type="number" step="0.1" /></div>
+        <div class="field"><label>Profund. (cm)</label><input id="ed-prof" type="number" step="0.1" /></div>
+        <div class="field"><label>Altura (cm)</label><input id="ed-altura-cm" type="number" step="0.1" /></div>
+      </div>
+
+      <div class="row-3">
+        <div class="field"><label>Peso (g)</label><input id="ed-peso" type="number" step="0.1" /></div>
+        <div class="field"><label>Tempo (h)</label><input id="ed-horas" type="number" step="0.1" /></div>
+        <div class="field"><label>Preço kg (R$)</label><input id="ed-preco-kg" type="number" step="1" value="100" /></div>
+      </div>
+
       <div class="row-2">
-        <div class="field"><label>Altura (mm)</label><input id="ed-altura" type="number" step="0.5" /></div>
-        <div class="field"><label>Preço Venda (R$)</label><input id="ed-preco" type="number" step="0.5" required /></div>
+        <div class="field"><label>Embalagem/Extras (R$)</label><input id="ed-extras" type="number" step="0.5" value="6" /></div>
+        <div class="field"><label>Lucro Desejado (%)</label><input id="ed-lucro-pct" type="number" step="5" value="100" /></div>
       </div>
-      <button type="button" id="btn-ed-calc" class="btn-sm">⚡ Calcular Preço (PLA R$100/kg + R$6 emb. + 100% lucro)</button>
-      <div class="field"><label>Descrição</label><textarea id="ed-desc" rows="3"></textarea></div>
+
+      <div class="calc-box" style="margin:2px 0 6px;">
+        <div class="calc-box-grid">
+          <div>
+            <div class="calc-k">Custo Bambu A1</div>
+            <div class="calc-v" style="font-size:1rem;" id="ed-calc-custo">R$ 0,00</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="calc-k">Sugerido (100% lucro)</div>
+            <div class="calc-v green" style="font-size:1rem;" id="ed-calc-sugerido">R$ 0,00</div>
+          </div>
+        </div>
+        <div class="row-2" style="margin-top:8px;align-items:end;">
+          <div class="field" style="margin:0;">
+            <label>Preço Final Venda (R$)</label>
+            <input id="ed-preco" type="number" step="0.5" required />
+          </div>
+          <button type="button" id="btn-ed-calc" class="btn-sm primary" style="height:40px;">⚡ Usar Sugerido</button>
+        </div>
+        <div id="ed-lucro-real" style="font-size:0.74rem;color:#4ade80;margin-top:6px;"></div>
+      </div>
+
+      <div class="check-row">
+        <label><input type="checkbox" id="ed-destaque" /> Destaque na loja</label>
+        <label><input type="checkbox" id="ed-montavel" /> Peça montável</label>
+      </div>
+
+      <div class="field"><label>Descrição</label><textarea id="ed-desc" rows="2"></textarea></div>
       <div class="tray-actions">
-        <button type="submit" class="asm-btn primary">✓ Salvar Alterações</button>
+        <button type="submit" class="asm-btn primary">✓ Salvar Peça</button>
         <button type="button" id="btn-ed-delete" class="asm-btn" style="background:rgba(239,68,68,0.2);color:#fca5a5;">🗑 Excluir</button>
       </div>
     </form>
   </div>
 
   <div id="toast" class="toast" hidden></div>
+
+  <script src="orca-calc.js"></script>
+  <script src="orca-parse.js"></script>
+  <script src="orca-pdf.js"></script>
   <script type="module" src="admin.js"></script>
 </body>
 </html>
