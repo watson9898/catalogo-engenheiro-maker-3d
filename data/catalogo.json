@@ -36,7 +36,7 @@
       "id": "04-albus-dumbledore-20cm",
       "nome": "Funko Albus Dumbledore • 20 cm (Montável • 6 pçs)",
       "categoria": "Funko Pop Montáveis 20 cm",
-      "descricao": "Edição Colecionador 20 cm montável em 6 peças coloridas (sem cola, rosca M18 e encaixes de clique). Estimativa Orçamento 3D: ~116 g • ~5.3 h.",
+      "descricao": "Edição Colecionador 20 cm montável em 6 peças coloridas (sem cola, rosca M18 e encaixes de clique). Orçamento 3D: ~116 g • ~5.3 h • PLA R$100/kg + R$6 emb.",
       "altura_mm": 200.0,
       "dimensoes_mm": [
         135.0,
@@ -44,7 +44,7 @@
         200.0
       ],
       "peso_g": 116,
-      "preco": 45.0,
+      "preco": 65.5,
       "modelo_3d": "assets/models/montaveis/04-albus-dumbledore-20cm.glb",
       "render_capa": "assets/renders/04-albus-dumbledore-20cm.png",
       "render_animado": null,
@@ -151,7 +151,7 @@
       "id": "08-dobby-20cm",
       "nome": "Funko Dobby • 20 cm (Montável • 5 pçs)",
       "categoria": "Funko Pop Montáveis 20 cm",
-      "descricao": "Edição Colecionador 20 cm montável em 5 peças coloridas (sem cola, rosca M18 e encaixes de clique). Estimativa Orçamento 3D: ~88 g • ~4.0 h.",
+      "descricao": "Edição Colecionador 20 cm montável em 5 peças coloridas (sem cola, rosca M18 e encaixes de clique). Orçamento 3D: ~88 g • ~4.0 h • PLA R$100/kg + R$6 emb.",
       "altura_mm": 200.0,
       "dimensoes_mm": [
         135.0,
@@ -159,7 +159,7 @@
         200.0
       ],
       "peso_g": 88,
-      "preco": 38.0,
+      "preco": 56.5,
       "modelo_3d": "assets/models/montaveis/08-dobby-20cm.glb",
       "render_capa": "assets/renders/08-dobby-20cm.png",
       "render_animado": null,
@@ -251,7 +251,7 @@
       "id": "01-harry-potter-quadribol-20cm",
       "nome": "Funko Harry Potter Quadribol • 20 cm (Montável • 10 pçs)",
       "categoria": "Funko Pop Montáveis 20 cm",
-      "descricao": "Edição Colecionador 20 cm montável em 10 peças coloridas (sem cola, rosca M18 e encaixes de clique). Estimativa Orçamento 3D: ~112 g • ~5.1 h.",
+      "descricao": "Edição Colecionador 20 cm montável em 10 peças coloridas (sem cola, rosca M18 e encaixes de clique). Orçamento 3D: ~112 g • ~5.1 h • PLA R$100/kg + R$6 emb.",
       "altura_mm": 200.0,
       "dimensoes_mm": [
         135.0,
@@ -259,7 +259,7 @@
         200.0
       ],
       "peso_g": 112,
-      "preco": 44.0,
+      "preco": 64.0,
       "modelo_3d": "assets/models/montaveis/01-harry-potter-quadribol-20cm.glb",
       "render_capa": "assets/renders/01-harry-potter-quadribol-20cm.png",
       "render_animado": null,
@@ -426,7 +426,7 @@
       "id": "09-hedwig-20cm",
       "nome": "Funko Hedwig • 20 cm (Montável • 4 pçs)",
       "categoria": "Funko Pop Montáveis 20 cm",
-      "descricao": "Edição Colecionador 20 cm montável em 4 peças coloridas (sem cola, rosca M18 e encaixes de clique). Estimativa Orçamento 3D: ~88 g • ~4.0 h.",
+      "descricao": "Edição Colecionador 20 cm montável em 4 peças coloridas (sem cola, rosca M18 e encaixes de clique). Orçamento 3D: ~88 g • ~4.0 h • PLA R$100/kg + R$6 emb.",
       "altura_mm": 200.0,
       "dimensoes_mm": [
         135.0,
@@ -434,7 +434,7 @@
         200.0
       ],
       "peso_g": 88,
-      "preco": 38.0,
+      "preco": 56.5,
       "modelo_3d": "assets/models/montaveis/09-hedwig-20cm.glb",
       "render_capa": "assets/renders/09-hedwig-20cm.png",
       "render_animado": null,
@@ -511,7 +511,7 @@
       "id": "03-hermione-granger-20cm",
       "nome": "Funko Hermione Granger • 20 cm (Montável • 6 pçs)",
       "categoria": "Funko Pop Montáveis 20 cm",
-      "descricao": "Edição Colecionador 20 cm montável em 6 peças coloridas (sem cola, rosca M18 e encaixes de clique). Estimativa Orçamento 3D: ~121 g • ~5.5 h.",
+      "descricao": "Edição Colecionador 20 cm montável em 6 peças coloridas (sem cola, rosca M18 e encaixes de clique). Orçamento 3D: ~121 g • ~5.5 h • PLA R$100/kg + R$6 emb.",
       "altura_mm": 200.0,
       "dimensoes_mm": [
         135.0,
@@ -519,7 +519,7 @@
         200.0
       ],
       "peso_g": 121,
-      "preco": 46.0,
+      "preco": 67.0,
       "modelo_3d": "assets/models/montaveis/03-hermione-granger-20cm.glb",
       "render_capa": "assets/renders/03-hermione-granger-20cm.png",
       "render_animado": null,
@@ -626,7 +626,7 @@
       "id": "06-lord-voldemort-20cm",
       "nome": "Funko Lord Voldemort • 20 cm (Montável • 4 pçs)",
       "categoria": "Funko Pop Montáveis 20 cm",
-      "descricao": "Edição Colecionador 20 cm montável em 4 peças coloridas (sem cola, rosca M18 e encaixes de clique). Estimativa Orçamento 3D: ~78 g • ~3.5 h.",
+      "descricao": "Edição Colecionador 20 cm montável em 4 peças coloridas (sem cola, rosca M18 e encaixes de clique). Orçamento 3D: ~78 g • ~3.5 h • PLA R$100/kg + R$6 emb.",
       "altura_mm": 200.0,
       "dimensoes_mm": [
         135.0,
@@ -634,7 +634,7 @@
         200.0
       ],
       "peso_g": 78,
-      "preco": 35.5,
+      "preco": 53.5,
       "modelo_3d": "assets/models/montaveis/06-lord-voldemort-20cm.glb",
       "render_capa": "assets/renders/06-lord-voldemort-20cm.png",
       "render_animado": null,
@@ -711,7 +711,7 @@
       "id": "10-patronus-cervo-20cm",
       "nome": "Funko Patronus Cervo • 20 cm (Montável • 4 pçs)",
       "categoria": "Funko Pop Montáveis 20 cm",
-      "descricao": "Edição Colecionador 20 cm montável em 4 peças coloridas (sem cola, rosca M18 e encaixes de clique). Estimativa Orçamento 3D: ~104 g • ~4.7 h.",
+      "descricao": "Edição Colecionador 20 cm montável em 4 peças coloridas (sem cola, rosca M18 e encaixes de clique). Orçamento 3D: ~104 g • ~4.7 h • PLA R$100/kg + R$6 emb.",
       "altura_mm": 200.0,
       "dimensoes_mm": [
         135.0,
@@ -719,7 +719,7 @@
         200.0
       ],
       "peso_g": 104,
-      "preco": 42.0,
+      "preco": 61.5,
       "modelo_3d": "assets/models/montaveis/10-patronus-cervo-20cm.glb",
       "render_capa": "assets/renders/10-patronus-cervo-20cm.png",
       "render_animado": null,
@@ -796,7 +796,7 @@
       "id": "12-patronus-corca-20cm",
       "nome": "Funko Patronus Corça • 20 cm (Montável • 3 pçs)",
       "categoria": "Funko Pop Montáveis 20 cm",
-      "descricao": "Edição Colecionador 20 cm montável em 3 peças coloridas (sem cola, rosca M18 e encaixes de clique). Estimativa Orçamento 3D: ~120 g • ~5.5 h.",
+      "descricao": "Edição Colecionador 20 cm montável em 3 peças coloridas (sem cola, rosca M18 e encaixes de clique). Orçamento 3D: ~120 g • ~5.5 h • PLA R$100/kg + R$6 emb.",
       "altura_mm": 200.0,
       "dimensoes_mm": [
         135.0,
@@ -804,7 +804,7 @@
         200.0
       ],
       "peso_g": 120,
-      "preco": 46.0,
+      "preco": 67.0,
       "modelo_3d": "assets/models/montaveis/12-patronus-corca-20cm.glb",
       "render_capa": "assets/renders/12-patronus-corca-20cm.png",
       "render_animado": null,
@@ -866,7 +866,7 @@
       "id": "13-patronus-fenix-20cm",
       "nome": "Funko Patronus Fênix • 20 cm (Montável • 3 pçs)",
       "categoria": "Funko Pop Montáveis 20 cm",
-      "descricao": "Edição Colecionador 20 cm montável em 3 peças coloridas (sem cola, rosca M18 e encaixes de clique). Estimativa Orçamento 3D: ~77 g • ~3.5 h.",
+      "descricao": "Edição Colecionador 20 cm montável em 3 peças coloridas (sem cola, rosca M18 e encaixes de clique). Orçamento 3D: ~77 g • ~3.5 h • PLA R$100/kg + R$6 emb.",
       "altura_mm": 200.0,
       "dimensoes_mm": [
         135.0,
@@ -874,7 +874,7 @@
         200.0
       ],
       "peso_g": 77,
-      "preco": 35.5,
+      "preco": 53.0,
       "modelo_3d": "assets/models/montaveis/13-patronus-fenix-20cm.glb",
       "render_capa": "assets/renders/13-patronus-fenix-20cm.png",
       "render_animado": null,
@@ -936,7 +936,7 @@
       "id": "14-patronus-lobo-20cm",
       "nome": "Funko Patronus Lobo • 20 cm (Montável • 3 pçs)",
       "categoria": "Funko Pop Montáveis 20 cm",
-      "descricao": "Edição Colecionador 20 cm montável em 3 peças coloridas (sem cola, rosca M18 e encaixes de clique). Estimativa Orçamento 3D: ~86 g • ~3.9 h.",
+      "descricao": "Edição Colecionador 20 cm montável em 3 peças coloridas (sem cola, rosca M18 e encaixes de clique). Orçamento 3D: ~86 g • ~3.9 h • PLA R$100/kg + R$6 emb.",
       "altura_mm": 200.0,
       "dimensoes_mm": [
         135.0,
@@ -944,7 +944,7 @@
         200.0
       ],
       "peso_g": 86,
-      "preco": 37.5,
+      "preco": 56.0,
       "modelo_3d": "assets/models/montaveis/14-patronus-lobo-20cm.glb",
       "render_capa": "assets/renders/14-patronus-lobo-20cm.png",
       "render_animado": null,
@@ -1006,7 +1006,7 @@
       "id": "11-patronus-lontra-20cm",
       "nome": "Funko Patronus Lontra • 20 cm (Montável • 3 pçs)",
       "categoria": "Funko Pop Montáveis 20 cm",
-      "descricao": "Edição Colecionador 20 cm montável em 3 peças coloridas (sem cola, rosca M18 e encaixes de clique). Estimativa Orçamento 3D: ~64 g • ~3.5 h.",
+      "descricao": "Edição Colecionador 20 cm montável em 3 peças coloridas (sem cola, rosca M18 e encaixes de clique). Orçamento 3D: ~64 g • ~3.5 h • PLA R$100/kg + R$6 emb.",
       "altura_mm": 200.0,
       "dimensoes_mm": [
         135.0,
@@ -1014,7 +1014,7 @@
         200.0
       ],
       "peso_g": 64,
-      "preco": 33.5,
+      "preco": 50.5,
       "modelo_3d": "assets/models/montaveis/11-patronus-lontra-20cm.glb",
       "render_capa": "assets/renders/11-patronus-lontra-20cm.png",
       "render_animado": null,
@@ -1076,7 +1076,7 @@
       "id": "02-ron-weasley-20cm",
       "nome": "Funko Ron Weasley • 20 cm (Montável • 6 pçs)",
       "categoria": "Funko Pop Montáveis 20 cm",
-      "descricao": "Edição Colecionador 20 cm montável em 6 peças coloridas (sem cola, rosca M18 e encaixes de clique). Estimativa Orçamento 3D: ~115 g • ~5.2 h.",
+      "descricao": "Edição Colecionador 20 cm montável em 6 peças coloridas (sem cola, rosca M18 e encaixes de clique). Orçamento 3D: ~115 g • ~5.2 h • PLA R$100/kg + R$6 emb.",
       "altura_mm": 200.0,
       "dimensoes_mm": [
         135.0,
@@ -1084,7 +1084,7 @@
         200.0
       ],
       "peso_g": 115,
-      "preco": 44.5,
+      "preco": 65.0,
       "modelo_3d": "assets/models/montaveis/02-ron-weasley-20cm.glb",
       "render_capa": "assets/renders/02-ron-weasley-20cm.png",
       "render_animado": null,
@@ -1191,7 +1191,7 @@
       "id": "07-rubeus-hagrid-20cm",
       "nome": "Funko Rubeus Hagrid • 20 cm (Montável • 7 pçs)",
       "categoria": "Funko Pop Montáveis 20 cm",
-      "descricao": "Edição Colecionador 20 cm montável em 7 peças coloridas (sem cola, rosca M18 e encaixes de clique). Estimativa Orçamento 3D: ~134 g • ~6.1 h.",
+      "descricao": "Edição Colecionador 20 cm montável em 7 peças coloridas (sem cola, rosca M18 e encaixes de clique). Orçamento 3D: ~134 g • ~6.1 h • PLA R$100/kg + R$6 emb.",
       "altura_mm": 200.0,
       "dimensoes_mm": [
         135.0,
@@ -1199,7 +1199,7 @@
         200.0
       ],
       "peso_g": 134,
-      "preco": 49.0,
+      "preco": 71.0,
       "modelo_3d": "assets/models/montaveis/07-rubeus-hagrid-20cm.glb",
       "render_capa": "assets/renders/07-rubeus-hagrid-20cm.png",
       "render_animado": null,
@@ -1321,7 +1321,7 @@
       "id": "05-severus-snape-20cm",
       "nome": "Funko Severus Snape • 20 cm (Montável • 6 pçs)",
       "categoria": "Funko Pop Montáveis 20 cm",
-      "descricao": "Edição Colecionador 20 cm montável em 6 peças coloridas (sem cola, rosca M18 e encaixes de clique). Estimativa Orçamento 3D: ~141 g • ~6.4 h.",
+      "descricao": "Edição Colecionador 20 cm montável em 6 peças coloridas (sem cola, rosca M18 e encaixes de clique). Orçamento 3D: ~141 g • ~6.4 h • PLA R$100/kg + R$6 emb.",
       "altura_mm": 200.0,
       "dimensoes_mm": [
         135.0,
@@ -1329,7 +1329,7 @@
         200.0
       ],
       "peso_g": 141,
-      "preco": 51.0,
+      "preco": 73.5,
       "modelo_3d": "assets/models/montaveis/05-severus-snape-20cm.glb",
       "render_capa": "assets/renders/05-severus-snape-20cm.png",
       "render_animado": null,
@@ -1436,7 +1436,7 @@
       "id": "15-sirius-black-cachorro-20cm",
       "nome": "Funko Sirius Black Cachorro • 20 cm (Montável • 4 pçs)",
       "categoria": "Funko Pop Montáveis 20 cm",
-      "descricao": "Edição Colecionador 20 cm montável em 4 peças coloridas (sem cola, rosca M18 e encaixes de clique). Estimativa Orçamento 3D: ~150 g • ~6.8 h.",
+      "descricao": "Edição Colecionador 20 cm montável em 4 peças coloridas (sem cola, rosca M18 e encaixes de clique). Orçamento 3D: ~150 g • ~6.8 h • PLA R$100/kg + R$6 emb.",
       "altura_mm": 200.0,
       "dimensoes_mm": [
         135.0,
@@ -1444,7 +1444,7 @@
         200.0
       ],
       "peso_g": 150,
-      "preco": 53.0,
+      "preco": 76.0,
       "modelo_3d": "assets/models/montaveis/15-sirius-black-cachorro-20cm.glb",
       "render_capa": "assets/renders/15-sirius-black-cachorro-20cm.png",
       "render_animado": null,
@@ -1528,7 +1528,7 @@
         57.7,
         95.2
       ],
-      "preco": 18.0,
+      "preco": 32.5,
       "modelo_3d": "assets/models/funko-pop-04-albus-dumbledore-95mm.glb",
       "preview_bambu": null,
       "fotos": [],
@@ -1549,7 +1549,7 @@
         54.8,
         85.0
       ],
-      "preco": 16.5,
+      "preco": 30.0,
       "modelo_3d": "assets/models/funko-pop-08-dobby-85mm.glb",
       "preview_bambu": null,
       "fotos": [],
@@ -1570,7 +1570,7 @@
         57.8,
         95.2
       ],
-      "preco": 17.5,
+      "preco": 32.0,
       "modelo_3d": "assets/models/funko-pop-01-harry-potter-quadribol-95mm.glb",
       "preview_bambu": null,
       "fotos": [],
@@ -1591,7 +1591,7 @@
         63.2,
         95.2
       ],
-      "preco": 19.5,
+      "preco": 34.0,
       "modelo_3d": "assets/models/funko-pop-09-hedwig-95mm.glb",
       "preview_bambu": null,
       "fotos": [],
@@ -1612,7 +1612,7 @@
         46.7,
         95.2
       ],
-      "preco": 17.5,
+      "preco": 31.5,
       "modelo_3d": "assets/models/funko-pop-03-hermione-granger-95mm.glb",
       "preview_bambu": null,
       "fotos": [],
@@ -1633,7 +1633,7 @@
         56.4,
         95.2
       ],
-      "preco": 18.0,
+      "preco": 32.0,
       "modelo_3d": "assets/models/funko-pop-06-lord-voldemort-95mm.glb",
       "preview_bambu": null,
       "fotos": [],
@@ -1654,7 +1654,7 @@
         69.6,
         95.2
       ],
-      "preco": 15.0,
+      "preco": 27.5,
       "modelo_3d": "assets/models/funko-pop-13-patronus-dumbledore-fenix-95mm.glb",
       "preview_bambu": null,
       "fotos": [],
@@ -1675,7 +1675,7 @@
         47.7,
         95.2
       ],
-      "preco": 15.0,
+      "preco": 26.5,
       "modelo_3d": "assets/models/funko-pop-10-patronus-harry-cervo-95mm.glb",
       "preview_bambu": null,
       "fotos": [],
@@ -1696,7 +1696,7 @@
         55.3,
         95.2
       ],
-      "preco": 15.5,
+      "preco": 28.5,
       "modelo_3d": "assets/models/funko-pop-11-patronus-hermione-lontra-95mm.glb",
       "preview_bambu": null,
       "fotos": [],
@@ -1717,7 +1717,7 @@
         90.0,
         95.2
       ],
-      "preco": 17.5,
+      "preco": 31.5,
       "modelo_3d": "assets/models/funko-pop-14-patronus-lupin-lobo-95mm.glb",
       "preview_bambu": null,
       "fotos": [],
@@ -1738,7 +1738,7 @@
         78.8,
         95.2
       ],
-      "preco": 15.0,
+      "preco": 28.5,
       "modelo_3d": "assets/models/funko-pop-12-patronus-snape-corca-95mm.glb",
       "preview_bambu": null,
       "fotos": [],
@@ -1759,7 +1759,7 @@
         65.2,
         95.2
       ],
-      "preco": 18.0,
+      "preco": 32.5,
       "modelo_3d": "assets/models/funko-pop-02-ron-weasley-95mm.glb",
       "preview_bambu": null,
       "fotos": [],
@@ -1780,7 +1780,7 @@
         88.5,
         150.0
       ],
-      "preco": 28.0,
+      "preco": 45.5,
       "modelo_3d": "assets/models/funko-pop-07-rubeus-hagrid-150mm-supersized.glb",
       "preview_bambu": null,
       "fotos": [],
@@ -1801,7 +1801,7 @@
         60.1,
         95.2
       ],
-      "preco": 19.0,
+      "preco": 33.5,
       "modelo_3d": "assets/models/funko-pop-05-severus-snape-95mm.glb",
       "preview_bambu": null,
       "fotos": [],
@@ -1822,7 +1822,7 @@
         77.0,
         95.3
       ],
-      "preco": 17.0,
+      "preco": 30.5,
       "modelo_3d": "assets/models/sirius-black-as-dog-a1-0-4mm-perfeito.glb",
       "preview_bambu": null,
       "fotos": [
@@ -1848,7 +1848,7 @@
         50.9,
         99.1
       ],
-      "preco": 23.5,
+      "preco": 39.5,
       "modelo_3d": "assets/models/100mm.glb",
       "preview_bambu": "assets/previews/100mm.png",
       "fotos": [],
@@ -1869,7 +1869,7 @@
         89.1,
         203.9
       ],
-      "preco": 60.0,
+      "preco": 88.5,
       "modelo_3d": "assets/models/book-nook-harry-potter.glb",
       "preview_bambu": "assets/previews/book-nook-harry-potter.png",
       "fotos": [],
@@ -1890,7 +1890,7 @@
         86.1,
         106.0
       ],
-      "preco": 22.0,
+      "preco": 37.5,
       "modelo_3d": "assets/models/patronus-1.glb",
       "preview_bambu": "assets/previews/patronus-1.png",
       "fotos": [],
@@ -1911,7 +1911,7 @@
         203.2,
         3.1
       ],
-      "preco": 32.0,
+      "preco": 51.0,
       "modelo_3d": "assets/models/v1-hp-9-34.glb",
       "preview_bambu": "assets/previews/v1-hp-9-34.png",
       "fotos": [],
@@ -1932,7 +1932,7 @@
         203.2,
         4.1
       ],
-      "preco": 32.0,
+      "preco": 51.0,
       "modelo_3d": "assets/models/v2-hp-9-34.glb",
       "preview_bambu": "assets/previews/v2-hp-9-34.png",
       "fotos": [],
@@ -1953,7 +1953,7 @@
         28.4,
         44.3
       ],
-      "preco": 16.0,
+      "preco": 29.5,
       "modelo_3d": "assets/models/pomo-de-ouro-harry-potter.glb",
       "preview_bambu": null,
       "fotos": [],
@@ -1974,7 +1974,7 @@
         179.0,
         26.5
       ],
-      "preco": 25.5,
+      "preco": 42.5,
       "modelo_3d": "assets/models/relikvie-3mf.glb",
       "preview_bambu": "assets/previews/relikvie-3mf.png",
       "fotos": [],
@@ -1995,7 +1995,7 @@
         21.0,
         33.5
       ],
-      "preco": 15.0,
+      "preco": 26.0,
       "modelo_3d": "assets/models/anatomisches-herz-schlusselanhanger.glb",
       "preview_bambu": "assets/previews/anatomisches-herz-schlusselanhanger.png",
       "fotos": [],
@@ -2016,7 +2016,7 @@
         75.9,
         122.5
       ],
-      "preco": 32.0,
+      "preco": 51.0,
       "modelo_3d": "assets/models/porta-canetas-personalizado.glb",
       "preview_bambu": null,
       "fotos": [],
@@ -2030,14 +2030,14 @@
       "id": "laptop-stand-all",
       "nome": "Suporte de Notebook Ergonômico • 18 cm (Montável • 4 pçs)",
       "categoria": "Utilitários",
-      "descricao": "Suporte ergonômico reforçado para notebook (ventilação colmeia, 4 peças de encaixe rápido sem cola). Estimativa Orçamento 3D: ~370 g • ~13,5 h • 30 min preparo.",
+      "descricao": "Suporte ergonômico reforçado para notebook (ventilação colmeia, 4 peças de encaixe rápido sem cola). Orçamento 3D: ~370 g • ~13,5 h • PLA R$100/kg + R$6 emb. + 100% lucro.",
       "altura_mm": 183.5,
       "dimensoes_mm": [
         251.0,
         266.1,
         183.5
       ],
-      "preco": 102.5,
+      "preco": 142.0,
       "modelo_3d": "assets/models/laptop-stand-all.glb",
       "preview_bambu": "assets/previews/laptop-stand-all.png",
       "fotos": [],
