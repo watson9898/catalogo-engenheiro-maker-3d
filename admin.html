@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>Engenheiro Maker 3D — Painel Admin v1.0</title>
+  <meta name="theme-color" content="#080a0f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Maker 3D Admin" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .login-wrap {
+      min-height: 100dvh; display: grid; place-items: center; padding: 20px; position: relative; z-index: 2;
+    }
+    .login-card {
+      width: 100%; max-width: 390px; border-radius: 28px; padding: 26px 22px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .login-card h1 { margin: 0; font-size: 1.3rem; }
+    .login-card p { margin: 0; color: var(--ink-muted); font-size: 0.84rem; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 0.76rem; font-weight: 600; color: var(--ink-muted); }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 11px 13px; border-radius: 13px;
+      border: 1px solid rgba(255,255,255,0.13); background: rgba(12,16,26,0.9);
+      color: #fff; font-size: 0.9rem; font-family: inherit; outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+    .admin-grid { display: flex; flex-direction: column; gap: 10px; padding-bottom: calc(95px + var(--safe-bottom)); }
+    .admin-item {
+      background: var(--bg-card); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px;
+      padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .admin-item-info { min-width: 0; flex: 1; }
+    .admin-item-info strong { display: block; font-size: 0.88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .admin-item-info span { font-size: 0.74rem; color: var(--ink-muted); }
+    .admin-item-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .btn-sm {
+      padding: 8px 11px; border-radius: 11px; border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.08); color: #fff; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-sm.primary { background: linear-gradient(135deg, #ff6b2b, #ff8844); border: 0; }
+    .btn-sm.danger { background: rgba(239,68,68,0.18); border-color: rgba(239,68,68,0.45); color: #fca5a5; }
+    .admin-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .snap-list { display: flex; flex-direction: column; gap: 8px; }
+    .snap-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.8rem;
+    }
+    .editor-sheet {
+      position: fixed; inset: 0; z-index: 95; display: flex; align-items: flex-end; justify-content: center;
+    }
+    .editor-sheet[hidden] { display: none !important; }
+    .editor-panel {
+      position: relative; z-index: 2; width: 100%; max-width: 560px; max-height: 90dvh; overflow-y: auto;
+      border-radius: 26px 26px 0 0; padding: 18px 18px calc(24px + var(--safe-bottom));
+      display: flex; flex-direction: column; gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <!-- LOGIN SCREEN -->
+  <section id="login-screen" class="login-wrap">
+    <form id="login-form" class="login-card lg-thick">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 28 28" fill="none"><path d="M14 2L25 8.5V19.5L14 26L3 19.5V8.5L14 2Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <h1>Maker 3D Admin <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(255,107,43,0.22);color:#ffb28c;">v1.0</span></h1>
+          <p>Acesso restrito do lojista</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="login-user">Usuário</label>
+        <input id="login-user" type="text" value="admin" autocomplete="username" required />
+      </div>
+      <div class="field">
+        <label for="login-pass">Senha</label>
+        <input id="login-pass" type="password" placeholder="Digite sua senha" autocomplete="current-password" required />
+      </div>
+      <button type="submit" class="btn-ig-primary">🔓 Entrar no Painel Admin</button>
+      <p id="login-err" style="color:#fca5a5;font-size:0.8rem;margin:0;" hidden>Usuário ou senha incorretos.</p>
+      <a href="./index.html" style="text-align:center;font-size:0.8rem;color:var(--ink-muted);text-decoration:none;">← Abrir versão Cliente (somente leitura)</a>
+    </form>
+  </section>
+
+  <!-- ADMIN APP (HIDDEN UNTIL AUTHENTICATED) -->
+  <div id="admin-app" hidden>
+    <div class="topbar-wrap">
+      <header class="topbar lg-regular">
+        <div class="brand">
+          <div class="brand-mark">
+            <svg viewBox="0 0 28 28" fill="none"><path d="M14 2L25 8.5V19.5L14 26L3 19.5V8.5L14 2Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <h1>Admin Maker 3D <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(255,107,43,0.22);color:#ffb28c;">v1.0</span></h1>
+            <p class="brand-sub" id="admin-status">Catálogo editável • Backup automático ativo</p>
+          </div>
+        </div>
+        <button type="button" id="btn-logout" class="btn-sm">Sair</button>
+      </header>
+    </div>
+
+    <main class="container">
+      <!-- TAB: PRODUTOS -->
+      <section id="tab-products">
+        <div class="admin-toolbar">
+          <button type="button" id="btn-new-product" class="btn-sm primary">+ Nova Peça</button>
+          <button type="button" id="btn-recalc-all" class="btn-sm">⚡ Recalcular Todos Preços</button>
+          <button type="button" id="btn-quick-backup" class="btn-sm">💾 Salvar Backup</button>
+          <button type="button" id="btn-publish-gh" class="btn-sm primary">🚀 Publicar p/ Clientes</button>
+        </div>
+
+        <div class="search-wrap" style="margin-bottom:10px;">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="admin-search" type="search" placeholder="Filtrar produto para editar..." />
+        </div>
+
+        <div id="admin-list" class="admin-grid"></div>
+      </section>
+
+      <!-- TAB: BACKUP & PUBLICAÇÃO -->
+      <section id="tab-backup" class="store-panel" hidden>
+        <div class="info-card">
+          <h3>💾 Backup e Restauração (JSON)</h3>
+          <p>Exporte uma cópia de segurança do catálogo para o celular/Google Drive ou restaure um arquivo salvo anteriormente.</p>
+          <div class="admin-toolbar">
+            <button type="button" id="btn-export-json" class="btn-sm primary">⬇ Exportar Backup JSON</button>
+            <label class="btn-sm" style="display:inline-flex;align-items:center;cursor:pointer;">
+              ⬆ Importar Backup JSON
+              <input id="input-import-json" type="file" accept=".json,application/json" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3>🚀 Publicar Direto para Todos os Clientes (GitHub Pages)</h3>
+          <p>Opcional: informe um token pessoal do GitHub (salvo apenas neste aparelho) para publicar suas edições direto em <code>data/catalogo.json</code> no link dos clientes com 1 toque.</p>
+          <div class="field" style="margin-top:8px;">
+            <label for="gh-token">GitHub Token (repo: watson9898/catalogo-engenheiro-maker-3d)</label>
+            <input id="gh-token" type="password" placeholder="ghp_..." />
+          </div>
+          <div class="admin-toolbar">
+            <button type="button" id="btn-save-token" class="btn-sm">Salvar Token</button>
+            <button type="button" id="btn-publish-gh-2" class="btn-sm primary">🚀 Publicar Agora</button>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3>🕒 Histórico de Backups Automáticos (últimos 10)</h3>
+          <p>A cada edição, um ponto de restauração é salvo automaticamente no seu aparelho.</p>
+          <div id="snap-list" class="snap-list" style="margin-top:10px;"></div>
+        </div>
+      </section>
+
+      <!-- TAB: SEGURANÇA / SENHA -->
+      <section id="tab-security" class="store-panel" hidden>
+        <div class="info-card">
+          <h3>🔐 Alterar Senha do Admin</h3>
+          <p>A senha padrão inicial é <code>maker3d2026</code>. Altere abaixo para sua senha pessoal (armazenada em hash SHA-256).</p>
+          <div class="field" style="margin-top:10px;">
+            <label for="new-pass">Nova senha</label>
+            <input id="new-pass" type="password" placeholder="Mínimo 4 caracteres" />
+          </div>
+          <button type="button" id="btn-change-pass" class="btn-sm primary" style="margin-top:10px;">Salvar Nova Senha</button>
+        </div>
+        <div class="info-card">
+          <h3>🔗 Link para Enviar aos Clientes (Somente Leitura)</h3>
+          <p><code>https://watson9898.github.io/catalogo-engenheiro-maker-3d/</code></p>
+          <button type="button" id="btn-copy-client-link" class="btn-sm primary">📋 Copiar Link dos Clientes</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Bottom Dock (Admin) -->
+    <div class="bottom-dock-wrap">
+      <nav class="bottom-dock lg-regular" style="grid-template-columns: repeat(3, 1fr);">
+        <button type="button" class="dock-btn active" data-atab="products"><span>📦 Peças</span></button>
+        <button type="button" class="dock-btn" data-atab="backup"><span>💾 Backup</span></button>
+        <button type="button" class="dock-btn" data-atab="security"><span>🔐 Senha</span></button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- PRODUCT EDITOR SHEET -->
+  <div id="editor-sheet" class="editor-sheet" hidden>
+    <div class="details-scrim" id="editor-scrim"></div>
+    <form id="editor-form" class="editor-panel lg-thick">
+      <div class="details-head">
+        <strong id="editor-heading">Editar Peça</strong>
+        <button type="button" id="btn-close-editor" class="studio-icon-btn">&times;</button>
+      </div>
+
+      <div class="field"><label>Nome da peça</label><input id="ed-nome" required /></div>
+      <div class="field">
+        <label>Categoria</label>
+        <select id="ed-cat">
+          <option>Funko Pop Montáveis 20 cm</option>
+          <option>Funko Pop Peça Única</option>
+          <option>Colecionáveis Harry Potter</option>
+          <option>Personalizados &amp; Presentes</option>
+          <option>Utilitários</option>
+        </select>
+      </div>
+      <div class="row-2">
+        <div class="field"><label>Peso PLA (g)</label><input id="ed-peso" type="number" step="1" /></div>
+        <div class="field"><label>Tempo Imp. (h)</label><input id="ed-horas" type="number" step="0.1" /></div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label>Altura (mm)</label><input id="ed-altura" type="number" step="0.5" /></div>
+        <div class="field"><label>Preço Venda (R$)</label><input id="ed-preco" type="number" step="0.5" required /></div>
+      </div>
+      <button type="button" id="btn-ed-calc" class="btn-sm">⚡ Calcular Preço (PLA R$100/kg + R$6 emb. + 100% lucro)</button>
+      <div class="field"><label>Descrição</label><textarea id="ed-desc" rows="3"></textarea></div>
+      <div class="tray-actions">
+        <button type="submit" class="asm-btn primary">✓ Salvar Alterações</button>
+        <button type="button" id="btn-ed-delete" class="asm-btn" style="background:rgba(239,68,68,0.2);color:#fca5a5;">🗑 Excluir</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
