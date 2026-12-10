@@ -23,9 +23,85 @@ function showToast(msg) {
   toastTimer = setTimeout(() => (el.hidden = true), 3400);
 }
 
+function sha256Fallback(input) {
+  if (typeof TextEncoder !== "undefined") {
+    const bytes = new TextEncoder().encode(input);
+    let s = "";
+    for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+    input = s;
+  } else if (/[^\x00-\x7f]/.test(input)) {
+    input = unescape(encodeURIComponent(input));
+  }
+  function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
+  let result = "";
+  const words = [];
+  const bitLen = input.length * 8;
+  const hash = [];
+  const k = [];
+  let pc = 0;
+  const composite = {};
+  for (let cand = 2; pc < 64; cand++) {
+    if (!composite[cand]) {
+      for (let i = 0; i < 313; i += cand) composite[i] = cand;
+      hash[pc] = (Math.pow(cand, 0.5) * 4294967296) | 0;
+      k[pc++] = (Math.pow(cand, 1 / 3) * 4294967296) | 0;
+    }
+  }
+  let ascii = input + "\x80";
+  while (ascii.length % 64 - 56) ascii += "\x00";
+  for (let i = 0; i < ascii.length; i++) {
+    const c = ascii.charCodeAt(i);
+    if (c >> 8) return "";
+    words[i >> 2] |= c << (((3 - i) % 4) * 8);
+  }
+  words[words.length] = (bitLen / 4294967296) | 0;
+  words[words.length] = bitLen | 0;
+  let state = hash;
+  for (let j = 0; j < words.length; ) {
+    const w = words.slice(j, (j += 16));
+    const old = state;
+    state = state.slice(0, 8);
+    for (let i = 0; i < 64; i++) {
+      const w15 = w[i - 15];
+      const w2 = w[i - 2];
+      const a = state[0];
+      const e = state[4];
+      const t1 =
+        state[7] +
+        (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) +
+        ((e & state[5]) ^ (~e & state[6])) +
+        k[i] +
+        (w[i] =
+          i < 16
+            ? w[i]
+            : (w[i - 16] +
+                (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) +
+                w[i - 7] +
+                (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) |
+              0);
+      const t2 =
+        (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) +
+        ((a & state[1]) ^ (a & state[2]) ^ (state[1] & state[2]));
+      state = [(t1 + t2) | 0].concat(state);
+      state[4] = (state[4] + t1) | 0;
+    }
+    for (let i = 0; i < 8; i++) state[i] = (state[i] + old[i]) | 0;
+  }
+  for (let i = 0; i < 8; i++) {
+    for (let j = 3; j + 1; j--) {
+      const b = (state[i] >> (j * 8)) & 255;
+      result += (b < 16 ? "0" : "") + b.toString(16);
+    }
+  }
+  return result;
+}
+
 async function sha256(str) {
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
-  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  if (typeof crypto !== "undefined" && crypto.subtle) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+    return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+  return sha256Fallback(str);
 }
 
 function calcPrecoOficial(gramas, horas, isMontavel = false) {
@@ -291,7 +367,7 @@ async function bootAdmin() {
 $("login-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const user = $("login-user").value.trim().toLowerCase();
-  const passHash = await sha256($("login-pass").value);
+  const passHash = await sha256($("login-pass").value.trim());
   const storedHash = await ensurePasswordHash();
   if (user === DEFAULT_USER && passHash === storedHash) {
     localStorage.setItem(LS_SESSION, "ok");
@@ -301,6 +377,16 @@ $("login-form").addEventListener("submit", async (e) => {
     $("login-err").hidden = false;
   }
 });
+
+$("btn-reset-pass").onclick = () => {
+  if (!confirm("Redefinir a senha do Admin para o padrão (maker3d2026)? Suas edições de preço não são afetadas.")) return;
+  localStorage.removeItem(LS_PASS_HASH);
+  localStorage.removeItem(LS_SESSION);
+  $("login-err").hidden = true;
+  $("login-pass").value = "";
+  $("login-pass").focus();
+  showToast("Senha redefinida! Entre com admin / maker3d2026.");
+};
 
 $("btn-logout").onclick = () => {
   localStorage.removeItem(LS_SESSION);
@@ -398,7 +484,7 @@ $("btn-ed-delete").onclick = () => {
 };
 
 $("btn-change-pass").onclick = async () => {
-  const np = $("new-pass").value;
+  const np = $("new-pass").value.trim();
   if (np.length < 4) {
     showToast("Use pelo menos 4 caracteres.");
     return;
