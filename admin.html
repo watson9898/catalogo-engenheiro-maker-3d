@@ -129,13 +129,67 @@
     .check-row label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
     .cost-details { font-size: 0.76rem; color: var(--ink-muted); margin-top: 6px; }
     .cost-line { display: flex; justify-content: space-between; padding: 2px 0; }
+    #login-screen {
+      min-height: 100dvh; display: flex; align-items: center; justify-content: center;
+      padding: 20px; position: relative; z-index: 10;
+    }
+    #login-screen[hidden], #admin-app[hidden] { display: none !important; }
+    .login-card {
+      width: 100%; max-width: 390px; padding: 26px 22px; border-radius: 26px;
+      background: rgba(16, 20, 32, 0.86); backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .login-card h2 { margin: 4px 0 0; font-size: 1.25rem; letter-spacing: -0.02em; }
+    .login-card p { margin: 0; font-size: 0.8rem; color: var(--ink-muted); }
+    .login-err {
+      font-size: 0.78rem; color: #fca5a5; background: rgba(239,68,68,0.16);
+      border: 1px solid rgba(239,68,68,0.35); padding: 8px 11px; border-radius: 12px;
+    }
   </style>
 </head>
 <body>
   <div class="ambient-bg" aria-hidden="true"></div>
 
-  <!-- ADMIN APP (SEM LOGIN — ACESSO DIRETO DO LOJISTA) -->
-  <div id="admin-app">
+  <!-- LOGIN PROTEGIDO DO ADMIN (watson / 123456) -->
+  <section id="login-screen" aria-label="Acesso Administrativo">
+    <form id="login-form" class="login-card">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="brand-mark" style="width:40px;height:40px;">
+          <svg viewBox="0 0 28 28" fill="none"><path d="M14 2L25 8.5V19.5L14 26L3 19.5V8.5L14 2Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <h2>Maker 3D Admin <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(255,107,43,0.22);color:#ffb28c;">v2.1</span></h2>
+          <p>Acesso restrito ao lojista</p>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:4px;">
+        <label for="login-user">Usuário</label>
+        <input id="login-user" type="text" autocomplete="username" placeholder="Seu nome (ex: watson)" required />
+      </div>
+      <div class="field">
+        <label for="login-pass">Senha</label>
+        <input id="login-pass" type="password" autocomplete="current-password" placeholder="••••••" required />
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--ink-muted);cursor:pointer;">
+        <input id="login-remember" type="checkbox" checked /> Manter conectado neste aparelho
+      </label>
+
+      <div id="login-err" class="login-err" hidden>Usuário ou senha incorretos.</div>
+
+      <button type="submit" class="btn-sm primary" style="padding:12px;font-size:0.9rem;border-radius:14px;">🔓 Entrar no Painel Admin</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:2px;">
+        <button type="button" id="btn-forgot-pass" class="btn-sm" style="font-size:0.72rem;">Esqueci a senha</button>
+        <a href="./index.html" class="btn-sm" style="text-decoration:none;font-size:0.72rem;">👁 Ver Loja Cliente</a>
+      </div>
+    </form>
+  </section>
+
+  <!-- ADMIN APP (PROTEGIDO POR LOGIN) -->
+  <div id="admin-app" hidden>
     <div class="topbar-wrap">
       <header class="topbar lg-regular">
         <div class="brand">
@@ -143,11 +197,14 @@
             <svg viewBox="0 0 28 28" fill="none"><path d="M14 2L25 8.5V19.5L14 26L3 19.5V8.5L14 2Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
           </div>
           <div>
-            <h1>Maker 3D Admin <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(255,107,43,0.22);color:#ffb28c;">v2.0</span></h1>
+            <h1>Maker 3D Admin <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:rgba(255,107,43,0.22);color:#ffb28c;">v2.1</span></h1>
             <p class="brand-sub" id="admin-status">Catálogo + Orçamento 3D • Bambu Lab A1</p>
           </div>
         </div>
-        <a href="./index.html" class="btn-sm" style="text-decoration:none;">👁 Cliente</a>
+        <div style="display:flex;gap:6px;">
+          <a href="./index.html" class="btn-sm" style="text-decoration:none;">👁 Cliente</a>
+          <button type="button" id="btn-admin-logout" class="btn-sm danger">Sair</button>
+        </div>
       </header>
     </div>
 

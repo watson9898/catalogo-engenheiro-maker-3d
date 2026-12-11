@@ -289,44 +289,121 @@ function renderCategoryTabs() {
   }
 }
 
+const SECTION_META = {
+  "Multi-partes 20 cm • Colorido": {
+    icon: "🧩",
+    sub: "Edição Colecionador 20 cm • cada cor impressa separada, montagem com encaixe e rosca sem cola",
+  },
+  "Multi-partes 20 cm • Cor Única": {
+    icon: "🧩",
+    sub: "Edição Colecionador 20 cm montável na cor única que você escolher",
+  },
+  "Multi-partes Original • Colorido": {
+    icon: "🎨",
+    sub: "Tamanho original Funko Pop (8,5 a 15 cm) • peças coloridas separadas sem cola",
+  },
+  "Multi-partes Original • Cor Única": {
+    icon: "🧱",
+    sub: "Tamanho original Funko Pop (8,5 a 15 cm) • montável em cor única",
+  },
+  "Peça Única • Colorido": {
+    icon: "✨",
+    sub: "Peças únicas maciças (20 cm e tamanho original) com pintura e acabamento colorido",
+  },
+  "Peça Única • Cor Única": {
+    icon: "🗿",
+    sub: "Peças únicas (20 cm e tamanho original) na cor que você escolher",
+  },
+  "Colecionáveis Harry Potter": {
+    icon: "⚡",
+    sub: "Livro Book Nook montado, placas Plataforma 9 ¾, Pomo de Ouro, Patronus e relíquias",
+  },
+  "Geometria & Ciência": {
+    icon: "🔬",
+    sub: "Coleção Estudo do Oloide — sólidos matemáticos de rolamento contínuo",
+  },
+  "Personalizados & Presentes": {
+    icon: "🎁",
+    sub: "Peças personalizadas sob medida com seu nome ou tema",
+  },
+  "Utilitários": {
+    icon: "💻",
+    sub: "Suporte ergonômico para notebook, cases sob medida e acessórios do dia a dia",
+  },
+};
+
+function createProductCard(p) {
+  const st = getStat(p.id);
+  const imgSrc = p.render_capa || p.render_animado || (p.fotos && p.fotos[0]) || "";
+  const card = document.createElement("article");
+  card.className = "product-card";
+  card.dataset.id = p.id;
+  const modoLabel = p.montavel
+    ? `Montável (${p.pecas.length} pçs)`
+    : p.cor_modo === "colorido"
+    ? "Peça Única • Colorido"
+    : "Peça Única";
+  card.innerHTML = `
+    <div class="card-media">
+      ${imgSrc ? `<img src="${imgSrc}" alt="${p.nome}" loading="lazy" />` : `<div style="color:#64748b;font-weight:700;">3D</div>`}
+      ${p.montavel ? `<span class="badge-montavel">🎮 Montar (${p.pecas.length} pçs)</span>` : ""}
+      <button type="button" class="card-like-btn ${state.likedSet.has(p.id) ? "liked" : ""}" aria-label="Curtir">
+        ♥ <span class="like-num">${st.likes}</span>
+      </button>
+      <span class="badge-3d">↻ 3D</span>
+    </div>
+    <div class="card-body">
+      <span class="card-cat">${p.categoria}</span>
+      <h3 class="card-title">${p.nome}</h3>
+      <div class="card-size-line">📏 ${formatSizeCm(p)} • ${modoLabel}</div>
+      <div class="card-meta">
+        <span class="card-price">${formatBRL(p.preco)}</span>
+        <span class="card-rating">${st.rcnt > 0 ? `★ ${(st.rsum / st.rcnt).toFixed(1)}` : "★ Novo"}</span>
+      </div>
+    </div>
+  `;
+  card.querySelector(".card-like-btn").addEventListener("click", (e) => toggleLike(p.id, e));
+  card.addEventListener("click", () => openProductModal(p));
+  return card;
+}
+
 function renderGrid() {
   const items = getFilteredProducts();
   els.resultsCount.textContent = `${items.length} peça${items.length === 1 ? "" : "s"} disponível${items.length === 1 ? "" : "eis"}`;
   els.grid.innerHTML = "";
 
   if (!items.length) {
-    els.grid.innerHTML = `<div class="info-card" style="grid-column:1/-1;text-align:center;">Nenhuma peça encontrada neste filtro.</div>`;
+    els.grid.innerHTML = `<div class="info-card" style="text-align:center;">Nenhuma peça encontrada neste filtro.</div>`;
     return;
   }
 
+  // Agrupa por categoria mantendo a ordem oficial das secoes
+  const groups = new Map();
   for (const p of items) {
-    const st = getStat(p.id);
-    const imgSrc = p.render_capa || p.render_animado || (p.fotos && p.fotos[0]) || "";
-    const card = document.createElement("article");
-    card.className = "product-card";
-    card.dataset.id = p.id;
-    card.innerHTML = `
-      <div class="card-media">
-        ${imgSrc ? `<img src="${imgSrc}" alt="${p.nome}" loading="lazy" />` : `<div style="color:#64748b;font-weight:700;">3D</div>`}
-        ${p.montavel ? `<span class="badge-montavel">🎮 Montar (${p.pecas.length} pçs)</span>` : ""}
-        <button type="button" class="card-like-btn ${state.likedSet.has(p.id) ? "liked" : ""}" aria-label="Curtir">
-          ♥ <span class="like-num">${st.likes}</span>
-        </button>
-        <span class="badge-3d">↻ 3D</span>
-      </div>
-      <div class="card-body">
-        <span class="card-cat">${p.categoria}</span>
-        <h3 class="card-title">${p.nome}</h3>
-        <div class="card-size-line">📏 ${formatSizeCm(p)} • ${p.montavel ? `Montável (${p.pecas.length} pçs)` : "Peça Única"}</div>
-        <div class="card-meta">
-          <span class="card-price">${formatBRL(p.preco)}</span>
-          <span class="card-rating">${st.rcnt > 0 ? `★ ${(st.rsum / st.rcnt).toFixed(1)}` : "★ Novo"}</span>
+    const cat = p.categoria || "Outros";
+    if (!groups.has(cat)) groups.set(cat, []);
+    groups.get(cat).push(p);
+  }
+
+  for (const [catName, list] of groups.entries()) {
+    const meta = SECTION_META[catName] || { icon: "📦", sub: "Peças em impressão 3D de alta definição" };
+    const sec = document.createElement("section");
+    sec.className = "cat-section";
+    sec.innerHTML = `
+      <div class="cat-section-header">
+        <div>
+          <h2 class="cat-section-title">${meta.icon} ${catName}</h2>
+          <p class="cat-section-sub">${meta.sub}</p>
         </div>
+        <span class="cat-section-count">${list.length} ${list.length === 1 ? "peça" : "peças"}</span>
       </div>
+      <div class="catalog-grid"></div>
     `;
-    card.querySelector(".card-like-btn").addEventListener("click", (e) => toggleLike(p.id, e));
-    card.addEventListener("click", () => openProductModal(p));
-    els.grid.appendChild(card);
+    const gridEl = sec.querySelector(".catalog-grid");
+    for (const p of list) {
+      gridEl.appendChild(createProductCard(p));
+    }
+    els.grid.appendChild(sec);
   }
 }
 
@@ -460,8 +537,8 @@ async function orderActiveOnInstagram() {
   if (!p) return;
   const handle = state.catalog?.instagram_handle || "EngenheiroMaker3D";
   const detalhe = p.montavel
-    ? `Edição Montável 20 cm (${p.pecas.length} peças coloridas)`
-    : `Cor: ${state.selectedColor?.nome || "A combinar"}`;
+    ? `${p.categoria} • Tamanho: ${formatSizeCm(p)} (${p.pecas.length} peças)`
+    : `${p.categoria} • Tamanho: ${formatSizeCm(p)} • Cor: ${state.selectedColor?.nome || "A combinar"}`;
   const msg = `Olá @${handle}! Montei no App Catálogo 3D e quero encomendar: ${p.nome} | ${detalhe} | Valor: ${formatBRL(p.preco)}`;
   try {
     await navigator.clipboard.writeText(msg);
@@ -506,12 +583,12 @@ function switchTab(tab) {
 document.querySelectorAll(".dock-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
 
 const REMOTE_CATALOG_URL = "https://raw.githubusercontent.com/watson9898/catalogo-engenheiro-maker-3d/main/data/catalogo.json";
-const LS_CLIENT_CATALOG_CACHE = "em3d_client_catalog_cache_v1";
+const LS_CLIENT_CATALOG_CACHE = "em3d_client_catalog_cache_v17";
 
 function applyCatalogData(data) {
   if (!data || !Array.isArray(data.produtos)) return;
   state.catalog = data;
-  els.storeName.innerHTML = `${state.catalog.loja_nome || "Engenheiro Maker 3D"} <span style="font-size:0.68rem;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(255,107,43,0.22);color:#ffb28c;vertical-align:middle;">v1.6</span>`;
+  els.storeName.innerHTML = `${state.catalog.loja_nome || "Engenheiro Maker 3D"} <span style="font-size:0.68rem;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(255,107,43,0.22);color:#ffb28c;vertical-align:middle;">v1.7</span>`;
   renderCategoryTabs();
   renderGrid();
 }

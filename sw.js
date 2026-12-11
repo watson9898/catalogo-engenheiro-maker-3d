@@ -1,4 +1,4 @@
-const CACHE_NAME = "engenheiro-maker-3d-v2.8";
+const CACHE_NAME = "engenheiro-maker-3d-v1.7";
 const CORE_ASSETS = [
   "./",
   "./index.html",

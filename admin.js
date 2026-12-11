@@ -1,7 +1,12 @@
-const LS_CATALOG_DRAFT = "em3d_admin_catalog_draft_v1";
+const LS_CATALOG_DRAFT = "em3d_admin_catalog_draft_v2";
 const LS_SNAPSHOTS = "em3d_admin_snapshots_v1";
 const LS_GH_TOKEN = "em3d_admin_gh_token_v1";
 const LS_ORCA_STORE = "em3d_orca_admin_v1";
+const LS_ADMIN_AUTH = "em3d_admin_auth_v21";
+const LS_ADMIN_CREDS = "em3d_admin_creds_v21";
+
+const DEFAULT_ADMIN_USER = "watson";
+const DEFAULT_ADMIN_PASS = "123456";
 
 const GH_REPO = "watson9898/catalogo-engenheiro-maker-3d";
 const GH_FILE = "data/catalogo.json";
@@ -1055,4 +1060,85 @@ $("input-import-json").addEventListener("change", (e) => {
   reader.readAsText(file);
 });
 
-bootAdmin();
+// ---------- Auth Gate (watson / 123456) ----------
+function getAdminCreds() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(LS_ADMIN_CREDS) || "null");
+    if (raw && raw.user && raw.pass) return raw;
+  } catch (_) {}
+  return { user: DEFAULT_ADMIN_USER, pass: DEFAULT_ADMIN_PASS };
+}
+
+function isAdminLoggedIn() {
+  return sessionStorage.getItem(LS_ADMIN_AUTH) === "ok" || localStorage.getItem(LS_ADMIN_AUTH) === "ok";
+}
+
+function unlockAdminUI() {
+  const loginEl = $("login-screen");
+  const appEl = $("admin-app");
+  if (loginEl) loginEl.hidden = true;
+  if (appEl) appEl.hidden = false;
+  bootAdmin();
+}
+
+function lockAdminUI() {
+  sessionStorage.removeItem(LS_ADMIN_AUTH);
+  localStorage.removeItem(LS_ADMIN_AUTH);
+  const loginEl = $("login-screen");
+  const appEl = $("admin-app");
+  if (appEl) appEl.hidden = true;
+  if (loginEl) loginEl.hidden = false;
+  if ($("login-pass")) $("login-pass").value = "";
+}
+
+function initAdminAuth() {
+  const form = $("login-form");
+  const errEl = $("login-err");
+  if (form) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const creds = getAdminCreds();
+      const typedUser = ($("login-user")?.value || "").trim().toLowerCase();
+      const typedPass = ($("login-pass")?.value || "").trim();
+      const validUsers = [creds.user.toLowerCase(), "watson", "watson vitor", "watson lopes"];
+      if (validUsers.includes(typedUser) && typedPass === creds.pass) {
+        if (errEl) errEl.hidden = true;
+        sessionStorage.setItem(LS_ADMIN_AUTH, "ok");
+        if ($("login-remember")?.checked) {
+          localStorage.setItem(LS_ADMIN_AUTH, "ok");
+        }
+        unlockAdminUI();
+      } else {
+        if (errEl) {
+          errEl.textContent = "Usuário ou senha incorretos. Use seu nome (watson) e senha 123456.";
+          errEl.hidden = false;
+        }
+      }
+    });
+  }
+  const forgotBtn = $("btn-forgot-pass");
+  if (forgotBtn) {
+    forgotBtn.onclick = () => {
+      if (!confirm("Redefinir acesso para o padrão (usuário: watson / senha: 123456)?")) return;
+      localStorage.removeItem(LS_ADMIN_CREDS);
+      if ($("login-user")) $("login-user").value = DEFAULT_ADMIN_USER;
+      if ($("login-pass")) $("login-pass").value = "";
+      showToast("Acesso redefinido: watson / 123456");
+    };
+  }
+  const logoutBtn = $("btn-admin-logout");
+  if (logoutBtn) {
+    logoutBtn.onclick = () => {
+      lockAdminUI();
+      showToast("Sessão encerrada.");
+    };
+  }
+
+  if (isAdminLoggedIn()) {
+    unlockAdminUI();
+  } else {
+    lockAdminUI();
+  }
+}
+
+initAdminAuth();
