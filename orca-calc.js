@@ -33,12 +33,14 @@
     TPU:  { nome: 'TPU',  kwhPorHora: 0.13, precoKgPadrao: 130.00 },
   };
 
-  // Canais de venda rapidos (taxas medias Brasil 2025/2026)
+  // Canais de venda rapidos (taxas reais Brasil 2026 - alinhado com Orcamento 3D)
   const CHANNELS = {
-    direto: { nome: 'Direto', taxaPlataforma: 0, taxaFixa: 0 },
-    shopee: { nome: 'Shopee', taxaPlataforma: 20, taxaFixa: 4 },
-    ml:     { nome: 'Mercado Livre', taxaPlataforma: 16, taxaFixa: 6 },
-    custom: { nome: 'Personalizado', taxaPlataforma: null, taxaFixa: null },
+    direto:      { nome: 'Direto', taxaPlataforma: 0, taxaFixa: 0 },
+    shopee:      { nome: 'Shopee', taxaPlataforma: 20, taxaFixa: 4 },
+    ml_classico: { nome: 'ML Clássico', taxaPlataforma: 13, taxaFixa: 6.5 },
+    ml:          { nome: 'ML Premium+Frete', taxaPlataforma: 16.5, taxaFixa: 14.45 },
+    hotmart:     { nome: 'Hotmart', taxaPlataforma: 9.9, taxaFixa: 1 },
+    custom:      { nome: 'Personalizado', taxaPlataforma: null, taxaFixa: null },
   };
 
   // Cupons iniciais (editaveis em Ajustes)

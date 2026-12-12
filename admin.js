@@ -11,7 +11,7 @@ const DEFAULT_ADMIN_PASS = "123456";
 const GH_REPO = "watson9898/catalogo-engenheiro-maker-3d";
 const GH_FILE = "data/catalogo.json";
 const REMOTE_CATALOG_URL = `https://raw.githubusercontent.com/${GH_REPO}/main/${GH_FILE}`;
-const CLIENT_URL = `https://watson9898.github.io/catalogo-engenheiro-maker-3d/`;
+const CLIENT_URL = `https://engenheiromaker3d.app-rotina.workers.dev/`;
 
 const Calc = window.Calc;
 const Parse3D = window.Parse;
